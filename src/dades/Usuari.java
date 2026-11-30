@@ -1,4 +1,6 @@
 package dades;
+
+
 public abstract class Usuari {
 
  /**
@@ -12,12 +14,7 @@ public abstract class Usuari {
     private String correu;
 
     //ideas excepciones: comprobar que usuario no haya sup max trabajos pendientes
-    //alias duplicado?
-    //?????
-    //FALTA mirar la lista para ver qué
-    //copia?
-    //iguales?
-    //?????s
+    //al
 
     /**
      * Constructor de la classe Usuari.
@@ -65,10 +62,18 @@ public abstract class Usuari {
      */
     public abstract int getMaxTreballsPendents();
 
+   /**
+     * Retorna una còpia de l'usuari.
+     * @return còpia de l'usuari
+     */
+    public abstract Usuari copia(); 
+
 
     //TO STRING
     @Override
     public String toString() {
         return "Àlies: " + alias + ", nom: " + nom + ", correu: " + correu;
     }
+
+
 }

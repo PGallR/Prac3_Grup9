@@ -1,4 +1,5 @@
 package dades;
+
 /**
  * Classe que representa una empresa externa.
  */
@@ -50,6 +51,17 @@ public class Empresa extends Usuari {
         return 3;
     }
 
+    /**
+     * Retorna una còpia de l'empresa.
+     *
+     * @return còpia de l'empresa
+     */
+    @Override
+    public Empresa copia() {
+
+        return new Empresa(getAlias(), getNom(), getCorreu(),
+                        cif, personaContacte);
+    }
 
     @Override
     public String toString() {

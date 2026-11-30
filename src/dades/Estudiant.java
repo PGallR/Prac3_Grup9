@@ -1,5 +1,7 @@
 package dades;
 
+
+
 /**
  * Classe que representa un usuari de tipus Estudiant.
  */
@@ -49,6 +51,19 @@ public class Estudiant extends Usuari {
     @Override
     public int getMaxTreballsPendents() {
         return 2;
+    }
+
+
+    /**
+     * Retorna una còpia de l'estudiant.
+     *
+     * @return còpia de l'estudiant
+     */
+    @Override
+    public Estudiant copia() {
+
+        return new Estudiant(getAlias(), getNom(), getCorreu(),
+                            ensenyament, anyInici);
     }
 
 
