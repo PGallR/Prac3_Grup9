@@ -15,3 +15,8 @@ Aplicació per gestionar un taller de fabricació digital (impressores 3D de fil
 
 ## 📂 Estructura del projecte
 *   *(Aquest apartat s'anirà actualitzant a mesura que definim les classes)*
+
+## Control d'excepcions
+`TreballNoValidException` - `Treball` / `LlistaTreball` - Codi buit o duplicat, maquina/usuari/data nuls, durada o material negatius, incompatibilitat de material amb la màquina, superació de límits (24h filament, 12h resina, 2h laser, capacitat del tanc) o usuari que ja ha assolit el maxim de treballs pendents (2, 5 o 3)
+`OperacioTreballNoPermesaException` - `Treball` / `LlistaTreball` - Intentar cancel·lar un treball que no esta 'pendent', iniciar un treball quan la màquina ja en té un 'en curs' o no en te cap de pendent, finalitzar un treball que no està 'en curs', o posar una data de finalitzacio anterior a la de sol·licitud
+`ValorInexistent` - `extras.Data` - Creacio o calcul amb dates o hores fora de rang 
