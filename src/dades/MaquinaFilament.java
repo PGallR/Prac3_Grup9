@@ -72,7 +72,7 @@ public class MaquinaFilament extends Maquina{
 
 
    //CREA COPIA
-   public MaquinaFilament creaCopiaMaquinaFilament(){
+   public MaquinaFilament creaCopiaMaquina(){
        return new MaquinaFilament(this.getCodi(), this.getModel(), this.getLaboratori(), this.amplada, this.alcada, this.profunditat, this.diametre);
    }
 

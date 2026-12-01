@@ -83,6 +83,8 @@ public abstract class Maquina {
      //  return new Maquina (this.codi, this.model, this.laboratori);
    //}
 
+   public abstract Maquina creaCopiaMaquina();
+
    //CALCUL COST
    public abstract double calcularCostMaquina(double temps, double material);
 

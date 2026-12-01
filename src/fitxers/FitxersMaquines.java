@@ -189,7 +189,7 @@ public class FitxersMaquines {
             MaquinaLaser m = (MaquinaLaser) maquina;
 
             linia = "LASER;" + dadesComunes + ";"
-                    + m.getPotenciat() + ";"
+                    + m.getPotencia() + ";"
                     + m.getAmplada() + ";"
                     + m.getProfunditat();
 
