@@ -33,7 +33,7 @@ public class Treball implements Serializable {
         }
 
         if (maquina == null || usuari == null) {
-            throw new TreballNoValidException("El treball ha de tenir una màquina i un usuari assignats.");
+            throw new TreballNoValidException("El codi del treball no pot estar buit.");
         }
 
         if (material == null || (!material.equalsIgnoreCase(MATERIAL_FILAMENT)
