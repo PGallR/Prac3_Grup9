@@ -1,4 +1,6 @@
 package dades;
+
+
 /**
  * Classe que representa un usuari investigador.
  */
@@ -49,7 +51,17 @@ public class Investigador extends Usuari {
         return 5;
     }
 
+    /**
+     * Retorna una còpia de l'investigador.
+     *
+     * @return còpia de l'investigador
+     */
+    @Override
+    public Investigador copia(){
 
+        return new Investigador(getAlias(), getNom(), getCorreu(),
+                                departament, codiProjecte);
+    }
     @Override
     public String toString() {
         return super.toString()

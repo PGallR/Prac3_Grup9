@@ -31,8 +31,7 @@ public class MaquinaLaser extends Maquina{
        super();
        potencia=0;
        amplada=0;
-
-
+       profunditat=0;
    }
 
 
@@ -43,7 +42,7 @@ public class MaquinaLaser extends Maquina{
    public double getProfunditat(){
        return this.profunditat;
    }
-   public double getPotenciat(){
+   public double getPotencia(){
        return this.potencia;
    }
 
@@ -61,7 +60,7 @@ public class MaquinaLaser extends Maquina{
 
 
    //CREA COPIA
-   public MaquinaLaser creaCopiaMaquinaLaser(){
+   public MaquinaLaser creaCopiaMaquina(){
        return new MaquinaLaser(this.getCodi(), this.getModel(), this.getLaboratori(), this.potencia, this.amplada, this.profunditat);
    }
 

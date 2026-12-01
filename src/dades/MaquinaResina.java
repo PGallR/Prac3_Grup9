@@ -4,7 +4,7 @@ package dades;
 
 
 public class MaquinaResina extends Maquina{
-   private int capacitat;
+   private double capacitat;
    private int resolucio;
    private static final double PREU_HORA = 2.5;
    private static final double PREU_GRAM = 0.15;
@@ -15,7 +15,7 @@ public class MaquinaResina extends Maquina{
 
 
    //CONSTRUCTOR
-   public MaquinaResina(int codi, String model, int laboratori, int cap, int res){
+   public MaquinaResina(int codi, String model, int laboratori, double cap, int res){
        super(codi, model, laboratori);
       
        if(cap<=0||res<=0){
@@ -55,7 +55,7 @@ public class MaquinaResina extends Maquina{
 
 
    //CREA COPIA
-   public MaquinaResina creaCopiaMaquinaResina(){
+   public MaquinaResina creaCopiaMaquina(){
        return new MaquinaResina(this.getCodi(), this.getModel(), this.getLaboratori(), this.capacitat, this.resolucio);
    }
 
