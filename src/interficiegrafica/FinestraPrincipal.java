@@ -26,10 +26,7 @@ public class FinestraPrincipal extends JFrame {
 	private JLabel etiquetaLab = new JLabel("Laboratori:");
 	private JComboBox<String> comboLab = new JComboBox<String>(laboratoris);
 
-	private JPanel panellGraella = new JPanel();
-	/*private JButton b1 = new JButton("M1 (0)");			// FALTA CARREGAR MÀQUINES OFICIALS + INFO
-	private JButton b2 = new JButton("M2 (2)");*/
-	
+	private JPanel panellGraella = new JPanel();	
 
 	private JTextArea detall = new JTextArea();
 	private JButton sortida = new JButton("Sortir");
@@ -49,19 +46,13 @@ public class FinestraPrincipal extends JFrame {
 		panellFiltres.add(comboLab);
 		add(panellFiltres, BorderLayout.NORTH);
 
-		panellGraella.setLayout(new GridLayout(1, 2));
 		add(panellGraella, BorderLayout.CENTER);
 
 		detall.setEditable(false);
 		add(detall, BorderLayout.EAST);
 		add(sortida, BorderLayout.SOUTH);
-		
-		setVisible(true);
 
 		ActionBotons accioBotons = new ActionBotons(this);
-		for (int i=0; i<n_maquines; i++){
-			b[i].addActionListener(accioBotons);
-		}
 		comboTipus.addActionListener(accioBotons);
 		comboLab.addActionListener(accioBotons);
 
@@ -120,48 +111,9 @@ public class FinestraPrincipal extends JFrame {
 		}
 	}
 
-	public void setMaquines(LlistaMaquines llista) throws MaquinaNoValidException {
-		String[] auxLabs = new String[n_maquines];
-		int numLabs = 0;
+	public void setBotonsMaquines(LlistaMaquines llista, ActionBotons accioBotons) throws MaquinaNoValidException {
 
-		for (int i = 0; i < n_maquines; i++) {
-			Maquina m = llista.getMaquina(i);
-			int lab = m.getLaboratori();
-			String labActual = Integer.toString(lab);		//Tenint en compte que l'atribut laboratori és enter
-
-			if (labActual != null) {
-				boolean trobat = false;
-				int j = 0;
-				
-				while (!trobat && j < numLabs) {
-					if (auxLabs[j].equals(labActual)) {
-						trobat = true;
-					}
-					j++;
-				}
-
-				if (!trobat) {
-					auxLabs[numLabs] = labActual;
-					numLabs++;
-				}
-			}
-		}
-
-		laboratoris = new String[numLabs + 1];
-		laboratoris[0] = "Tots";
-		for (int i = 0; i < numLabs; i++) {
-			laboratoris[i + 1] = auxLabs[i];
-		}
-
-		comboLab.removeAllItems();
-		for (int i = 0; i < laboratoris.length; i++) {
-			comboLab.addItem(laboratoris[i]);
-		}
-	}
-
-	public void setBotonsMaquines(LlistaMaquines llista, ActionBotons accioBotons)
-		throws MaquinaNoValidException {
-
+		setNum(llista);
 		panellGraella.removeAll();
 		b = new JButton[n_maquines];
 
