@@ -463,5 +463,4 @@ public class LlistaTreball implements Serializable {
         }
     }
 
-
 }

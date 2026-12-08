@@ -90,14 +90,20 @@ public class Treball implements Serializable {
                 throw new TreballNoValidException("Cal indicar una quantitat de filament superior a 0g");
             }
         } else if (m instanceof MaquinaResina) {
+            MaquinaResina mr = (MaquinaResina) m;
             if (!mat.equals(MATERIAL_RESINA)) {
-                throw new TreballNoValidException("Una impressora de resina nomes admet resina");
+                throw new TreballNoValidException("Una impressora de resina només admet resina.");
             }
             if (hores > 12) {
-                throw new TreballNoValidException("La durada màxima en impressora de resina es de 12h");
+                throw new TreballNoValidException("La durada màxima en impressora de resina és de 12 hores.");
             }
             if (quantitat <= 0) {
-                throw new TreballNoValidException("Cal indicar una quantitat de resina superior a 0ml");
+                throw new TreballNoValidException("Cal indicar una quantitat de resina superior a 0 ml.");
+            }
+            if (quantitat > mr.getCapacitat()) {
+                throw new TreballNoValidException(
+                        "La quantitat de resina (" + quantitat + " ml) supera la capacitat del tanc ("
+                        + mr.getCapacitat() + " ml).");
             }
         } else if (m instanceof MaquinaLaser) {
             if (!mat.equals(MATERIAL_CAP)) {

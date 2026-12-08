@@ -1,168 +1,104 @@
 package extras;
 
-import excepcions.*;
-import enumeracions.*;
+import enumeracions.DiaSetmana;
+import excepcions.ValorInexistent;
+import java.io.Serializable;
 
 /**
- * Classe per guardar dates.
- *
- * @author Professores de programació.
- *
+ * Classe per guardar dates i hores, amb validació i operacions de càlcul.
  */
+public class Data implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-
-public class Data {
     private int dia;
     private int mes;
     private int any;
     private int hora;
     private int minuts;
 
-
-    //Esta fecha corresponde a un lunes dia 1, asi se pueden clacular en que dia de la semana cae cada fecha
     private static int diaGuia = 1;
     private static int mesGuia = 9;
     private static int anyGuia = 2025;
 
-
-	/**
-	 * Constructor sin hora, solo con el dia. La hora se guardara como 0 horas, 0 minutos
-	 * @param dia
-	 * @param mes
-	 * @param any
-	 */
-	public Data(int dia, int mes, int any) throws ValorInexistent {
-		if (esDataCorrecta(dia, mes, any)) { // ens asegurem que és una data valida
+    /**
+     * Constructor sense hora (inicialitza a 00:00).
+     */
+    public Data(int dia, int mes, int any) throws ValorInexistent {
+        if (esDataCorrecta(dia, mes, any)) {
             this.dia = dia;
             this.mes = mes;
             this.any = any;
-			hora = 0;
-			minuts = 0;
+            this.hora = 0;
+            this.minuts = 0;
         } else {
-            throw new ValorInexistent("Data incorrecta");
+            throw new ValorInexistent("Data incorrecta: " + dia + "/" + mes + "/" + any);
         }
-	}
+    }
 
     /**
-     * Constructor que rep la data per paràmetre
-     * Ha de validar que la data és correcta. Si rep una data incorrecta inicialitza la instància
-     * amb la data de referència.
-     * @param dia
-     * @param mes
-     * @param any
+     * Constructor amb data i hora. Llança ValorInexistent si la data o l'hora no són vàlides.
      */
     public Data(int dia, int mes, int any, int hora, int minuts) throws ValorInexistent {
-        if (esDataCorrecta(dia, mes, any)) { // ens asegurem que és una data valida
+        if (!esDataCorrecta(dia, mes, any)) {
+            throw new ValorInexistent("Data incorrecta: " + dia + "/" + mes + "/" + any);
+        }
+        if (!horaExisteix(hora, minuts)) {
+            throw new ValorInexistent("Hora incorrecta: " + hora + ":" + minuts);
+        }
+        this.dia = dia;
+        this.mes = mes;
+        this.any = any;
+        this.hora = hora;
+        this.minuts = minuts;
+    }
+
+    public int getDia() { 
+        return dia; 
+    }
+    public int getMes() { 
+        return mes; 
+    }
+    public int getAny() { 
+        return any; 
+    }
+    public int getHora() { 
+        return hora; 
+    }
+    public int getMinuts() { 
+        return minuts; 
+    }
+
+    /**
+     * Setter conjunt per modificar la data validant que existeixi.
+     */
+    public void setData(int dia, int mes, int any) throws ValorInexistent {
+        if (esDataCorrecta(dia, mes, any)) {
             this.dia = dia;
             this.mes = mes;
             this.any = any;
         } else {
-            throw new ValorInexistent("Data o hora incorrecta");
+            throw new ValorInexistent("Data incorrecta: " + dia + "/" + mes + "/" + any);
         }
-
-        if (horaExisteix(hora, minuts)){
-			this.hora = hora;
-			this.minuts = minuts;
-		}
-    }
-
-
-    /**
-     * Getter
-     * @return dia de la data
-     */
-    public int getDia() {
-        return dia;
-    }
-
-
-    /**
-     * Getter
-     * @return mes de la data
-     */
-    public int getMes() {
-        return mes;
-    }
-
-
-    /**
-     * Getter
-     * @return any de la data
-     */
-    public int getAny() {
-        return any;
     }
 
     /**
-     * Getter
-     * @return hora de la data
+     * Setter conjunt per modificar l'hora validant que existeixi.
      */
-    public int getHora() {
-        return hora;
-    }
-
-    /**
-     * Getter
-     * @return minutos de la hora de la data
-     */
-    public int getMinuts() {
-        return minuts;
-    }
-
-
-    /**
-     * Setter conjunt per a poder validar la correctesa de la data rebuda.
-     * Només es fa la modificació de la data si el que es rep per paràmetre és correcte.
-     * @param dia
-     * @param mes
-     * @param any
-     */
-    public void setData(int dia, int mes, int any) {
-        if (esDataCorrecta(dia, mes, any)) { // ens asegurem que hi ha una data vàlida
-            this.dia = dia;
-            this.mes = mes;
-            this.any = any;
-        }
-		else{
-			//lanzar excepcion
-		}
-    }
-
-
-	/**
-     * Setter conjunt per a poder validar la correctesa de la hora rebuda.
-     * Només es fa la modificació de l'hora si el que es rep per paràmetre és correcte.
-     * @param hora
-     * @param minutos
-     */
-    public void setHora(int hora, int minuts) {
-        if (horaExisteix(hora, minuts)) { // ens asegurem que hi ha una data vàlida
+    public void setHora(int hora, int minuts) throws ValorInexistent {
+        if (horaExisteix(hora, minuts)) {
             this.hora = hora;
-			this.minuts = minuts;
+            this.minuts = minuts;
+        } else {
+            throw new ValorInexistent("Hora incorrecta: " + hora + ":" + minuts);
         }
-		else{
-			//lanzar excepcion
-		}
     }
 
-
-    /**
-     * Mètode que comprova si la data actual és la mateixa a la que es rep per paràmetre
-     * @param data - valor de data a comparar amb l'actual
-     * @return si són iguals
-     */
     public boolean esIgual(Data data) {
-        if (this.dia == data.getDia() && this.mes == data.getMes() && this.any == data.getAny()) {
-            return true;
-        }
-        
-        return false;
+        return data != null && this.dia == data.getDia() && this.mes == data.getMes() && this.any == data.getAny();
     }
 
-
     /**
-     * Mètode que calcula i retorna una instància amb el valor del dia següent
-     * * @return la data del dia seguent
+     * Retorna una nova instància amb el dia següent (controlant finals de mes, anys de traspàs i canvi d'any).
      */
     public Data diaSeguent() {
         Data novaData = this.copia();
@@ -179,13 +115,8 @@ public class Data {
         return novaData;
     }
 
-   
     /**
-     * FIXAR-SE AMB LA FORMA DIFERENT COM S'HA IMPLEMENTAT EL MÈTODE RESPECTE AL diaSeguent
-     *
-     * en l'anterior es crea una nova instància, en aquest es modifica el valor de la instància actual
-     *
-     * Mètode que calcula sobre la instància actual el valor del dia anterior
+     * Retrocedeix un dia sobre la instància actual.
      */
     public void diaAnterior() {
         this.dia--;
@@ -199,285 +130,173 @@ public class Data {
         }
     }
 
-   
     /**
-     * Mètode que calcula quants dies falten per arribar des de la data actual a la
-     * que rebem per paràmetre. No considera la hora, solo el dia
-     *
-     * @param data - valor de data a la que calcular el número de dies que falten
-     * @return si la data que es rep per paràmetre és superior o igual a la data de
-     *         la instància sobre la que es crida el mètode es retorna el número de
-     *         dies. Si la data que es rep per paràmetre és inferior es retorna -1.
+     * Suma una quantitat de dies (o en resta si és negatiu) sense generar mai dies invàlids.
      */
-    public int numDiesAData(Data data) throws ValorInexistent { // compta el nombre de dies entre dos dates
-        Data dataTemp;
+    public Data dataPlusDies(int dies) {
+        Data res = this.copia();
+        if (dies >= 0) {
+            for (int i = 0; i < dies; i++) {
+                res = res.diaSeguent();
+            }
+        } else {
+            for (int i = 0; i < Math.abs(dies); i++) {
+                res.diaAnterior();
+            }
+        }
+        return res;
+    }
+
+    /**
+     * Suma hores i minuts avançant de dia correctament mitjançant diaSeguent()
+     * (evita dies com 32 de gener o hores >= 24).
+     */
+    public Data sumarTemps(int horesSumar, int minSumar) throws ValorInexistent {
+        if (horesSumar < 0 || minSumar < 0) {
+            throw new ValorInexistent("No es pot sumar un temps negatiu.");
+        }
+        Data nova = this.copia();
+
+        int totalMinuts = nova.minuts + minSumar;
+        nova.minuts = totalMinuts % 60;
+        int horesExtra = totalMinuts / 60;
+
+        int totalHores = nova.hora + horesSumar + horesExtra;
+        nova.hora = totalHores % 24;
+        int diesExtra = totalHores / 24;
+
+        for (int i = 0; i < diesExtra; i++) {
+            nova = nova.diaSeguent();
+        }
+
+        return nova;
+    }
+
+    public int numDiesAData(Data data) throws ValorInexistent {
+        if (data == null) {
+            throw new ValorInexistent("La data de destí no pot ser nul·la.");
+        }
+        Data dataTemp = new Data(dia, mes, any, hora, minuts);
         int contador;
-        // és necessari una nova instancia per no modificar la data actual
-        dataTemp = new Data(dia, mes, any, hora, minuts);
         if (dataTemp.esDataInferiorOigual(data)) {
             contador = 0;
-            // la data rebuda és major que l'actual
             while (!dataTemp.esIgual(data)) {
-                dataTemp=dataTemp.diaSeguent(); // augmenta la data actual fins coincidir amb la rebuda per paràmetre
+                dataTemp = dataTemp.diaSeguent();
                 contador++;
             }
-        } else
+        } else {
             contador = -1;
+        }
         return contador;
     }
 
-
-    /**
-     * Mètode per comprova si la data actual és inferior a la passada per paràmetre
-     *
-     * @param nova
-     * @return
-     */
     public boolean esDataInferiorOigual(Data nova) {
         boolean esInferior;
-        if (any<nova.any) esInferior=true;
-        else if (any>nova.any) esInferior=false;
+        if (any < nova.any) esInferior = true;
+        else if (any > nova.any) esInferior = false;
         else {
-            // cas anys iguals
-            if (mes<nova.mes) esInferior=true;
-            else if (mes>nova.mes) esInferior=false;
+            if (mes < nova.mes) esInferior = true;
+            else if (mes > nova.mes) esInferior = false;
             else {
-                // anys i mes iguals
-                if (dia<=nova.dia) esInferior=true;
-                else esInferior=false;
-            }      
+                esInferior = (dia <= nova.dia);
+            }
         }
         return esInferior;
     }
 
-   
-    /**
-     * Mètode que comprova si la data actual correspon a un any de traspas
-     * @return si és any de traspas
-     */
     public boolean esDataAnyTraspas() {
-        if (esAnyTraspas(this.any)) { // només amb l'any hi ha prou
-            return true;
-        } else {
-            return false;
-        }
+        return esAnyTraspas(this.any);
     }
 
-
-    /**
-     * Mètode que transforma el contingut d'un objecte en una cadena de caracters per ser
-     * mostrat per pantalla
-     */
     @Override
     public String toString() {
-        return(" dia "+dia+" mes "+mes+" any "+any+" hora "+hora+":"+minuts);
+        return String.format("%02d/%02d/%04d %02d:%02d", dia, mes, any, hora, minuts);
     }
 
-
-    /**
-     * Mètode que crea un duplicat d'un objecte data
-     * @return un nou objecte amb el mateix contingut
-     */
     public Data copia() {
         try {
             return new Data(dia, mes, any, hora, minuts);
         } catch (ValorInexistent e) {
-            // No hauria de passar mai
             return null;
         }
     }
 
-
-	/**
-	 * metodo que suma la cantidad de dias pasados por parametro a la fecha actual
-	 * 
-	 * @param dias
-	 * @return nueva instancia con la fecha actual mas los dias pasados
-	 */
-	public Data dataPlusDies(int dias) {
-		Data res = this.copia();
-		
-		for (int i = 0; i < dias; i++){
-			res = res.diaSeguent();
-		}
-
-		return res;
-	}
-
-
-    // Mètodes de classe (STATIC).
-    // no s'apliquen sobre el contingut d'una instància de data sinó sobre valors
-    // que es reben per paràmetre.
-    // són mètodes auxiliars i per això estan definits com a private
-
-
     private static boolean esDataCorrecta(int dia, int mes, int any) {
-        boolean hoEs=true;
-        if (dia < 1 || dia > 31) { // dia incorrecte
-            hoEs= false;
-        }
-        if (mes < 1 || mes > 12) { // mes incorrecte
-            hoEs= false;
-        }
-        if (dia > diesMes(mes, any)) { // dia del mes incorrecte
-            hoEs= false;
-        }
-        return hoEs;
-    }
-
-
-    private static boolean esAnyTraspas(int any) { // ens estalviem crear una instancia de data
-        if ((any % 4 == 0) && ((any % 100 != 0) || (any % 400 == 0))) {
-            return true;
-        } else {
+        if (any < 1 || mes < 1 || mes > 12 || dia < 1) {
             return false;
         }
+        return dia <= diesMes(mes, any);
     }
 
+    private static boolean esAnyTraspas(int any) {
+        return (any % 4 == 0) && ((any % 100 != 0) || (any % 400 == 0));
+    }
 
-    private static int diesMes(int mes, int any) { // per saber quants dies te un mes d'un any
-        int diesMes;
+    private static int diesMes(int mes, int any) {
         if (mes == 2) {
-            if (esAnyTraspas(any)) {
-                diesMes = 29;
-            } else {
-                diesMes = 28;
-            }
-        } else {
-            if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
-                diesMes = 30;
-            } else {
-                diesMes = 31;
-            }
+            return esAnyTraspas(any) ? 29 : 28;
         }
-        return diesMes;
+        if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+            return 30;
+        }
+        return 31;
     }
 
-
-    private static boolean horaExisteix (int hora, int minutos){
-        boolean res = true;
-		if ((hora >= 24) || (hora < 0)){
-            //lanzar una excepcion cuando este creada
-            res = false;
-        }
-
-		if ((minutos > 59) || (minutos < 0)){
-			//lanzar excepcion cuando este creada
-			res = false;
-		}
-        return res;
+    private static boolean horaExisteix(int hora, int minutos) {
+        return (hora >= 0 && hora <= 23) && (minutos >= 0 && minutos <= 59);
     }
 
     public boolean teHora() {
         return hora >= 0 && minuts >= 0;
     }
 
-    /**
-    * Comprova si aquesta data és estrictament anterior a una altra
-    * @param altra data amb la qual es compara
-     * @return true si aquesta data és anterior a altra
-     */
     public boolean esDataInferior(Data altra) {
-
-        if (this.any < altra.any) {
-            return true;
+        if (this.any != altra.any) {
+            return this.any < altra.any;
+        }
+        if (this.mes != altra.mes) {
+            return this.mes < altra.mes;
+        }
+        if (this.dia != altra.dia) {
+            return this.dia < altra.dia;
         }
 
-        if (this.any > altra.any) {
-            return false;
-        }
-
-        if (this.mes < altra.mes) {
-            return true;
-        }
-        
-        if (this.mes > altra.mes) {
-            return false;
-        }
-
-        if (this.dia < altra.dia) {
-            return true;
-        }
-
-        if (this.dia > altra.dia) {
-            return false;
-        }
-
-        // Si no hi ha hora, considerem que són iguals
         if (this.teHora() && altra.teHora()) {
-
-            if (this.hora < altra.hora) {
-                return true;
+            if (this.hora != altra.hora) {
+                return this.hora < altra.hora;
             }
-
-            if (this.hora > altra.hora) {
-                return false;
+            if (this.minuts != altra.minuts) {
+                return this.minuts < altra.minuts;
             }
-
-            if (this.minuts < altra.minuts) {
-                return true;
-            }
-
-            if (this.minuts > altra.minuts) {
-                return false;
-            }
-        } return false; // són iguals o aquesta no és inferior
-    
+        }
+        return false;
     }
 
-
-    /**
-     * Metodo para sumar una cantidad de tiempo a la hora, devuelve una nueva instancia con la hora cambiada
-     * @param hora
-     * @param min
-     * @return nova data
-     */
-    public Data sumarTemps(int hora, int min){
-        Data nova = this.copia();
-
-        nova.minuts = this.minuts + min;
-        if (nova.minuts >= 60){
-            nova.minuts -= 60;
-            nova.hora += 1;
-        }
-
-        nova.hora += hora;
-        if (nova.hora >= 24){
-            nova.hora -= 24;
-            nova.dia += 1;
-        }
-
-        return nova;
-    }
-
-
-    /**
-     * Metodo que permite saber en que dia de la semana cae una fecha usando de referencia el lunes 1 de setiembre de 2025
-     * Para fechas inferiores a la de referencia, el metodo devolvera null
-     * @return dia de la semana correspondiente
-     */
-    public DiaSetmana diaSetmana(){
-        try{
+    public DiaSetmana diaSetmana() {
+        try {
             Data guia = new Data(diaGuia, mesGuia, anyGuia);
             int op = guia.numDiesAData(this);
-            DiaSetmana nom;
+            if (op < 0) return null;
 
-            op = op % 7;
-            switch (op){
-                case 0: nom = DiaSetmana.DILLUNS; break;
-                case 1: nom = DiaSetmana.DIMARTS; break;
-                case 2: nom = DiaSetmana.DIMECRES; break;
-                case 3: nom = DiaSetmana.DIJOUS; break;
-                case 4: nom = DiaSetmana.DIVENDRES; break;
-                case 5: nom = DiaSetmana.DISSABTE; break;
-                case 6: nom = DiaSetmana.DIUMENGE; break;
-                default: nom = null;
+            switch (op % 7) {
+                case 0: 
+                    return DiaSetmana.DILLUNS;
+                case 1: 
+                    return DiaSetmana.DIMARTS;
+                case 2: 
+                    return DiaSetmana.DIMECRES;
+                case 3: 
+                    return DiaSetmana.DIJOUS;
+                case 4: 
+                    return DiaSetmana.DIVENDRES;
+                case 5: 
+                    return DiaSetmana.DISSABTE;
+                case 6: 
+                    return DiaSetmana.DIUMENGE;
+                default: 
+                    return null;
             }
-
-            return nom;
-
-        }catch(ValorInexistent e){
-            System.out.println("ERROR IESPERAT A DIASETMANA");
+        } catch (ValorInexistent e) {
             return null;
         }
     }
