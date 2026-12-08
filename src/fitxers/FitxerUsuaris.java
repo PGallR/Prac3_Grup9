@@ -10,6 +10,7 @@ import java.io.IOException;
 
 import dades.*;
 import excepcions.*;
+import data.*;
 import llistes.LlistaUsuaris;
 
 public class FitxerUsuaris {

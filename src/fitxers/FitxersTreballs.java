@@ -9,7 +9,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 import dades.Treball;
+import data.*;
 import excepcions.*;
+import llistes.LlistaTreball;
 
 public class FitxersTreballs {
     
@@ -21,24 +23,22 @@ public class FitxersTreballs {
      * Mostra les dades de una maquina segons el seu codi
      * @param llista de treballs que es vol guardar al fitxer (treballs.ser)
      */
-    public static void guardarTreballs (Treball[] llista) throws IOException, FitxerTreballsException{
-        ObjectOutputStream outputFile;
-        
-        if(llista == null){
+    public static void guardarTreballs(LlistaTreball llista) throws FitxerTreballsException {
+        if (llista == null) {
             throw new FitxerTreballsException("No hi ha cap llista de treballs per guardar.");
         }
-        else{ 
-            try {
-                outputFile = new ObjectOutputStream(new FileOutputStream(nom_fitxer));
-                
-                for (int i=0; i<llista.length; i++) {
-                    outputFile.writeObject(llista[i]);
-                }
-                outputFile.close();
+
+        try (ObjectOutputStream outputFile = new ObjectOutputStream(new FileOutputStream(nom_fitxer))) {
+            outputFile.writeInt(llista.getNumElements());
+            for (int i = 0; i < llista.getNumElements(); i++) {
+                outputFile.writeObject(llista.getTreball(i));
             }
-            catch (IOException e) {
-                throw new FitxerTreballsException("Error en escriure el fitxer.");
-            }
+        }
+        catch (IOException e) {
+            throw new FitxerTreballsException("Error en escriure el fitxer.");
+        }
+        catch (TreballNoValidException e) {
+            throw new FitxerTreballsException("Hi ha un treball no vàlid a la llista.");
         }
     }
 
@@ -46,38 +46,39 @@ public class FitxersTreballs {
      * Mostra les dades de una maquina segons el seu codi
      * @param llista de treballs que es vol guardar al fitxer (treballs.ser)
      */
-    public static void llegirTreballs (Treball[] llista) throws IOException, FitxerTreballsException{
-        ObjectInputStream inputFile;
-        inputFile = new ObjectInputStream(new FileInputStream(nom_fitxer));
+    public static LlistaTreball llegirTreballs() throws IOException, FitxerTreballsException{
+        LlistaTreball llista = new LlistaTreball();
 
-        int num = inputFile.readInt();
         
-        if(num < 0){
-            throw new FitxerTreballsException("No s'ha trobat cap treball.");
-        }
-        else{
-            try {                
-                for (int i=0; i<llista.length; i++) {
-                    llista[i]=(Treball)inputFile.readObject();
-                }
-                inputFile.close();
+        try (ObjectInputStream inputFile = new ObjectInputStream(new FileInputStream(nom_fitxer))) {
+            int num = inputFile.readInt();
+
+            if (num < 0) {
+                throw new FitxerTreballsException("Fitxer malmès: nombre de treballs negatiu.");
             }
-            catch (FileNotFoundException e) {
-                throw new FitxerTreballsException("No es troba el fitxer.");
-            }
-            catch (EOFException e) {
-                throw new FitxerTreballsException("El fitxer està incomplet.");
-            }
-            catch (IOException e) {
-                throw new FitxerTreballsException("Error en l'arxiu d'entrada.");
-            }
-            catch (ClassNotFoundException e) {
-                throw new FitxerTreballsException("No es troba la classe Treball.");
-            }
-            catch (ClassCastException e){
-                throw new FitxerTreballsException("El format de l'arxiu no és correcte.");
+            for (int i = 0; i < num; i++) {
+                llista.afegirTreball((Treball) inputFile.readObject());
             }
         }
+        catch (FileNotFoundException e) {
+            throw new FitxerTreballsException("No es troba el fitxer.");
+        }
+        catch (EOFException e) {
+            throw new FitxerTreballsException("El fitxer està incomplet.");
+        }
+        catch (IOException e) {
+            throw new FitxerTreballsException("Error en l'arxiu d'entrada.");
+        }
+        catch (ClassNotFoundException e) {
+            throw new FitxerTreballsException("No es troba la classe Treball.");
+        }
+        catch (ClassCastException e){
+            throw new FitxerTreballsException("El format de l'arxiu no és correcte.");
+        }
+        catch (TreballNoValidException e) {
+            throw new FitxerTreballsException("El fitxer conté un treball no vàlid.");
+        }
+        return llista;
     }
 
 }

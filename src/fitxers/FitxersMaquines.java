@@ -10,6 +10,7 @@ import dades.Maquina;
 import dades.MaquinaFilament;
 import dades.MaquinaResina;
 import dades.MaquinaLaser;
+import data.*;
 
 import llistes.LlistaMaquines;
 import excepcions.MaquinaNoValidException;

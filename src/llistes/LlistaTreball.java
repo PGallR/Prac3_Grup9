@@ -434,33 +434,4 @@ public class LlistaTreball implements Serializable {
         numElements++;
     }
 
-
-    /**
-     * Metode que guarda tota la llisat de treballs en un fitxer binari serialitzat
-     * 
-     * @param rutaFitxer cami del fitxer de sortida
-     * @throws IOException
-     */
-    public void guardarSerialitzat(String rutaFitxer) throws IOException {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(rutaFitxer))) {
-            oos.writeObject(this);
-        }
-    }
-
-
-    /**
-     * Metode que carrega la llista de treballs des d'un fitxer binari serialitzat
-     * 
-     * @param rutaFitxer cami del fitxer d'entrada
-     * @return instancia de llistaTreballs recuperada del fitxer 
-     * @throws IOException
-     * @throws ClassNotFoundException
-     */
-    public static LlistaTreball carregarSerialitzat(String rutaFitxer)
-            throws IOException, ClassNotFoundException {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(rutaFitxer))) {
-            return (LlistaTreball) ois.readObject();
-        }
-    }
-
 }
