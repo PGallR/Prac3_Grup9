@@ -20,7 +20,9 @@ import excepcions.TreballNoValidException;
 import excepcions.UsuariNoValidException;
 import excepcions.ValorInexistent;
 import extras.Data;
+import fitxers.FitxerUsuaris;
 import fitxers.FitxersMaquines;
+import fitxers.FitxersTreballs;
 import llistes.LlistaMaquines;
 import llistes.LlistaTreball;
 import llistes.LlistaUsuaris;
@@ -49,7 +51,7 @@ public class Aplicacio {
             llistaMaq = new LlistaMaquines();
         }
         try {
-            llistaUsu = LlistaUsuaris.carregarFitxerText("usuaris.txt");
+            llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");
         } catch (IOException e) {
             System.out.println("No s'han pogut carregar els usuaris: " + e.getMessage());
             llistaUsu = new LlistaUsuaris();
@@ -57,7 +59,7 @@ public class Aplicacio {
         File fitxerTreballs = new File("treballs.ser");
         if (fitxerTreballs.exists() && fitxerTreballs.length() > 0) {
             try {
-                llistaTreb = LlistaTreball.carregarSerialitzat("treballs.ser");
+                llistaTreb = FitxersTreballs.llegirTreballs();
             } catch (IOException | ClassNotFoundException e) {
                 System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
                 llistaTreb = new LlistaTreball();
@@ -145,8 +147,8 @@ public class Aplicacio {
                     if (teclat.nextLine().trim().equalsIgnoreCase("s")) {
                         try {
                             FitxersMaquines.guardarMaquines(llistaMaq);
-                            llistaUsu.guardarFitxerText("usuaris.txt");
-                            llistaTreb.guardarSerialitzat("treballs.ser");
+                            FitxerUsuaris.guardarFitxerText("usuaris.txt", llistaUsu);
+                            FitxersTreballs.guardarTreballs(llistaTreb);
                             System.out.println("Dades desades correctament.");
                         } catch (IOException | MaquinaNoValidException e) {
                             System.out.println("Error en desar les dades: " + e.getMessage());

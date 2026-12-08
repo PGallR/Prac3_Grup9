@@ -62,10 +62,10 @@ public class FitxerUsuaris {
      * @param rutaFitxer cami del fitxer de sortida
      * @throws IOException
      */
-    public void guardarFitxerText(String rutaFitxer) throws IOException {
+    public static void guardarFitxerText(String rutaFitxer, LlistaUsuaris llista) throws IOException, UsuariNoValidException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(rutaFitxer, false))) {
-            for (int i = 0; i < num_elem; i++) {
-                String linia = formatarLiniaUsuari(llista[i]);
+            for (int i = 0; i < llista.getNumElem(); i++) {
+                String linia = formatarLiniaUsuari(llista.getUsuari(i));
                 if (linia != null) {
                     bw.write(linia);
                     bw.newLine();
