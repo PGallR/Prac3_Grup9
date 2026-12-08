@@ -6,6 +6,9 @@ import java.io.IOException;
 import javax.swing.*;
 
 import dades.Maquina;
+import dades.MaquinaFilament;
+import dades.MaquinaLaser;
+import dades.MaquinaResina;
 import excepcions.MaquinaNoValidException;
 import fitxers.FitxersMaquines;
 import llistes.LlistaMaquines;
@@ -15,6 +18,7 @@ public class FinestraPrincipal extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private static final int n_col = 3;
 	private int n_maquines = 0;
+	private LlistaMaquines llista;
 	private String[] laboratoris = { "Tots" };
 	private JButton b[];
 
@@ -31,8 +35,11 @@ public class FinestraPrincipal extends JFrame {
 	private JTextArea detall = new JTextArea();
 	private JButton sortida = new JButton("Sortir");
 
+	private ActionBotons accioBotons;
+
 	public FinestraPrincipal(String titol, LlistaMaquines llista) throws MaquinaNoValidException{
 		super(titol);
+		this.llista = llista;
 		setSize(800, 450);
 		setLayout(new BorderLayout());
 
@@ -52,9 +59,9 @@ public class FinestraPrincipal extends JFrame {
 		add(detall, BorderLayout.EAST);
 		add(sortida, BorderLayout.SOUTH);
 
-		ActionBotons accioBotons = new ActionBotons(this);
-		comboTipus.addActionListener(accioBotons);
-		comboLab.addActionListener(accioBotons);
+		this.accioBotons = new ActionBotons(this);
+		comboTipus.addActionListener(this.accioBotons);
+		comboLab.addActionListener(this.accioBotons);
 
 		ActionSortir surt = new ActionSortir();
 		sortida.addActionListener(surt);
@@ -134,6 +141,83 @@ public class FinestraPrincipal extends JFrame {
 		panellGraella.repaint();
 	}
 
+	/*	TIPUS */
+	public JComboBox<String> getComboTipus() {
+		return comboTipus;
+	}
+
+	public void filtrarPerTipus(String tipus) throws MaquinaNoValidException {
+		panellGraella.removeAll();
+
+		int num = 0;
+		for (int i = 0; i < llista.getNumElem(); i++) {
+			Maquina m = llista.getMaquina(i);
+			if (coincideixTipus(m, tipus)) {
+				num++;
+			}
+		}
+
+		b = new JButton[num];
+		int files = (int) Math.ceil((double) num / n_col);
+		panellGraella.setLayout(new GridLayout(files > 0 ? files : 1, n_col));
+
+		int index = 0;
+		for (int i = 0; i < llista.getNumElem(); i++) {
+			Maquina m = llista.getMaquina(i);
+			if (coincideixTipus(m, tipus)) {
+				String textBoto = m.getModel() + " (" + m.getCodi() + ")";
+				b[index] = new JButton(textBoto);
+				b[index].setActionCommand(String.valueOf(m.getCodi()));
+				b[index].addActionListener(accioBotons);
+				panellGraella.add(b[index]);
+				index++;
+			}
+		}
+
+		panellGraella.revalidate();
+		panellGraella.repaint();
+	}
+
+
+	/* LABORATORI */
+	public JComboBox<String> getComboLab() {
+		return comboLab;
+	}
+
+	public void filtrarPerLaboratori(String lab) throws MaquinaNoValidException {
+		panellGraella.removeAll();
+
+		int num = 0;
+		for (int i = 0; i < llista.getNumElem(); i++) {
+			Maquina m = llista.getMaquina(i);
+			if (coincideixLaboratori(m, lab)) {
+				num++;
+			}
+		}
+
+		b = new JButton[num];
+		int files = (int) Math.ceil((double) num / n_col);
+		panellGraella.setLayout(new GridLayout(files > 0 ? files : 1, n_col));
+
+		int index = 0;
+		for (int i = 0; i < llista.getNumElem(); i++) {
+			Maquina m = llista.getMaquina(i);
+			if (coincideixLaboratori(m, lab)) {
+				String textBoto = m.getModel() + " (" + m.getCodi() + ")";
+				b[index] = new JButton(textBoto);
+				b[index].setActionCommand(String.valueOf(m.getCodi()));
+				b[index].addActionListener(accioBotons);
+				panellGraella.add(b[index]);
+				index++;
+			}
+		}
+
+		panellGraella.revalidate();
+		panellGraella.repaint();
+	}
+
+
+	/*	MAIN  */
 	public static void main(String[] args) throws MaquinaNoValidException{
 		LlistaMaquines llistaMaq;
 
@@ -146,6 +230,31 @@ public class FinestraPrincipal extends JFrame {
 
 		new FinestraPrincipal("Estat del taller", llistaMaq);
 		
+	}
+
+	
+	/*		PRIVATES	 */
+	private boolean coincideixTipus(Maquina m, String tipus) {
+		if ("Tots".equals(tipus)) {
+			return true;
+		}
+		if ("Filament".equals(tipus)) {
+			return m instanceof MaquinaFilament;
+		}
+		if ("Resina".equals(tipus)) {
+			return m instanceof MaquinaResina;
+		}
+		if ("Talladora laser".equals(tipus)) {
+			return m instanceof MaquinaLaser;
+		}
+		return false;
+	}
+
+	private boolean coincideixLaboratori(Maquina m, String lab) {
+		if (lab == null || "Tots".equals(lab)) {
+			return true;
+		}
+		return Integer.toString(m.getLaboratori()).equals(lab);
 	}
 
 }
