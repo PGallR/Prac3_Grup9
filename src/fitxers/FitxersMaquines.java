@@ -21,7 +21,7 @@ import excepcions.MaquinaNoValidException;
  */
 public class FitxersMaquines {
 
-    private static final String nom_fitxer = "maquines.txt";
+    private static final String nom_fitxer = "src/data/maquines.txt";
 
 
     /**
