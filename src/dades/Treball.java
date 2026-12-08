@@ -5,6 +5,12 @@ import java.io.Serializable;
 import excepcions.*;
 import extras.Data;
 
+/**
+ * Representa un treball enviat a una màquina del taller de fabricació digital.
+ * Emmagatzema la informació del sol·licitant, la màquina assignada, el material,
+ * la durada, les dates de sol·licitud i finalització, i el seu estat d'execució.
+ * Implementa Serializable per a la seva persistència en fitxer binari.
+ */
 public class Treball implements Serializable {
     
     public static final String MATERIAL_FILAMENT = "filament";
@@ -25,15 +31,28 @@ public class Treball implements Serializable {
     private Maquina maquina;
     private Usuari usuari;
 
+    /**
+     * Constructor complet de la classe {@code Treball}. Inicialitza el treball en estat "pendent"
+     * i valida que tots els paràmetres i límits de la màquina siguin correctes.
+     *
+     * @param codi              Codi identificador únic del treball.
+     * @param maquina           Màquina del taller on s'executarà el treball.
+     * @param usuari            Usuari que realitza la sol·licitud.
+     * @param material          Tipus de material ("filament", "resina" o "cap").
+     * @param dataSolicitud     Data i hora en què es registra la sol·licitud.
+     * @param duradaH           Durada estimada del treball en hores.
+     * @param quantitatMaterial Quantitat de material necessari (grams, ml o 0).
+     * @throws TreballNoValidException Si algun paràmetre és nul, fora de rang o incompatible amb la màquina.
+     */
     public Treball(String codi, Maquina maquina, Usuari usuari, String material, 
                     Data dataSolicitud, double duradaH, double quantitatMaterial) throws TreballNoValidException {
         
         if (codi == null || codi.trim().isEmpty()) {
-            throw new TreballNoValidException("El treball ha de tenir una màquina i un usuari assignats.");
+            throw new TreballNoValidException("El codi del treball no pot estar buit.");
         }
 
         if (maquina == null || usuari == null) {
-            throw new TreballNoValidException("El codi del treball no pot estar buit.");
+            throw new TreballNoValidException("El treball ha de tenir una màquina i un usuari assignats.");
         }
 
         if (material == null || (!material.equalsIgnoreCase(MATERIAL_FILAMENT)
@@ -70,12 +89,14 @@ public class Treball implements Serializable {
 
 
     /**
-     * Metode que comprova que el material, la durada maxima i la quantitat siguin compatibles amb el tipus de maquina
-     * @param m
-     * @param mat
-     * @param hores
-     * @param quantitat
-     * @throws TreballNoValidException
+     * Mètode intern que comprova que el material, la durada màxima i la quantitat de material
+     * siguin compatibles amb el tipus de màquina assignada.
+     *
+     * @param m         Màquina assignada al treball.
+     * @param mat       Nom del material en minúscules.
+     * @param hores     Durada del treball en hores.
+     * @param quantitat Quantitat de material sol·licitada.
+     * @throws TreballNoValidException Si s'incompleix alguna restricció pròpia del tipus de màquina.
      */
     private void validarCompatibilitatMaquina(Maquina m, String mat, double hores, double quantitat)
             throws TreballNoValidException {
@@ -118,7 +139,11 @@ public class Treball implements Serializable {
         }
     }
 
-
+    /**
+     * Canvia l'estat del treball de "pendent" a "en curs".
+     *
+     * @throws OperacioTreballNoPermesaException Si el treball no es troba en estat "pendent".
+     */
     public void iniciarTreball() throws OperacioTreballNoPermesaException {
         if (!this.estat.equals(ESTAT_PENDENT)) {
             throw new OperacioTreballNoPermesaException("Nomes es pot iniciar un treball que estigui pendent. Estat actual: " + this.estat);
@@ -126,6 +151,12 @@ public class Treball implements Serializable {
         this.estat = ESTAT_EN_CURS;
     }
 
+    /**
+     * Canvia l'estat del treball d'"en curs" a "acabat" i registra la seva data i hora de finalització.
+     *
+     * @param dataFi Data i hora en què s'ha finalitzat el treball.
+     * @throws OperacioTreballNoPermesaException Si el treball no està "en curs" o {@code dataFi} és nul·la o anterior a la sol·licitud.
+     */
     public void finalitzarTreball(Data dataFi) throws OperacioTreballNoPermesaException {
         if (!this.estat.equals(ESTAT_EN_CURS)) {
             throw new OperacioTreballNoPermesaException("Nomes es pot finalitzar un treball que estigui en curs. Estat actual: " + this.estat);
@@ -138,12 +169,23 @@ public class Treball implements Serializable {
         this.dataFinalitzacio = dataFi.copia();
     }
 
+    /**
+     * Calcula l'import econòmic final que ha de pagar l'usuari pel treball,
+     * combinant el cost d'ús de la màquina amb el descompte o recàrrec del tipus d'usuari.
+     *
+     * @return Import final del treball en euros (€).
+     */
     public double calcularImportFinal() {
         double costUs = maquina.calcularCostMaquina(duradaH, quantitatMaterial);
         return usuari.calcularImport(costUs);
     }
 
-
+    /**
+     * Calcula quants dies han passat des de la data de sol·licitud del treball fins a la data actual indicada.
+     *
+     * @param dataActual Data i hora actual simulada del taller.
+     * @return Nombre de dies d'espera transcorreguts, o {@code 0} si la data és nul·la o anterior.
+     */
     public int calcularDiesEspera(Data dataActual) {
         int diesEspera = 0;
         if (dataActual != null) {
@@ -161,38 +203,83 @@ public class Treball implements Serializable {
      
     // Getters
 
+    /**
+     * Obté el codi identificador del treball.
+     *
+     * @return Codi del treball.
+     */
     public String getCodi() {
         return codi;
     }
 
+    /**
+     * Obté la màquina assignada al treball.
+     *
+     * @return Objecte {@code Maquina} associat al treball.
+     */
     public Maquina getMaquina() {
         return maquina;
     }
 
+    /**
+     * Obté l'usuari que ha sol·licitat el treball.
+     *
+     * @return Objecte {@code Usuari} sol·licitant.
+     */
     public Usuari getUsuari() {
         return usuari;
     }
 
+    /**
+     * Obté el tipus de material utilitzat en el treball.
+     *
+     * @return Tipus de material ("filament", "resina" o "cap").
+     */
     public String getMaterial() {
         return material;
     }
 
+    /**
+     * Obté una còpia de la data i hora en què es va sol·licitar el treball.
+     *
+     * @return Còpia de {@code dataSolicitud}.
+     */
     public Data getDataSolicitud() {
         return dataSolicitud.copia();
     }
 
+    /**
+     * Obté la durada estimada del treball en hores.
+     *
+     * @return Durada en hores.
+     */
     public double getDuradaHores() {
         return duradaH;
     }
 
+    /**
+     * Obté la quantitat de material emprada en el treball.
+     *
+     * @return Quantitat de material (grams de filament, ml de resina o 0).
+     */
     public double getQuantitatMaterial() {
         return quantitatMaterial;
     }
 
+    /**
+     * Obté l'estat actual del treball.
+     *
+     * @return Estat del treball ("pendent", "en curs" o "acabat").
+     */
     public String getEstat() {
         return estat;
     }
 
+    /**
+     * Obté una còpia de la data i hora de finalització del treball.
+     *
+     * @return Còpia de {@code dataFinalitzacio}, o {@code null} si el treball encara no ha acabat.
+     */
     public Data getDataFinalitzacio() {
         Data copiaData = null;
         if (dataFinalitzacio != null) {
@@ -201,6 +288,11 @@ public class Treball implements Serializable {
         return copiaData;
     }
 
+    /**
+     * Retorna una cadena de text descriptiva amb totes les dades rellevants del treball.
+     *
+     * @return Representació textual del treball.
+     */
     @Override 
     public String toString() {
         String infoFi = "";
@@ -215,6 +307,4 @@ public class Treball implements Serializable {
                 " | Sol·licitat: " + dataSolicitud.toString() + 
                 " | Estat: " + estat.toUpperCase() + infoFi;
     }
-} 
-
-
+}

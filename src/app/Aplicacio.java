@@ -5,27 +5,11 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.Scanner;
 
-import dades.Empresa;
-import dades.Estudiant;
-import dades.Investigador;
-import dades.Maquina;
-import dades.MaquinaFilament;
-import dades.MaquinaLaser;
-import dades.MaquinaResina;
-import dades.Treball;
-import dades.Usuari;
-import excepcions.MaquinaNoValidException;
-import excepcions.OperacioTreballNoPermesaException;
-import excepcions.TreballNoValidException;
-import excepcions.UsuariNoValidException;
-import excepcions.ValorInexistent;
+import dades.*;
+import excepcions.*;
 import extras.Data;
-import fitxers.FitxerUsuaris;
-import fitxers.FitxersMaquines;
-import fitxers.FitxersTreballs;
-import llistes.LlistaMaquines;
-import llistes.LlistaTreball;
-import llistes.LlistaUsuaris;
+import fitxers.*;
+import llistes.*;
 
 public class Aplicacio {
 
@@ -654,7 +638,11 @@ public class Aplicacio {
                     boolean coincideix = (tipus == 0 && m instanceof MaquinaFilament)|| (tipus == 1 && m instanceof MaquinaResina)|| (tipus == 2 && m instanceof MaquinaLaser);
                     
                     if (coincideix) {
-                        System.out.println(tr + "\n   -> Fa " + tr.calcularDiesEspera(ara) + " dies que es va sol·licitar");
+                        if (ara.esDataInferior(tr.getDataSolicitud())) {
+                            System.out.println(tr + "\n   -> Pendent: data de sol·licitud posterior a la data actual");
+                        } else {
+                            System.out.println(tr + "\n   -> Fa " + tr.calcularDiesEspera(ara) + " dies que es va sol·licitar");
+                        }
                         hiHaTreballs = true;
                     }
                 }
@@ -677,7 +665,7 @@ public class Aplicacio {
 
             System.out.print("Àlies de l'usuari: ");
             String alies = t.nextLine().trim();
-            llistaUsu.mostrarUsuari(alies); //existeix? BUSCAR MANERA MILLOR
+            System.out.println(llistaUsu.mostrarUsuari(alies));
 
             System.out.print("Mes (1-12): ");
             int mes = Integer.parseInt(t.nextLine().trim());
@@ -730,8 +718,9 @@ public class Aplicacio {
 
             LlistaTreball acabats = llistaTreb.obtenirTreballsAcabatsEntreDates(inici, fi);
 
-            //rec[tipus màquina][tipus usuari]: màquina 0=filament 1=resina 2=làser; usuari 0=estudiant 1=investigador 2=empresa
-            //manera mes neta?
+            if (fi.esDataInferior(inici)) {
+                throw new ValorInexistent("La data final no pot ser anterior a la data inicial.");
+            }
 
             double[][] rec = new double[3][3];
             for (int i = 0; i < acabats.getNumElements(); i++) {
@@ -791,6 +780,15 @@ public class Aplicacio {
             String[] q = t.nextLine().trim().split("[ /:]+");
             Data fi = new Data(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]), Integer.parseInt(q[4]));
 
+            if (fi.esDataInferior(inici)) {
+                throw new ValorInexistent("La data final no pot ser anterior a la data inicial.");
+            }
+
+            if (llistaMaq.getNumElem() == 0) {
+                System.out.println("No hi ha cap màquina registrada al taller.");
+                return;
+            }
+            
             for (int i = 0; i < llistaMaq.getNumElem(); i++) {
                 Maquina m = llistaMaq.getMaquina(i);
                 double hores = llistaTreb.calcularHoresUsMaquinaEntreDates(m.getCodi(), inici, fi);
