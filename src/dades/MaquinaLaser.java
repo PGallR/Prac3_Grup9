@@ -9,8 +9,6 @@ public class MaquinaLaser extends Maquina{
    private double profunditat;
    private static final double PREU_HORA = 15;
    private static final double MAX_HORES = 2;
-   
-   //area de treball?
 
 
    //CONSTRUCTOR
@@ -35,7 +33,10 @@ public class MaquinaLaser extends Maquina{
    }
 
 
-   //GETTERS
+   /**
+    * Getters -> Obtenim el contingut d'atributs (no accessibles)
+    * @return
+    */
    public double getAmplada(){
        return this.amplada;
    }
@@ -47,7 +48,10 @@ public class MaquinaLaser extends Maquina{
    }
 
 
-   //SETTERS
+   /**
+    * Setters -> Determinem el contingut d'atributs (no accessibles)
+    * @return 
+    */
    public void setAmplada(double amp){
        this.amplada=amp;
    }
@@ -67,7 +71,7 @@ public class MaquinaLaser extends Maquina{
 
    //TO STRING
    public String toString(){
-       return (super.toString()+"\n\tPotencia: "+potencia+"n\tAmplada: "+amplada+"\n\tProfunditat: "+profunditat);
+       return (super.toString()+"\n\tPotencia: "+potencia+"\n\tAmplada: "+amplada+"\n\tProfunditat: "+profunditat);
    }
 
 
