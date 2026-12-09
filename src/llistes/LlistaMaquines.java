@@ -1,12 +1,14 @@
 package llistes;
 
+import java.io.Serializable;
+
 import dades.Maquina;
 import dades.MaquinaFilament;
 import dades.MaquinaLaser;
 import dades.MaquinaResina;
 import excepcions.*;
 
-public class LlistaMaquines {
+public class LlistaMaquines implements Serializable {
     
     private static final int MIDA_STANDARD = 50;
     

@@ -35,16 +35,16 @@ public class Aplicacio {
             llistaMaq = new LlistaMaquines();
         }
         try {
-            llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");
+            llistaUsu = FitxerUsuaris.carregarFitxerText("src/data/usuaris.txt");
         } catch (IOException e) {
             System.out.println("No s'han pogut carregar els usuaris: " + e.getMessage());
             llistaUsu = new LlistaUsuaris();
         }
-        File fitxerTreballs = new File("treballs.ser");
+        File fitxerTreballs = new File("src/data/treballs.ser");
         if (fitxerTreballs.exists() && fitxerTreballs.length() > 0) {
             try {
                 llistaTreb = FitxersTreballs.llegirTreballs();
-            } catch (IOException | ClassNotFoundException e) {
+            } catch (IOException e) {
                 System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
                 llistaTreb = new LlistaTreball();
             }
@@ -131,7 +131,7 @@ public class Aplicacio {
                     if (teclat.nextLine().trim().equalsIgnoreCase("s")) {
                         try {
                             FitxersMaquines.guardarMaquines(llistaMaq);
-                            FitxerUsuaris.guardarFitxerText("usuaris.txt", llistaUsu);
+                            FitxerUsuaris.guardarFitxerText("src/data/usuaris.txt", llistaUsu);
                             FitxersTreballs.guardarTreballs(llistaTreb);
                             System.out.println("Dades desades correctament.");
                         } catch (IOException | MaquinaNoValidException e) {
@@ -803,10 +803,11 @@ public class Aplicacio {
         }
     }
 
-    //OPCIO 16
+    // OPCIO 16
     /**
-     * Mètode que calcula quin tipus d'usuari ha fet servir més hores de màquina. Empat -> qualsevol dels usuaris
-     * @param t
+     * Calcula quin usuari d'un tipus determinat ha fet servir més hores de màquina.
+     *
+     * @param t scanner utilitzat per llegir l'entrada
      */
     private static void calcularUsuariMesHores(Scanner t) {
         try {
@@ -823,12 +824,17 @@ public class Aplicacio {
             for (int i = 0; i < llistaUsu.getNumElem(); i++) {
 
                 Usuari u = llistaUsu.getUsuari(i);
-                boolean coincideix = (tipus == 1 && u instanceof Estudiant)|| (tipus == 2 && u instanceof Investigador)|| (tipus == 3 && u instanceof Empresa);
-                if (coincideix) {
-                    double hores = llistaTreb.calcularHoresTotalsUsuari(u.getAlias());
-                    if (hores > maxHores) { //ens quedem amb el primer que trobem 
-                        maxHores = hores;
-                        millor = u;
+                if (u != null){
+                    boolean coincideix = (tipus == 1 && u instanceof Estudiant)|| 
+                                         (tipus == 2 && u instanceof Investigador)|| 
+                                         (tipus == 3 && u instanceof Empresa);
+                    
+                    if (coincideix) {
+                        double hores = llistaTreb.calcularHoresTotalsUsuari(u.getAlias());
+                        if (hores > maxHores) { //ens quedem amb el primer que trobem 
+                            maxHores = hores;
+                            millor = u;
+                        }
                     }
                 }
             }

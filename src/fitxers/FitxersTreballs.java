@@ -15,7 +15,7 @@ import llistes.LlistaTreball;
 
 public class FitxersTreballs {
     
-    private static final String nom_fitxer = "treballs.ser";        // Nom del fitxer serialitzat de informació de treballs
+    private static final String nom_fitxer = "src/data/treballs.ser";        // Nom del fitxer serialitzat de informació de treballs
     
     /*ENCARA FALTA REVISAR ALGUNS CASOS D'ERROR I FER JOC DE PROVES */
 
