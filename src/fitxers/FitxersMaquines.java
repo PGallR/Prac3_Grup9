@@ -43,9 +43,12 @@ public class FitxersMaquines {
             String linia = inputFile.readLine();
 
             while (linia != null) {
-
+            try {
                 tractarLinia(linia, llista);
-
+            } catch (IllegalArgumentException e) {
+                throw new MaquinaNoValidException(
+                        "Dades incorrectes: " + e.getMessage());
+            }
                 linia = inputFile.readLine();
             }
 

@@ -1,5 +1,5 @@
 package dades;
-
+import excepcions.UsuariNoValidException;
 
 
 /**
@@ -12,9 +12,19 @@ public class Estudiant extends Usuari {
 
 
     public Estudiant(String alias, String nom, String correu,
-                     String ensenyament, int anyInici) {
+                     String ensenyament, int anyInici) 
+                     throws UsuariNoValidException {
 
         super(alias, nom, correu);
+
+        if (ensenyament == null) {
+        throw new UsuariNoValidException( "L'ensenyament no pot estar buit.");
+        }
+
+         if (anyInici <= 0) {
+        throw new UsuariNoValidException("L'any d'inici ha de ser positiu.");
+        }
+
 
         this.ensenyament = ensenyament;
         this.anyInici = anyInici;
@@ -60,7 +70,7 @@ public class Estudiant extends Usuari {
      * @return còpia de l'estudiant
      */
     @Override
-    public Estudiant copia() {
+    public Estudiant copia() throws UsuariNoValidException {
 
         return new Estudiant(getAlias(), getNom(), getCorreu(),
                             ensenyament, anyInici);

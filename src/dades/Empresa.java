@@ -1,4 +1,5 @@
 package dades;
+import excepcions.UsuariNoValidException;
 
 /**
  * Classe que representa una empresa externa.
@@ -10,12 +11,22 @@ public class Empresa extends Usuari {
 
 
     public Empresa(String alias, String nom, String correu,
-                   String cif, String personaContacte) {
+                   String cif, String personaContacte)   
+                   throws UsuariNoValidException {
+
 
         super(alias, nom, correu);
 
+        if (cif == null) {
+        throw new UsuariNoValidException("El CIF no pot estar buit.");
+        }
+
+         if (personaContacte == null) {
+        throw new UsuariNoValidException("La persona de contacte no pot estar buida.");
+        }
         this.cif = cif;
         this.personaContacte = personaContacte;
+
     }
 
 
@@ -57,7 +68,7 @@ public class Empresa extends Usuari {
      * @return còpia de l'empresa
      */
     @Override
-    public Empresa copia() {
+    public Empresa copia() throws UsuariNoValidException {
 
         return new Empresa(getAlias(), getNom(), getCorreu(),
                         cif, personaContacte);
