@@ -9,7 +9,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 import dades.Treball;
-import data.*;
 import excepcions.*;
 import llistes.LlistaTreball;
 
