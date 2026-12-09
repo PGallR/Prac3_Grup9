@@ -1,13 +1,10 @@
 package dades;
 
+import java.io.Serializable;
 
-public abstract class Maquina {
+
+public abstract class Maquina implements Serializable{
   
-   // les característiques pròpies de la màquina.
-   // Cada tipus de màquina ha de saber calcular el cost d’ús d’un treball a partir de
-   // - les hores
-   // - la quantitat de material.
-
 
    //EXCEPCIONS
 
@@ -23,10 +20,13 @@ public abstract class Maquina {
 
 
    public Maquina(int codi, String model, int laboratori){
-       //preguntar quins paràmetres controlar
-       //nombres negatius?
+
        //s'ha de comprovar en una enum que siguin vàlids el model i el laboratori?
-       //quins models i laboratoris s'inclouen?
+
+       if(codi <0 || laboratori <0){
+        throw new IllegalArgumentException("Tots els paràmetres han de ser positius\n");
+       }
+
        this.codi = codi;
        this.model = model;
        this.laboratori = laboratori;
@@ -40,7 +40,10 @@ public abstract class Maquina {
    }
 
 
-   /*GETTERS */
+   /**
+    * Getters -> Obtenim el contingut d'atributs (no accessibles)
+    * @return
+    */
    public int getCodi(){
        return codi;
    }
@@ -55,7 +58,10 @@ public abstract class Maquina {
        return laboratori;
    }
   
-   /*SETTERS */
+    /**
+    * Setters -> Determinem el contingut d'atributs (no accessibles)
+    * @return
+    */
    public void setCodi(int codi){
        this.codi=codi;
    }
@@ -71,21 +77,24 @@ public abstract class Maquina {
    }
 
 
-   //TO STRING
+
+   /**   (non-Javadoc)
+    * toString retorna el contingut de la Maquina en format text 
+    * @see java.lang.Object#toString()
+    */
    @Override
    public String toString() {
        return "Màquina:\n\tCodi=>"+this.codi+"\n\tModel=>"+this.model+"\n\tLaboratori=>"+laboratori;
    }
 
 
-   //COPIA
-   //public Maquina creaCopia(){
-     //  return new Maquina (this.codi, this.model, this.laboratori);
-   //}
 
-   public abstract Maquina creaCopiaMaquina();
+   //public abstract Maquina creaCopiaMaquina();
 
-   //CALCUL COST
+   /**   (non-Javadoc)
+    * Calcula el cost d;un treball a partir d'un temps i el preu del material
+    * @see dades.Maquina#calcularCostMaquina(double, double)
+    */
    public abstract double calcularCostMaquina(double temps, double material);
 
 

@@ -41,7 +41,10 @@ public class MaquinaFilament extends Maquina{
    }
 
 
-   //GETTERS
+   /**
+    * Getters -> Obtenim el contingut d'atributs (no accessibles)
+    * @return
+    */
    public double getAmplada(){
        return this.amplada;
    }
@@ -56,7 +59,10 @@ public class MaquinaFilament extends Maquina{
    }
 
 
-   //SETTERS
+   /**
+    * Setters -> Determinem el contingut d'atributs (no accessibles)
+    * @return
+    */
    public void setAmplada(double a){
        this.amplada=a;
    }
@@ -87,7 +93,7 @@ public class MaquinaFilament extends Maquina{
    //comparem codi? Atributs??
 
 
-   //CALCUL COST
+
    @Override
    public double calcularCostMaquina(double hores, double material){
        if(hores>MAX_HORES){

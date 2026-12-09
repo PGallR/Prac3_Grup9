@@ -27,15 +27,15 @@ public class Aplicacio {
 
         ara = new Data(1, 1, 2026, 0, 0);
 
-        //carreguem llistes
+        //carreguem llistes, comprovant input/output exception 
         try {
-            llistaMaq = FitxersMaquines.llegirMaquines();
+            llistaMaq = FitxersMaquines.llegirMaquines();   //maquina
         } catch (IOException | MaquinaNoValidException | NumberFormatException e) {
             System.out.println("No s'han pogut carregar les màquines: " + e.getMessage());
             llistaMaq = new LlistaMaquines();
         }
         try {
-            llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");
+            llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");    //usuaris
         } catch (IOException e) {
             System.out.println("No s'han pogut carregar els usuaris: " + e.getMessage());
             llistaUsu = new LlistaUsuaris();
@@ -43,8 +43,8 @@ public class Aplicacio {
         File fitxerTreballs = new File("treballs.ser");
         if (fitxerTreballs.exists() && fitxerTreballs.length() > 0) {
             try {
-                llistaTreb = FitxersTreballs.llegirTreballs();
-            } catch (IOException | ClassNotFoundException e) {
+                llistaTreb = FitxersTreballs.llegirTreballs();  //treballs
+            } catch (IOException e) {
                 System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
                 llistaTreb = new LlistaTreball();
             }
@@ -56,8 +56,8 @@ public class Aplicacio {
             mostrarMenu();
             try {
                 opcio = Integer.parseInt(teclat.nextLine().trim());
-            } catch (NumberFormatException e) {
-                opcio = 0; //x defecte
+            } catch (NumberFormatException e) { //si rebem un string o valor no numèric
+                opcio = 0; //posem per defecte
             }
 
             switch (opcio) {
@@ -141,11 +141,11 @@ public class Aplicacio {
                     break;
 
                 default:
-                    System.out.println("Només s'accepten números entre l'1 i el 17\n");
+                    System.out.println("Només s'accepten números entre l'1 i el 17\n"); //si es qualsevol valor fora de rang, indiquem
             }
         } while (opcio != 17);
 
-        teclat.close();
+        teclat.close(); //tanquem teclat
     }
 
     /**
@@ -180,12 +180,12 @@ public class Aplicacio {
      */
     private static void indicarDataHora(Scanner t) {
 
-        System.out.println("Data i hora actuals:" + ara);
+        System.out.println("Data i hora actuals:" + ara);   
         System.out.print("Nova data i hora (dd/mm/aaaa hh:mm): ");
 
         try {
 
-            String[] p = t.nextLine().trim().split("[ /:]+");
+            String[] p = t.nextLine().trim().split("[ /:]+");   //legim per teclat
             ara = new Data(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]), Integer.parseInt(p[4]));
             System.out.println("Ara som a:" + ara);
 
@@ -210,18 +210,18 @@ public class Aplicacio {
 
             switch (op) {
                 case 1: {
-                    System.out.println("0. Totes\n1. Filament\n2. Resina\n3. Làser");
-                    int tipus = Integer.parseInt(t.nextLine().trim());
-                    if (tipus < 0 || tipus > 3) {
-                        System.out.println("No vàlida: nombre entre 0 i 3\n");
+                    System.out.println("0. Totes\n1. Filament\n2. Resina\n3. Làser");   //tipus
+                    int tipus = Integer.parseInt(t.nextLine().trim());  //llegim tipus
+                    if (tipus < 0 || tipus > 3) {   //comprovacio de rang
+                        System.out.println("No vàlida: nombre entre 0 i 3\n");  //imprimim directament (no cal excepcio especifica)
                     } else {
-                        System.out.println(llistaMaq.mostrarDadesMaquines(tipus));
+                        System.out.println(llistaMaq.mostrarDadesMaquines(tipus));  //print
                     }
                     break;
                 }
                 case 2: {
-                    System.out.println("0. Tots\n1. Estudiants\n2. Investigadors\n3. Empreses");
-                    int tipus = Integer.parseInt(t.nextLine().trim());
+                    System.out.println("0. Tots\n1. Estudiants\n2. Investigadors\n3. Empreses");  
+                    int tipus = Integer.parseInt(t.nextLine().trim());  
                     if (tipus < 0 || tipus > 3) {
                         System.out.println("No vàlida: nombre entre 0 i 3\n");
                     } else {
@@ -240,24 +240,24 @@ public class Aplicacio {
                     System.out.println("No vàlida: nombre entre 1 i 3\n");
             }
 
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException e) { //no rebem string
             System.out.println("Cal introduir un nombre.");
 
-        } catch (TreballNoValidException e) {
+        } catch (TreballNoValidException e) {   //exc treball valid
             System.out.println("Error: " + e.getMessage());
         }
     }
 
     //OPCIO 3
     /**
-     * Afegeix una nova impressora 3d de filament
+     * Afegeix una nova impressora 3d de filament, despres de demanar-los per teclat
      * @param t
      */
     private static void afegirImpressoraFilament(Scanner t) {
         try {
 
-            System.out.print("Codi: ");
-            int codi = Integer.parseInt(t.nextLine().trim());
+            System.out.print("Codi: "); //llegim tots els paràmetres per teclat
+            int codi = Integer.parseInt(t.nextLine().trim());  
             System.out.print("Model: ");
             String model = t.nextLine().trim();
             System.out.print("Laboratori: ");
@@ -271,20 +271,20 @@ public class Aplicacio {
             System.out.print("Diàmetre del filament (mm): ");
             double diametre = Double.parseDouble(t.nextLine().trim());
 
-            for (int i = 0; i < llistaMaq.getNumElem(); i++) {
+            for (int i = 0; i < llistaMaq.getNumElem(); i++) {  
                 if (llistaMaq.getMaquina(i).getCodi() == codi) {
-                    throw new MaquinaNoValidException("Ja existeix una màquina amb el codi " + codi);
+                    throw new MaquinaNoValidException("Ja existeix una màquina amb el codi " + codi);   //codi igual?
                 }
             }
 
             llistaMaq.afegirMaquinaFilament(
-                    new MaquinaFilament(codi, model, laboratori, amplada, alcada, profunditat, diametre));
+                new MaquinaFilament(codi, model, laboratori, amplada, alcada, profunditat, diametre));  //afegim la impressora
             System.out.println("Impressora de filament afegida.");
 
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException e) { //comprovem numero
             System.out.println("Error: cal introduir un valor numèric.");
 
-        } catch (IllegalArgumentException | MaquinaNoValidException e) {
+        } catch (IllegalArgumentException | MaquinaNoValidException e) {    //argument no valid o parametres no valids
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -297,7 +297,7 @@ public class Aplicacio {
     private static void afegirImpressoraResina(Scanner t) {
         try {
 
-            System.out.print("Codi: ");
+            System.out.print("Codi: "); //llegim tots els paràmetres per teclat
             int codi = Integer.parseInt(t.nextLine().trim());
             System.out.print("Model: ");
             String model = t.nextLine().trim();
@@ -309,12 +309,12 @@ public class Aplicacio {
             int resolucio = Integer.parseInt(t.nextLine().trim());
 
             for (int i = 0; i < llistaMaq.getNumElem(); i++) {
-                if (llistaMaq.getMaquina(i).getCodi() == codi) {
+                if (llistaMaq.getMaquina(i).getCodi() == codi) {    //codi igual?
                     throw new MaquinaNoValidException("Ja existeix una màquina amb el codi " + codi);
                 }
             }
 
-            llistaMaq.afegirMaquinaResina(new MaquinaResina(codi, model, laboratori, capacitat, resolucio));
+            llistaMaq.afegirMaquinaResina(new MaquinaResina(codi, model, laboratori, capacitat, resolucio));    //afegir la impressora
             System.out.println("Impressora de resina afegida.");
 
         } catch (NumberFormatException e) {
@@ -352,7 +352,7 @@ public class Aplicacio {
                 }
             }
 
-            llistaMaq.afegirMaquinaLaser(new MaquinaLaser(codi, model, laboratori, potencia, amplada, profunditat));
+            llistaMaq.afegirMaquinaLaser(new MaquinaLaser(codi, model, laboratori, potencia, amplada, profunditat));    //afegir la talladora
             System.out.println("Talladora làser afegida.");
 
         } catch (NumberFormatException e) {
@@ -513,7 +513,7 @@ public class Aplicacio {
     }
 
 
-    
+
     /**
      * Cerca un usuari a partir del seu àlies.
      * @param alies àlies de l'usuari
