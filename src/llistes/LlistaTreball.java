@@ -3,15 +3,11 @@ package llistes;
 import excepcions.*;
 import extras.*;
 import dades.*;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
 
 
 public class LlistaTreball implements Serializable {
+    private static final long serialVersionUID = 1L;
     private static final int CAPACITAT_INICIAL = 50;
 
     private Treball[] llista;

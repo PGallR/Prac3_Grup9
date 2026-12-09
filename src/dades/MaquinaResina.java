@@ -34,7 +34,10 @@ public class MaquinaResina extends Maquina{
    }
 
 
-   //GETTERS
+   /**
+    * Getters -> Obtenim el contingut d'atributs (no accessibles)
+    * @return
+    */
    public double getCapacitat(){
        return this.capacitat;
    }
@@ -43,12 +46,21 @@ public class MaquinaResina extends Maquina{
    }
 
 
-   //SETTERS => falta control d'errors
+   /**
+    * Setters -> Determinem el contingut d'atributs (no accessibles)
+    * @return
+    */
    public void setCapacitat(int cap){
-       capacitat=cap;
+        if(cap<=0){
+            throw new IllegalArgumentException("La capacitat ha de tenir un valor positiu");
+        }
+        capacitat=cap;
    }
    public void setResolucio(int res){
-       resolucio=res;
+        if(res<=0){
+            throw new IllegalArgumentException("La resolucio ha de tenir un valor positiu");
+        }
+        resolucio=res;
    }
 
 

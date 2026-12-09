@@ -10,8 +10,6 @@ import dades.Maquina;
 import dades.MaquinaFilament;
 import dades.MaquinaResina;
 import dades.MaquinaLaser;
-import data.*;
-
 import llistes.LlistaMaquines;
 import excepcions.MaquinaNoValidException;
 
@@ -43,9 +41,12 @@ public class FitxersMaquines {
             String linia = inputFile.readLine();
 
             while (linia != null) {
-
+            try {
                 tractarLinia(linia, llista);
-
+            } catch (IllegalArgumentException e) {
+                throw new MaquinaNoValidException(
+                        "Dades incorrectes: " + e.getMessage());
+            }
                 linia = inputFile.readLine();
             }
 

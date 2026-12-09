@@ -1,5 +1,5 @@
 package dades;
-
+import excepcions.UsuariNoValidException;
 
 /**
  * Classe que representa un usuari investigador.
@@ -11,9 +11,18 @@ public class Investigador extends Usuari {
 
 
     public Investigador(String alias, String nom, String correu,
-                        String departament, String codiProjecte) {
+                        String departament, String codiProjecte)  
+                        throws UsuariNoValidException {
 
         super(alias, nom, correu);
+
+        if (departament == null) {
+        throw new UsuariNoValidException("El departament no pot estar buit.");
+        }
+
+        if (codiProjecte == null) {
+        throw new UsuariNoValidException("El codi del projecte no pot estar buit.");
+        }
 
         this.departament = departament;
         this.codiProjecte = codiProjecte;
@@ -57,7 +66,8 @@ public class Investigador extends Usuari {
      * @return còpia de l'investigador
      */
     @Override
-    public Investigador copia(){
+    public Investigador copia() throws UsuariNoValidException {
+
 
         return new Investigador(getAlias(), getNom(), getCorreu(),
                                 departament, codiProjecte);

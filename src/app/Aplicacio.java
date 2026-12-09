@@ -27,15 +27,15 @@ public class Aplicacio {
 
         ara = new Data(1, 1, 2026, 0, 0);
 
-        //carreguem llistes
+        //carreguem llistes, comprovant input/output exception 
         try {
-            llistaMaq = FitxersMaquines.llegirMaquines();
+            llistaMaq = FitxersMaquines.llegirMaquines();   //maquina
         } catch (IOException | MaquinaNoValidException | NumberFormatException e) {
             System.out.println("No s'han pogut carregar les màquines: " + e.getMessage());
             llistaMaq = new LlistaMaquines();
         }
         try {
-            llistaUsu = FitxerUsuaris.carregarFitxerText("src/data/usuaris.txt");
+            llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");    //usuaris
         } catch (IOException e) {
             System.out.println("No s'han pogut carregar els usuaris: " + e.getMessage());
             llistaUsu = new LlistaUsuaris();
@@ -43,7 +43,7 @@ public class Aplicacio {
         File fitxerTreballs = new File("src/data/treballs.ser");
         if (fitxerTreballs.exists() && fitxerTreballs.length() > 0) {
             try {
-                llistaTreb = FitxersTreballs.llegirTreballs();
+                llistaTreb = FitxersTreballs.llegirTreballs();  //treballs
             } catch (IOException e) {
                 System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
                 llistaTreb = new LlistaTreball();
@@ -56,8 +56,8 @@ public class Aplicacio {
             mostrarMenu();
             try {
                 opcio = Integer.parseInt(teclat.nextLine().trim());
-            } catch (NumberFormatException e) {
-                opcio = 0; //x defecte
+            } catch (NumberFormatException e) { //si rebem un string o valor no numèric
+                opcio = 0; //posem per defecte
             }
 
             switch (opcio) {
@@ -141,11 +141,11 @@ public class Aplicacio {
                     break;
 
                 default:
-                    System.out.println("Només s'accepten números entre l'1 i el 17\n");
+                    System.out.println("Només s'accepten números entre l'1 i el 17\n"); //si es qualsevol valor fora de rang, indiquem
             }
         } while (opcio != 17);
 
-        teclat.close();
+        teclat.close(); //tanquem teclat
     }
 
     /**
@@ -180,12 +180,12 @@ public class Aplicacio {
      */
     private static void indicarDataHora(Scanner t) {
 
-        System.out.println("Data i hora actuals:" + ara);
+        System.out.println("Data i hora actuals:" + ara);   
         System.out.print("Nova data i hora (dd/mm/aaaa hh:mm): ");
 
         try {
 
-            String[] p = t.nextLine().trim().split("[ /:]+");
+            String[] p = t.nextLine().trim().split("[ /:]+");   //legim per teclat
             ara = new Data(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]), Integer.parseInt(p[4]));
             System.out.println("Ara som a:" + ara);
 
@@ -210,18 +210,18 @@ public class Aplicacio {
 
             switch (op) {
                 case 1: {
-                    System.out.println("0. Totes\n1. Filament\n2. Resina\n3. Làser");
-                    int tipus = Integer.parseInt(t.nextLine().trim());
-                    if (tipus < 0 || tipus > 3) {
-                        System.out.println("No vàlida: nombre entre 0 i 3\n");
+                    System.out.println("0. Totes\n1. Filament\n2. Resina\n3. Làser");   //tipus
+                    int tipus = Integer.parseInt(t.nextLine().trim());  //llegim tipus
+                    if (tipus < 0 || tipus > 3) {   //comprovacio de rang
+                        System.out.println("No vàlida: nombre entre 0 i 3\n");  //imprimim directament (no cal excepcio especifica)
                     } else {
-                        System.out.println(llistaMaq.mostrarDadesMaquines(tipus));
+                        System.out.println(llistaMaq.mostrarDadesMaquines(tipus));  //print
                     }
                     break;
                 }
                 case 2: {
-                    System.out.println("0. Tots\n1. Estudiants\n2. Investigadors\n3. Empreses");
-                    int tipus = Integer.parseInt(t.nextLine().trim());
+                    System.out.println("0. Tots\n1. Estudiants\n2. Investigadors\n3. Empreses");  
+                    int tipus = Integer.parseInt(t.nextLine().trim());  
                     if (tipus < 0 || tipus > 3) {
                         System.out.println("No vàlida: nombre entre 0 i 3\n");
                     } else {
@@ -240,24 +240,24 @@ public class Aplicacio {
                     System.out.println("No vàlida: nombre entre 1 i 3\n");
             }
 
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException e) { //no rebem string
             System.out.println("Cal introduir un nombre.");
 
-        } catch (TreballNoValidException e) {
+        } catch (TreballNoValidException e) {   //exc treball valid
             System.out.println("Error: " + e.getMessage());
         }
     }
 
     //OPCIO 3
     /**
-     * Afegeix una nova impressora 3d de filament
+     * Afegeix una nova impressora 3d de filament, despres de demanar-los per teclat
      * @param t
      */
     private static void afegirImpressoraFilament(Scanner t) {
         try {
 
-            System.out.print("Codi: ");
-            int codi = Integer.parseInt(t.nextLine().trim());
+            System.out.print("Codi: "); //llegim tots els paràmetres per teclat
+            int codi = Integer.parseInt(t.nextLine().trim());  
             System.out.print("Model: ");
             String model = t.nextLine().trim();
             System.out.print("Laboratori: ");
@@ -271,20 +271,20 @@ public class Aplicacio {
             System.out.print("Diàmetre del filament (mm): ");
             double diametre = Double.parseDouble(t.nextLine().trim());
 
-            for (int i = 0; i < llistaMaq.getNumElem(); i++) {
+            for (int i = 0; i < llistaMaq.getNumElem(); i++) {  
                 if (llistaMaq.getMaquina(i).getCodi() == codi) {
-                    throw new MaquinaNoValidException("Ja existeix una màquina amb el codi " + codi);
+                    throw new MaquinaNoValidException("Ja existeix una màquina amb el codi " + codi);   //codi igual?
                 }
             }
 
             llistaMaq.afegirMaquinaFilament(
-                    new MaquinaFilament(codi, model, laboratori, amplada, alcada, profunditat, diametre));
+                new MaquinaFilament(codi, model, laboratori, amplada, alcada, profunditat, diametre));  //afegim la impressora
             System.out.println("Impressora de filament afegida.");
 
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException e) { //comprovem numero
             System.out.println("Error: cal introduir un valor numèric.");
 
-        } catch (IllegalArgumentException | MaquinaNoValidException e) {
+        } catch (IllegalArgumentException | MaquinaNoValidException e) {    //argument no valid o parametres no valids
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -297,7 +297,7 @@ public class Aplicacio {
     private static void afegirImpressoraResina(Scanner t) {
         try {
 
-            System.out.print("Codi: ");
+            System.out.print("Codi: "); //llegim tots els paràmetres per teclat
             int codi = Integer.parseInt(t.nextLine().trim());
             System.out.print("Model: ");
             String model = t.nextLine().trim();
@@ -309,12 +309,12 @@ public class Aplicacio {
             int resolucio = Integer.parseInt(t.nextLine().trim());
 
             for (int i = 0; i < llistaMaq.getNumElem(); i++) {
-                if (llistaMaq.getMaquina(i).getCodi() == codi) {
+                if (llistaMaq.getMaquina(i).getCodi() == codi) {    //codi igual?
                     throw new MaquinaNoValidException("Ja existeix una màquina amb el codi " + codi);
                 }
             }
 
-            llistaMaq.afegirMaquinaResina(new MaquinaResina(codi, model, laboratori, capacitat, resolucio));
+            llistaMaq.afegirMaquinaResina(new MaquinaResina(codi, model, laboratori, capacitat, resolucio));    //afegir la impressora
             System.out.println("Impressora de resina afegida.");
 
         } catch (NumberFormatException e) {
@@ -352,7 +352,7 @@ public class Aplicacio {
                 }
             }
 
-            llistaMaq.afegirMaquinaLaser(new MaquinaLaser(codi, model, laboratori, potencia, amplada, profunditat));
+            llistaMaq.afegirMaquinaLaser(new MaquinaLaser(codi, model, laboratori, potencia, amplada, profunditat));    //afegir la talladora
             System.out.println("Talladora làser afegida.");
 
         } catch (NumberFormatException e) {
@@ -434,126 +434,229 @@ public class Aplicacio {
 
     //OPCIO 8
     /**
-     * Enviar un treball a una màquina. Si l'usuari es troba a la llista, indiquem l'àlies. Si no, demanarà la resta d'informació per afegir-lo
-     * @param t
+     * Envia un treball a una màquina del taller.
+     * @param t variable Scanner
      */
     private static void enviarTreball(Scanner t) {
+
         try {
+
+            // Buscar o crear l'usuari
             System.out.print("Àlies de l'usuari: ");
             String alies = t.nextLine().trim();
 
-            //Es troba a la llista?
-            Usuari usuari = null;
-            for (int i = 0; i < llistaUsu.getNumElem(); i++) {
-                if (llistaUsu.getUsuari(i).getAlias().equalsIgnoreCase(alies)) {
-                    usuari = llistaUsu.getUsuari(i);
-                }
-            }
-
-            //FER SUBRUTINA D'AIXO
+            Usuari usuari = buscarUsuari(alies);
             boolean usuariNou = false;
+
             if (usuari == null) {
                 usuariNou = true;
-                System.out.println("Usuari nou. Cal introduir la resta de dades.");
-                System.out.print("Nom: ");
-                String nom = t.nextLine().trim();
-                System.out.print("Correu electrònic: ");
-                String correu = t.nextLine().trim();
-                System.out.print("Tipus (1. Estudiant, 2. Investigador, 3. Empresa): ");
-                int tipus = Integer.parseInt(t.nextLine().trim());
-                if (tipus == 1) {
-                    System.out.print("Ensenyament: ");
-                    String ensenyament = t.nextLine().trim();
-                    System.out.print("Any d'inici dels estudis: ");
-                    int any = Integer.parseInt(t.nextLine().trim());
-                    usuari = new Estudiant(alies, nom, correu, ensenyament, any);
-                } else if (tipus == 2) {
-                    System.out.print("Departament: ");
-                    String departament = t.nextLine().trim();
-                    System.out.print("Codi del projecte: ");
-                    String projecte = t.nextLine().trim();
-                    usuari = new Investigador(alies, nom, correu, departament, projecte);
-                } else if (tipus == 3) {
-                    System.out.print("CIF: ");
-                    String cif = t.nextLine().trim();
-                    System.out.print("Persona de contacte: ");
-                    String contacte = t.nextLine().trim();
-                    usuari = new Empresa(alies, nom, correu, cif, contacte);
-                } else {
-                    throw new UsuariNoValidException("Tipus d'usuari no vàlid.");
-                }
+                usuari = crearUsuari(t, alies);
             }
 
-            //buscar maquina
+            // Buscar la màquina
             System.out.print("Codi de la màquina: ");
             int codiMaq = Integer.parseInt(t.nextLine().trim());
-            Maquina maquina = null;
-            for (int i = 0; i < llistaMaq.getNumElem(); i++) {
-                if (llistaMaq.getMaquina(i).getCodi() == codiMaq) {
-                    maquina = llistaMaq.getMaquina(i);
-                }
-            }
-            if (maquina == null) {
-                throw new MaquinaNoValidException("No hi ha cap màquina amb el codi " + codiMaq);
-            }
 
-            // buscar material
-            System.out.print("Material (1. Filament, 2. Resina, 3. Cap): ");
-            int opMaterial = Integer.parseInt(t.nextLine().trim());
-            String material;
-            if (opMaterial == 1) {
-                material = Treball.MATERIAL_FILAMENT;
-            } else if (opMaterial == 2) {
-                material = Treball.MATERIAL_RESINA;
-            } else if (opMaterial == 3) {
-                material = Treball.MATERIAL_CAP;
-            } else {
-                throw new TreballNoValidException("Material no vàlid.");
-            }
+            Maquina maquina = buscarMaquina(codiMaq);
 
+            // Demanar el material
+            String material = demanarMaterial(t);
+
+            // Demanar la durada i la quantitat
             System.out.print("Durada (hores): ");
             double hores = Double.parseDouble(t.nextLine().trim());
+
             double quantitat = 0;
-            if (opMaterial != 3) {
-                System.out.print("Quantitat de material de filament o ml de resina): ");
+
+            if (!material.equals(Treball.MATERIAL_CAP)) {
+                System.out.print("Quantitat de material (g o ml): ");
                 quantitat = Double.parseDouble(t.nextLine().trim());
             }
 
-            //comprovar capacitat
-            if (maquina instanceof MaquinaResina && quantitat > ((MaquinaResina) maquina).getCapacitat()) {
-                throw new TreballNoValidException("La quantitat de resina supera la capacitat del tanc ("
-                        + ((MaquinaResina) maquina).getCapacitat() + " ml)");
-            }
-
-            
+            // Generar el codi del treball
             int n = llistaTreb.getNumElements() + 1;
+
             while (llistaTreb.cercarCodi("T" + n) != null) {
                 n++;
             }
+
             String codiTreball = "T" + n;
 
-            //comprovacio altres parametres
-            Treball nou = new Treball(codiTreball, maquina, usuari, material, ara.copia(), hores, quantitat);
+            // Crear el treball
+            Treball nou = new Treball(codiTreball, maquina, usuari,
+                    material, ara.copia(), hores, quantitat);
 
-            double espera = llistaTreb.calcularTempsEsperaMaquina(codiMaq); 
+            double espera = llistaTreb.calcularTempsEsperaMaquina(codiMaq);
 
-            //comprovacio treballs pendents, afegir usuari
+            // Afegir el treball i l'usuari si és nou
             llistaTreb.afegirTreball(nou);
+
             if (usuariNou) {
                 llistaUsu.afegirUsuari(usuari);
             }
 
+            // Mostrar els resultats
             System.out.println("Treball enviat amb codi " + codiTreball);
             System.out.println("Temps d'espera estimat: " + espera + " h");
-            System.out.printf("Import per a l'usuari: %.2f €%n", nou.calcularImportFinal());
+            System.out.printf("Import per a l'usuari: %.2f €%n",
+                    nou.calcularImportFinal());
 
         } catch (NumberFormatException e) {
+
             System.out.println("Error: cal introduir un valor numèric.");
 
-        } catch (MaquinaNoValidException | TreballNoValidException | UsuariNoValidException| IllegalArgumentException e) {
+        } catch (MaquinaNoValidException | TreballNoValidException |
+                UsuariNoValidException | IllegalArgumentException e) {
+
             System.out.println("Error: " + e.getMessage());
         }
     }
+
+
+
+    /**
+     * Cerca un usuari a partir del seu àlies.
+     * @param alies àlies de l'usuari
+     * @return usuari trobat o null si no existeix
+     */
+    private static Usuari buscarUsuari(String alies)
+            throws UsuariNoValidException {
+
+        Usuari usuari = null;
+        int i = 0;
+
+        while (i < llistaUsu.getNumElem() && usuari == null) {
+
+            if (llistaUsu.getUsuari(i).getAlias().equalsIgnoreCase(alies)) {
+                usuari = llistaUsu.getUsuari(i);
+            }
+
+            i++;
+        }
+
+        return usuari;
+    }
+
+    /**
+     * Demana les dades necessàries per crear un usuari nou.
+     * @param t variable Scanner
+     * @param alies àlies del nou usuari
+     * @return usuari creat
+     */
+    private static Usuari crearUsuari(Scanner t, String alies)
+            throws UsuariNoValidException {
+
+        Usuari usuari;
+
+        System.out.println("Usuari nou. Cal introduir la resta de dades.");
+
+        System.out.print("Nom: ");
+        String nom = t.nextLine().trim();
+
+        System.out.print("Correu electrònic: ");
+        String correu = t.nextLine().trim();
+
+        System.out.print("Tipus (1. Estudiant, 2. Investigador, 3. Empresa): ");
+        int tipus = Integer.parseInt(t.nextLine().trim());
+
+        if (tipus == 1) {
+
+            System.out.print("Ensenyament: ");
+            String ensenyament = t.nextLine().trim();
+
+            System.out.print("Any d'inici dels estudis: ");
+            int any = Integer.parseInt(t.nextLine().trim());
+
+            usuari = new Estudiant(alies, nom, correu, ensenyament, any);
+
+        } else if (tipus == 2) {
+
+            System.out.print("Departament: ");
+            String departament = t.nextLine().trim();
+
+            System.out.print("Codi del projecte: ");
+            String projecte = t.nextLine().trim();
+
+            usuari = new Investigador(alies, nom, correu, departament, projecte);
+
+        } else if (tipus == 3) {
+
+            System.out.print("CIF: ");
+            String cif = t.nextLine().trim();
+
+            System.out.print("Persona de contacte: ");
+            String contacte = t.nextLine().trim();
+
+            usuari = new Empresa(alies, nom, correu, cif, contacte);
+
+        } else {
+
+            throw new UsuariNoValidException("Tipus d'usuari no vàlid.");
+        }
+
+        return usuari;
+    }
+
+
+    /**
+     * Cerca una màquina a partir del seu codi.
+     * @param codi codi de la màquina
+     * @return màquina trobada
+     */
+    private static Maquina buscarMaquina(int codi)
+            throws MaquinaNoValidException {
+
+        Maquina maquina = null;
+        int i = 0;
+
+        while (i < llistaMaq.getNumElem() && maquina == null) {
+
+            if (llistaMaq.getMaquina(i).getCodi() == codi) {
+                maquina = llistaMaq.getMaquina(i);
+            }
+
+            i++;
+        }
+
+        if (maquina == null) {
+            throw new MaquinaNoValidException(
+                    "No hi ha cap màquina amb el codi " + codi);
+        }
+
+        return maquina;
+    }
+    /**
+     * Demana el tipus de material del treball.
+     * @param t variable Scanner
+     * @return material seleccionat
+     */
+    private static String demanarMaterial(Scanner t)
+            throws TreballNoValidException {
+
+        String material;
+
+        System.out.print("Material (1. Filament, 2. Resina, 3. Cap): ");
+        int opMaterial = Integer.parseInt(t.nextLine().trim());
+
+        if (opMaterial == 1) {
+
+            material = Treball.MATERIAL_FILAMENT;
+
+        } else if (opMaterial == 2) {
+
+            material = Treball.MATERIAL_RESINA;
+
+        } else if (opMaterial == 3) {
+
+            material = Treball.MATERIAL_CAP;
+
+        } else {
+
+            throw new TreballNoValidException("Material no vàlid.");
+        }
+
+        return material;
+        }
 
     //OPCIO 9
     /**

@@ -5,6 +5,7 @@ import excepcions.*;
 import extras.Data;
 import java.io.IOException;
 import llistes.LlistaTreball;
+import fitxers.*;
 
 /**
  * Joc de proves unitàries per validar el funcionament complet de les classes
@@ -157,8 +158,8 @@ public class TestUnitariTreball {
 
             // serialització i deserialitzacio
             String fitxerTest = "test_treballs_serialitzat.dat";
-            llista.guardarSerialitzat(fitxerTest);
-            LlistaTreball llistaRecuperada = LlistaTreball.carregarSerialitzat(fitxerTest);
+            FitxersTreballs.guardarTreballs(llista);
+            LlistaTreball llistaRecuperada = FitxersTreballs.llegirTreballs();
 
             verificar("Deserialització recupera el mateix nombre d'elements (" + llista.getNumElements() + ")",
                     llistaRecuperada.getNumElements() == llista.getNumElements());
@@ -168,7 +169,7 @@ public class TestUnitariTreball {
             // netegem el fitxer temporal del test
             new java.io.File(fitxerTest).delete();
 
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException | FitxerTreballsException e) {
             System.err.println("[ERROR DE FITXER] " + e.getMessage());
             provesFallades++;
         } catch (Exception e) {

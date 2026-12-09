@@ -1,7 +1,8 @@
 package dades;
+import excepcions.UsuariNoValidException;
+import java.io.Serializable;
 
-
-public abstract class Usuari {
+public abstract class Usuari implements Serializable{
 
  /**
     Classe que representa un usuari del taller.
@@ -13,9 +14,7 @@ public abstract class Usuari {
     private String nom;
     private String correu;
 
-    //ideas excepciones: comprobar que usuario no haya sup max trabajos pendientes
-    //al
-
+    
     /**
      * Constructor de la classe Usuari.
      *
@@ -23,10 +22,23 @@ public abstract class Usuari {
      * @param nom nom de l'usuari
      * @param correu correu electrònic de l'usuari
      */
-    public Usuari(String alias, String nom, String correu) {
-        this.alias = alias;
-        this.nom = nom;
-        this.correu = correu;
+    public Usuari(String alias, String nom, String correu)
+        throws UsuariNoValidException {
+         if (alias == null ) {
+        throw new UsuariNoValidException("L'àlies no pot estar buit.");
+    }
+
+    if (nom == null) {
+        throw new UsuariNoValidException("El nom no pot estar buit.");
+    }
+
+    if (correu == null) {
+        throw new UsuariNoValidException("El correu no pot estar buit.");
+    }
+
+    this.alias = alias;
+    this.nom = nom;
+    this.correu = correu;
     }
 
     //GETTERS
@@ -66,7 +78,7 @@ public abstract class Usuari {
      * Retorna una còpia de l'usuari.
      * @return còpia de l'usuari
      */
-    public abstract Usuari copia(); 
+    public abstract Usuari copia() throws UsuariNoValidException;
 
 
     //TO STRING

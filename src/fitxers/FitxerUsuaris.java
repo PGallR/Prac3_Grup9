@@ -10,14 +10,11 @@ import java.io.IOException;
 
 import dades.*;
 import excepcions.*;
-import data.*;
 import llistes.LlistaUsuaris;
 
 public class FitxerUsuaris {
     
     private static final String SEPARADOR = ";";
-    private Usuari[] llista;
-    private int num_elem; 
 
     /**
      * Metode que llegeix el fitxer de text de usuaris i retorna una llistaUsuaris nova
