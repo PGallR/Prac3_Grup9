@@ -7,6 +7,7 @@ import dades.Maquina;
 import dades.MaquinaFilament;
 import dades.MaquinaLaser;
 import dades.MaquinaResina;
+import dades.Treball;
 import excepcions.FitxerTreballsException;
 import excepcions.MaquinaNoValidException;
 import java.io.IOException;
@@ -85,7 +86,22 @@ public class FinestraPrincipal extends JFrame {
 		for (int i = 0; i < llista.getNumElem(); i++) {
 			Maquina m = llista.getMaquina(i);
 			if (m.getCodi() == codi) {
-				escriureDetall(m.toString());
+				String info = m.toString() + "\n\n";
+
+				if (llistaTreballs != null) {
+					Treball enCurs = llistaTreballs.obtenirTreballEnCurs(codi);
+					double tempsEspera = llistaTreballs.calcularTempsEsperaMaquina(codi);
+
+					if (enCurs != null) {
+						info += "Treball en curs:\n" + enCurs.toString() + "\n\n";
+					} else {
+						info += "Treball en curs: Cap (màquina lliure)\n\n";
+					}
+
+					info += String.format("Temps d'espera estimat: %.2f hores", tempsEspera);
+				}
+
+				escriureDetall(info);
 				return;
 			}
 		}

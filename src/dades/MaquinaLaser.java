@@ -71,7 +71,7 @@ public class MaquinaLaser extends Maquina{
 
    //TO STRING
    public String toString(){
-       return (super.toString()+"\n\tPotencia: "+potencia+"\n\tAmplada: "+amplada+"\n\tProfunditat: "+profunditat);
+       return (super.toString()+"\nPotencia: "+potencia+"\nAmplada: "+amplada+"\nProfunditat: "+profunditat);
    }
 
 

@@ -85,7 +85,7 @@ public class MaquinaFilament extends Maquina{
 
    //TO STRING
    public String toString(){
-       return (super.toString()+"\n\tAmplada: "+amplada+"\n\tAlçada: "+alcada+"\n\tProfunditat: "+profunditat+"\n\tDiametre: "+diametre);
+       return (super.toString()+"\nAmplada: "+amplada+"\nAlçada: "+alcada+"\nProfunditat: "+profunditat+"\nDiametre: "+diametre);
    }
 
 

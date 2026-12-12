@@ -74,7 +74,7 @@ public class MaquinaResina extends Maquina{
 
    //TO STRING
    public String toString(){
-       return (super.toString()+"\n\tCapacitat: "+capacitat+"\n\tResolucio: "+resolucio);
+       return (super.toString()+"\nCapacitat: "+capacitat+"\nResolucio: "+resolucio);
    }
 
 
