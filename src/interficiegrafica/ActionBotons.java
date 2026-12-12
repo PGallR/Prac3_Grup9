@@ -11,11 +11,19 @@ import excepcions.MaquinaNoValidException;
 public class ActionBotons implements ActionListener {
 	private FinestraPrincipal f;
 
+	/**
+     * Metode per assignar la finestra principal a l'acció dels botons
+	 * @param finestra Finestra principal
+     */
 	public ActionBotons(FinestraPrincipal finestra) {
 		f = finestra;
 	}
 
 	@Override
+	/**
+     * Metode per gestionar les accions dels botons i dels combos de tipus i laboratori
+	 * @param e Event que es produeix quan es fa clic en un botó
+     */
 	public void actionPerformed(ActionEvent e) {
 		Object origen = e.getSource();
 
@@ -29,7 +37,7 @@ public class ActionBotons implements ActionListener {
 			} catch (MaquinaNoValidException ex) {
 				f.escriureDetall("Error en mostrar el detall: " + ex.getMessage());
 			}
-			
+
 		} else if (origen == f.getComboTipus() || origen == f.getComboLab()) {
 			String tipus = (String) f.getComboTipus().getSelectedItem();
 			String lab = (String) f.getComboLab().getSelectedItem();

@@ -43,6 +43,12 @@ public class FinestraPrincipal extends JFrame {
 
 	private ActionBotons accioBotons;
 
+	/**
+     * Constructor de finestra principal
+	 * @param titol Titol de la finestra
+	 * @param llista Llista de màquines
+	 * @param llistaTreballs Llista de treballs
+     */
 	public FinestraPrincipal(String titol, LlistaMaquines llista, LlistaTreball llistaTreballs) throws MaquinaNoValidException{
 		super(titol);
 		this.llista = llista;
@@ -78,10 +84,18 @@ public class FinestraPrincipal extends JFrame {
 		setVisible(true);
 	}
 
+	/**
+     * Metode per escriure el detall de la maquina seleccionada
+	 * @param text Text a escriure
+     */
 	public void escriureDetall(String text) {
 		detall.setText(text);
 	}
 
+	/**
+     * metode per mostrar el detall d'una maquina segons el codi
+	 * @param codi Codi de la maquina a mostrar
+     */
 	public void mostrarDetallMaquina(int codi) throws MaquinaNoValidException {
 		for (int i = 0; i < llista.getNumElem(); i++) {
 			Maquina m = llista.getMaquina(i);
@@ -108,10 +122,18 @@ public class FinestraPrincipal extends JFrame {
 		escriureDetall("No s'ha trobat cap màquina amb codi " + codi + ".");
 	}
 
+	/**
+     * Setter del nombre de màquines
+	 * @param llista Llista de màquines
+     */
 	public void setNum(LlistaMaquines llista) {
 		this.n_maquines = llista.getNumElem();
 	}
 
+	/**
+     * Setter dels laboratoris segons les màquines de la llista
+	 * @param llista Llista de màquines
+     */
 	public void setLaboratoris(LlistaMaquines llista) throws MaquinaNoValidException {
 		String[] auxLabs = new String[n_maquines];
 		int numLabs = 0;
@@ -151,6 +173,11 @@ public class FinestraPrincipal extends JFrame {
 		}
 	}
 
+	/**
+     * Setter dels botons de les màquines segons la llista i l'acció dels botons
+	 * @param llista Llista de màquines
+	 * @param accioBotons Acció dels botons
+     */
 	public void setBotonsMaquines(LlistaMaquines llista, ActionBotons accioBotons) throws MaquinaNoValidException {
 
 		setNum(llista);
@@ -182,6 +209,10 @@ public class FinestraPrincipal extends JFrame {
 	}
 
 	/*	TIPUS */
+	/**
+     * Getter del combo de tipus de màquina
+	 * @return comboTipus Combo de tipus de màquina
+     */
 	public JComboBox<String> getComboTipus() {
 		return comboTipus;
 	}
@@ -220,6 +251,10 @@ public class FinestraPrincipal extends JFrame {
 
 
 	/* LABORATORI */
+	/**
+     * Getter del combo de laboratoris
+	 * @return comboLab Combo de laboratoris
+     */
 	public JComboBox<String> getComboLab() {
 		return comboLab;
 	}
@@ -256,6 +291,9 @@ public class FinestraPrincipal extends JFrame {
 		panellGraella.repaint();
 	}*/
 
+	/**
+     * Metode per actualitzar els filtres de tipus i laboratori
+     */
 	public void actualitzarFiltres() throws MaquinaNoValidException {
 		String tipusSeleccionat = (String) comboTipus.getSelectedItem();
 		String labSeleccionat = (String) comboLab.getSelectedItem();
@@ -323,6 +361,11 @@ public class FinestraPrincipal extends JFrame {
 
 	
 	/*		PRIVATES	 */
+	/**
+     * Metode per comprovar si una màquina coincideix amb el tipus seleccionat
+	 * @param m Maquina a comprovar
+	 * @param tipus Tipus seleccionat
+     */
 	private boolean coincideixTipus(Maquina m, String tipus) {
 		if ("Tots".equals(tipus)) {
 			return true;
@@ -339,6 +382,11 @@ public class FinestraPrincipal extends JFrame {
 		return false;
 	}
 
+	/**
+     * Metode per comprovar si una màquina coincideix amb el laboratori seleccionat
+	 * @param m Maquina a comprovar
+	 * @param lab Laboratori seleccionat
+     */
 	private boolean coincideixLaboratori(Maquina m, String lab) {
 		if (lab == null || "Tots".equals(lab)) {
 			return true;
