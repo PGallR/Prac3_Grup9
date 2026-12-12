@@ -75,6 +75,17 @@ public class FinestraPrincipal extends JFrame {
 		detall.setText(text);
 	}
 
+	public void mostrarDetallMaquina(int codi) throws MaquinaNoValidException {
+		for (int i = 0; i < llista.getNumElem(); i++) {
+			Maquina m = llista.getMaquina(i);
+			if (m.getCodi() == codi) {
+				escriureDetall(m.toString());
+				return;
+			}
+		}
+		escriureDetall("No s'ha trobat cap màquina amb codi " + codi + ".");
+	}
+
 	public void setNum(LlistaMaquines llista) {
 		this.n_maquines = llista.getNumElem();
 	}
@@ -146,7 +157,7 @@ public class FinestraPrincipal extends JFrame {
 		return comboTipus;
 	}
 
-	public void filtrarPerTipus(String tipus) throws MaquinaNoValidException {
+	/*public void filtrarPerTipus(String tipus) throws MaquinaNoValidException {
 		panellGraella.removeAll();
 
 		int num = 0;
@@ -176,7 +187,7 @@ public class FinestraPrincipal extends JFrame {
 
 		panellGraella.revalidate();
 		panellGraella.repaint();
-	}
+	}*/
 
 
 	/* LABORATORI */
@@ -184,7 +195,7 @@ public class FinestraPrincipal extends JFrame {
 		return comboLab;
 	}
 
-	public void filtrarPerLaboratori(String lab) throws MaquinaNoValidException {
+	/*public void filtrarPerLaboratori(String lab) throws MaquinaNoValidException {
 		panellGraella.removeAll();
 
 		int num = 0;
@@ -214,8 +225,42 @@ public class FinestraPrincipal extends JFrame {
 
 		panellGraella.revalidate();
 		panellGraella.repaint();
-	}
+	}*/
 
+	public void actualitzarFiltres() throws MaquinaNoValidException {
+		String tipusSeleccionat = (String) comboTipus.getSelectedItem();
+		String labSeleccionat = (String) comboLab.getSelectedItem();
+
+		panellGraella.removeAll();
+
+		int num = 0;
+		for (int i = 0; i < llista.getNumElem(); i++) {
+			Maquina m = llista.getMaquina(i);
+			if (coincideixTipus(m, tipusSeleccionat) && coincideixLaboratori(m, labSeleccionat)) {
+				num++;
+			}
+		}
+
+		b = new JButton[num];
+		int files = (int) Math.ceil((double) num / n_col);
+		panellGraella.setLayout(new GridLayout(files > 0 ? files : 1, n_col));
+
+		int index = 0;
+		for (int i = 0; i < llista.getNumElem(); i++) {
+			Maquina m = llista.getMaquina(i);
+			if (coincideixTipus(m, tipusSeleccionat) && coincideixLaboratori(m, labSeleccionat)) {
+				String textBoto = m.getModel() + " (" + m.getCodi() + ")";
+				b[index] = new JButton(textBoto);
+				b[index].setActionCommand(String.valueOf(m.getCodi()));
+				b[index].addActionListener(accioBotons);
+				panellGraella.add(b[index]);
+				index++;
+			}
+		}
+
+		panellGraella.revalidate();
+		panellGraella.repaint();
+	}
 
 	/*	MAIN  */
 	public static void main(String[] args) throws MaquinaNoValidException{
