@@ -1,17 +1,21 @@
 package interficiegrafica;
 
 import java.awt.*;
-import java.io.IOException;
-
 import javax.swing.*;
 
 import dades.Maquina;
 import dades.MaquinaFilament;
 import dades.MaquinaLaser;
 import dades.MaquinaResina;
+import excepcions.FitxerTreballsException;
 import excepcions.MaquinaNoValidException;
+import java.io.IOException;
+
 import fitxers.FitxersMaquines;
+import fitxers.FitxersTreballs;
+
 import llistes.LlistaMaquines;
+import llistes.LlistaTreball;
 
 public class FinestraPrincipal extends JFrame {
 
@@ -19,6 +23,7 @@ public class FinestraPrincipal extends JFrame {
 	private static final int n_col = 3;
 	private int n_maquines = 0;
 	private LlistaMaquines llista;
+	private LlistaTreball llistaTreballs = null;
 	private String[] laboratoris = { "Tots" };
 	private JButton b[];
 
@@ -37,9 +42,10 @@ public class FinestraPrincipal extends JFrame {
 
 	private ActionBotons accioBotons;
 
-	public FinestraPrincipal(String titol, LlistaMaquines llista) throws MaquinaNoValidException{
+	public FinestraPrincipal(String titol, LlistaMaquines llista, LlistaTreball llistaTreballs) throws MaquinaNoValidException{
 		super(titol);
 		this.llista = llista;
+		this.llistaTreballs = llistaTreballs;
 		setSize(800, 450);
 		setLayout(new BorderLayout());
 
@@ -141,8 +147,15 @@ public class FinestraPrincipal extends JFrame {
 
 		for (int i = 0; i < n_maquines; i++) {
 			Maquina m = llista.getMaquina(i);
-			String textBoto = m.getModel() + " (" + m.getCodi() + ")";
+			int numTreballs = (llistaTreballs != null) ? llistaTreballs.comptarTreballsMaquina(m.getCodi()) : 0;
+			String textBoto = m.getModel() + " (" + numTreballs + ")";
+
 			b[i] = new JButton(textBoto);
+			if(numTreballs == 0) {
+				b[i].setBackground(Color.GREEN);
+			} else {
+				b[i].setBackground(Color.RED);
+			}
 			b[i].setActionCommand(String.valueOf(m.getCodi()));
 			b[i].addActionListener(accioBotons);
 			panellGraella.add(b[i]);
@@ -249,8 +262,15 @@ public class FinestraPrincipal extends JFrame {
 		for (int i = 0; i < llista.getNumElem(); i++) {
 			Maquina m = llista.getMaquina(i);
 			if (coincideixTipus(m, tipusSeleccionat) && coincideixLaboratori(m, labSeleccionat)) {
-				String textBoto = m.getModel() + " (" + m.getCodi() + ")";
+				int numTreballs = (llistaTreballs != null) ? llistaTreballs.comptarTreballsMaquina(m.getCodi()) : 0;
+				String textBoto = m.getModel() + " (" + numTreballs + ")";
+				
 				b[index] = new JButton(textBoto);
+				if(numTreballs == 0) {
+					b[index].setBackground(Color.GREEN);
+				} else {
+					b[index].setBackground(Color.RED);
+				}
 				b[index].setActionCommand(String.valueOf(m.getCodi()));
 				b[index].addActionListener(accioBotons);
 				panellGraella.add(b[index]);
@@ -265,6 +285,7 @@ public class FinestraPrincipal extends JFrame {
 	/*	MAIN  */
 	public static void main(String[] args) throws MaquinaNoValidException{
 		LlistaMaquines llistaMaq;
+		LlistaTreball llistaTreballs;
 
 		try {
             llistaMaq = FitxersMaquines.llegirMaquines();
@@ -273,7 +294,14 @@ public class FinestraPrincipal extends JFrame {
             llistaMaq = new LlistaMaquines();
         }
 
-		new FinestraPrincipal("Estat del taller", llistaMaq);
+		try {
+            llistaTreballs = FitxersTreballs.llegirTreballs();
+        } catch (IOException | FitxerTreballsException e) {
+            System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
+            llistaTreballs = new LlistaTreball();
+        }
+
+		new FinestraPrincipal("Estat del taller", llistaMaq, llistaTreballs);
 		
 	}
 

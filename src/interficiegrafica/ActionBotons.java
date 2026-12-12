@@ -20,8 +20,16 @@ public class ActionBotons implements ActionListener {
 		Object origen = e.getSource();
 
 		if (origen instanceof JButton) {
-			JButton b = (JButton) origen;
-			f.escriureDetall("Maquina seleccionada: " + b.getText());
+			JButton boto = (JButton) origen;
+			try {
+				int codi = Integer.parseInt(boto.getActionCommand());
+				f.mostrarDetallMaquina(codi);
+			} catch (NumberFormatException ex) {
+				f.escriureDetall("Maquina seleccionada: " + boto.getText());
+			} catch (MaquinaNoValidException ex) {
+				f.escriureDetall("Error en mostrar el detall: " + ex.getMessage());
+			}
+			
 		} else if (origen == f.getComboTipus() || origen == f.getComboLab()) {
 			String tipus = (String) f.getComboTipus().getSelectedItem();
 			String lab = (String) f.getComboLab().getSelectedItem();
