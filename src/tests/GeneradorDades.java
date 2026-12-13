@@ -1,13 +1,10 @@
-package app;
+package tests;
 
 import dades.*;
 import excepcions.*;
 import extras.Data;
-import fitxers.FitxersMaquines;
-import fitxers.FitxersTreballs;
-import llistes.LlistaMaquines;
-import llistes.LlistaTreball;
-import llistes.LlistaUsuaris;
+import fitxers.*;
+import llistes.*;
 
 /**
  * Programa auxiliar per crear el fitxer binari "treballs.ser" amb dades reals
@@ -17,11 +14,11 @@ public class GeneradorDades {
 
     public static void main(String[] args) {
         try {
-            // carreguem maquines i usuaris reals dels fitxers del projecte
+            // Carreguem màquines i usuaris reals dels fitxers del projecte
             LlistaMaquines llistaMaq = FitxersMaquines.llegirMaquines();
-            LlistaUsuaris llistaUsu = LlistaUsuaris.carregarFitxerText("usuaris.txt");
+            LlistaUsuaris llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");
 
-            // si els fitxers estan buits, creem dades reals de suport
+            // Si els fitxers estan buits, creem dades reals de suport
             if (llistaMaq.getNumElem() == 0) {
                 llistaMaq.afegirMaquinaFilament(new MaquinaFilament(101, "Prusa MK4", 1, 250, 210, 220, 1.75));
                 llistaMaq.afegirMaquinaFilament(new MaquinaFilament(102, "Bambu Lab X1C", 1, 256, 256, 256, 1.75));
@@ -35,7 +32,7 @@ public class GeneradorDades {
                 llistaUsu.afegirUsuari(new Estudiant("lperez", "Laura Pérez", "laura.perez@estudiants.urv.cat", "GESST", 2024));
                 llistaUsu.afegirUsuari(new Investigador("dr_soler", "Dr. Jordi Soler", "jordi.soler@urv.cat", "DEIM", "PRJ-ROB-26"));
                 llistaUsu.afegirUsuari(new Empresa("prototech", "ProtoTech Tarragona SL", "info@prototech.cat", "B43987654", "Carla Vidal"));
-                llistaUsu.guardarFitxerText("usuaris.txt");
+                FitxerUsuaris.guardarFitxerText("usuaris.txt", llistaUsu);
             }
 
             // seleccionem maquines i usuaris reals de les llistes carregades
@@ -54,7 +51,7 @@ public class GeneradorDades {
             LlistaTreball llistaTreb = new LlistaTreball();
 
             // TREBALLS ACABATS 
-            // Permeten provar factures mensuals, recaptacio, hores i estadistiques
+            // Permeten provar factures mensuals, recaptació, hores i estadístiques
             Treball t1 = new Treball("T1", mf1, est1, Treball.MATERIAL_FILAMENT, new Data(10, 10, 2026, 9, 15), 5.5, 130.0);
             t1.iniciarTreball();
             t1.finalitzarTreball(new Data(10, 10, 2026, 14, 45));
@@ -80,7 +77,7 @@ public class GeneradorDades {
             t6.finalitzarTreball(new Data(27, 11, 2026, 17, 0));
 
             // TREBALLS EN CURS
-            // Maquines ocupades per provar l'opció 6, opció 11 (finalitzar) i SWING
+            // Màquines ocupades per provar l'opció 6, opció 11 (finalitzar) i SWING
             Treball t7 = new Treball("T7", mf1, inv1, Treball.MATERIAL_FILAMENT, new Data(11, 12, 2026, 9, 0), 6.0, 150.0);
             t7.iniciarTreball();
 
@@ -106,7 +103,7 @@ public class GeneradorDades {
             llistaTreb.afegirTreball(t11);
             llistaTreb.afegirTreball(t12);
 
-            // guardem al fitxer "treballs.ser" amb el metode oficial del projecte
+            // Guardem al fitxer "treballs.ser" amb el mètode oficial del projecte
             FitxersTreballs.guardarTreballs(llistaTreb);
 
             System.out.println("Fitxer 'treballs.ser' creat correctament amb 12 treballs:");
@@ -120,7 +117,8 @@ public class GeneradorDades {
         }
     }
 
-    private static Maquina buscarPrimerTipusMaquina(LlistaMaquines llista, Class<?> tipus, int saltar) {
+    private static Maquina buscarPrimerTipusMaquina(LlistaMaquines llista, Class<?> tipus, int saltar)
+            throws MaquinaNoValidException {
         int trobats = 0;
         for (int i = 0; i < llista.getNumElem(); i++) {
             Maquina m = llista.getMaquina(i);
@@ -132,7 +130,8 @@ public class GeneradorDades {
         return null;
     }
 
-    private static Usuari buscarPrimerTipusUsuari(LlistaUsuaris llista, Class<?> tipus, int saltar) {
+    private static Usuari buscarPrimerTipusUsuari(LlistaUsuaris llista, Class<?> tipus, int saltar)
+            throws UsuariNoValidException {
         int trobats = 0;
         for (int i = 0; i < llista.getNumElem(); i++) {
             Usuari u = llista.getUsuari(i);
