@@ -75,6 +75,8 @@ public class LlistaMaquines implements Serializable {
             while((i<num_elem)&&(llista[i].getCodi() < nova.getCodi())){         //ordenar llista segons el codi
                 i++;
             }
+        }else{
+            throw new MaquinaNoValidException("Ja existeix una màquina amb el codi: " + nova.getCodi() + "\n");
         }
 
         for (int j = num_elem; j > i; j--) {       //desplaçar elements
@@ -107,6 +109,8 @@ public class LlistaMaquines implements Serializable {
             while((i<num_elem)&&(llista[i].getCodi() < nova.getCodi())){         //ordenar llista segons el codi
                 i++;
             }
+        }else{
+            throw new MaquinaNoValidException("Ja existeix una màquina amb el codi: " + nova.getCodi() + "\n");
         }
 
         for (int j = num_elem; j > i; j--) {       //desplaçar elements
@@ -127,7 +131,7 @@ public class LlistaMaquines implements Serializable {
 
     if (nova == null){
         throw new MaquinaNoValidException("No hi ha cap maquina que correspon.\n"); 
-    }else{
+    }else {
         if (llistaPlena()) {
             ampliarCapacitat();
         }
@@ -138,6 +142,8 @@ public class LlistaMaquines implements Serializable {
             while((i<num_elem)&&(llista[i].getCodi() < nova.getCodi())){         //ordenar llista segons el codi
                 i++;
             }
+        }else{
+            throw new MaquinaNoValidException("Ja existeix una màquina amb el codi: " + nova.getCodi() + "\n");
         }
 
         for (int j = num_elem; j > i; j--) {       //desplaçar elements

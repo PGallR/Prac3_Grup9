@@ -191,10 +191,10 @@ public class FinestraPrincipal extends JFrame {
 		for (int i = 0; i < n_maquines; i++) {
 			Maquina m = llista.getMaquina(i);
 			int numTreballs = (llistaTreballs != null) ? llistaTreballs.comptarTreballsMaquina(m.getCodi()) : 0;
-			String textBoto = m.getModel() + " (" + numTreballs + ")";
+			String textBoto = m.getCodi() + " " + m.getModel() + " (" + numTreballs + ")";
 
 			b[i] = new JButton(textBoto);
-			if(numTreballs == 0) {
+			if(llistaTreballs.obtenirTreballEnCurs(m.getCodi()) != null) {
 				b[i].setBackground(Color.GREEN);
 			} else {
 				b[i].setBackground(Color.RED);
@@ -236,7 +236,7 @@ public class FinestraPrincipal extends JFrame {
 		for (int i = 0; i < llista.getNumElem(); i++) {
 			Maquina m = llista.getMaquina(i);
 			if (coincideixTipus(m, tipus)) {
-				String textBoto = m.getModel() + " (" + m.getCodi() + ")";
+				String textBoto = m.getCodi() + " " + m.getModel() + " (" + m.getCodi() + ")";
 				b[index] = new JButton(textBoto);
 				b[index].setActionCommand(String.valueOf(m.getCodi()));
 				b[index].addActionListener(accioBotons);
@@ -278,7 +278,7 @@ public class FinestraPrincipal extends JFrame {
 		for (int i = 0; i < llista.getNumElem(); i++) {
 			Maquina m = llista.getMaquina(i);
 			if (coincideixLaboratori(m, lab)) {
-				String textBoto = m.getModel() + " (" + m.getCodi() + ")";
+				String textBoto = m.getCodi() + " " + m.getModel() + " (" + m.getCodi() + ")";
 				b[index] = new JButton(textBoto);
 				b[index].setActionCommand(String.valueOf(m.getCodi()));
 				b[index].addActionListener(accioBotons);
@@ -317,10 +317,10 @@ public class FinestraPrincipal extends JFrame {
 			Maquina m = llista.getMaquina(i);
 			if (coincideixTipus(m, tipusSeleccionat) && coincideixLaboratori(m, labSeleccionat)) {
 				int numTreballs = (llistaTreballs != null) ? llistaTreballs.comptarTreballsMaquina(m.getCodi()) : 0;
-				String textBoto = m.getModel() + " (" + numTreballs + ")";
+				String textBoto = m.getCodi() + " " + m.getModel() + " (" + numTreballs + ")";
 				
 				b[index] = new JButton(textBoto);
-				if(numTreballs == 0) {
+				if(llistaTreballs.obtenirTreballEnCurs(m.getCodi()) != null) {
 					b[index].setBackground(Color.GREEN);
 				} else {
 					b[index].setBackground(Color.RED);

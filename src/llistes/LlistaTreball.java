@@ -440,7 +440,7 @@ public class LlistaTreball implements Serializable {
 	int comptador = 0;
 	for (int i = 0; i < numElements; i++) {
 		Treball t = llista[i];
-		if (t.getMaquina() != null && t.getMaquina().getCodi() == codiMaquina) {
+		if (t.getMaquina() != null && t.getMaquina().getCodi() == codiMaquina && (t.getEstat().equals(Treball.ESTAT_PENDENT) || t.getEstat().equals(Treball.ESTAT_EN_CURS))) {
 			comptador++;
 		}
 	}
