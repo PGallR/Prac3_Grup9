@@ -44,7 +44,7 @@ public class Aplicacio {
         if (fitxerTreballs.exists() && fitxerTreballs.length() > 0) {
             try {
                 llistaTreb = FitxersTreballs.llegirTreballs();  //treballs
-            } catch (IOException e) {
+            } catch (IOException | FitxerTreballsException e) {
                 System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
                 llistaTreb = new LlistaTreball();
             }
@@ -134,7 +134,7 @@ public class Aplicacio {
                             FitxerUsuaris.guardarFitxerText("src/data/usuaris.txt", llistaUsu);
                             FitxersTreballs.guardarTreballs(llistaTreb);
                             System.out.println("Dades desades correctament.");
-                        } catch (IOException | MaquinaNoValidException e) {
+                        } catch (IOException | MaquinaNoValidException | FitxerTreballsException e) {
                             System.out.println("Error en desar les dades: " + e.getMessage());
                         }
                     }
