@@ -434,16 +434,19 @@ public class Aplicacio {
 
     //OPCIO 8
     /**
-     * Envia un treball a una màquina del taller.
-     * @param t variable Scanner
+     * Enviar un treball a una maquina. Si l'usuari ja es troba a la llista, nomes s'indica el seu alies
+     * Si no hi és, es demana la resta d'informació per afegir-lo
+     *
+     * @param t variable scanner
      */
     private static void enviarTreball(Scanner t) {
-
         try {
-
-            // Buscar o crear l'usuari
+            // Busca o preparar un nou usuari (només s'afegeix a la llista si el treball és vàlid)
             System.out.print("Àlies de l'usuari: ");
             String alies = t.nextLine().trim();
+            if (alies.isEmpty()) {
+                throw new UsuariNoValidException("L'àlies de l'usuari no pot estar buit.");
+            }
 
             Usuari usuari = buscarUsuari(alies);
             boolean usuariNou = false;
@@ -453,44 +456,38 @@ public class Aplicacio {
                 usuari = crearUsuari(t, alies);
             }
 
-            // Buscar la màquina
+            // Busca la maquina
             System.out.print("Codi de la màquina: ");
             int codiMaq = Integer.parseInt(t.nextLine().trim());
-
             Maquina maquina = buscarMaquina(codiMaq);
 
-            // Demanar el material
+            // demanar el material, la durada i la quantitat
             String material = demanarMaterial(t);
 
-            // Demanar la durada i la quantitat
             System.out.print("Durada (hores): ");
             double hores = Double.parseDouble(t.nextLine().trim());
 
             double quantitat = 0;
-
             if (!material.equals(Treball.MATERIAL_CAP)) {
-                System.out.print("Quantitat de material (g o ml): ");
+                System.out.print("Quantitat de material (g de filament o ml de resina): ");
                 quantitat = Double.parseDouble(t.nextLine().trim());
             }
 
-            // Generar el codi del treball
+            // Generar un codi únic per al treball
             int n = llistaTreb.getNumElements() + 1;
-
             while (llistaTreb.cercarCodi("T" + n) != null) {
                 n++;
             }
-
             String codiTreball = "T" + n;
 
-            // Crear el treball
-            Treball nou = new Treball(codiTreball, maquina, usuari,
-                    material, ara.copia(), hores, quantitat);
+            // Crear el treball (Treball valida material, durada màxima i capacitat del tanc de resina)
+            Treball nou = new Treball(codiTreball, maquina, usuari, material, ara.copia(), hores, quantitat);
 
+            // Calcular el temps d'espera abans d'inserir el nou treball a la cua
             double espera = llistaTreb.calcularTempsEsperaMaquina(codiMaq);
 
-            // Afegir el treball i l'usuari si és nou
+            // Afegir el treball a la llista (valida límit de treballs pendents) i l'usuari si és nou
             llistaTreb.afegirTreball(nou);
-
             if (usuariNou) {
                 llistaUsu.afegirUsuari(usuari);
             }
@@ -498,16 +495,12 @@ public class Aplicacio {
             // Mostrar els resultats
             System.out.println("Treball enviat amb codi " + codiTreball);
             System.out.println("Temps d'espera estimat: " + espera + " h");
-            System.out.printf("Import per a l'usuari: %.2f €%n",
-                    nou.calcularImportFinal());
+            System.out.printf("Import per a l'usuari: %.2f €%n", nou.calcularImportFinal());
 
         } catch (NumberFormatException e) {
-
             System.out.println("Error: cal introduir un valor numèric.");
-
-        } catch (MaquinaNoValidException | TreballNoValidException |
-                UsuariNoValidException | IllegalArgumentException e) {
-
+        } catch (MaquinaNoValidException | TreballNoValidException
+                | UsuariNoValidException | IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
