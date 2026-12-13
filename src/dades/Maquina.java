@@ -98,7 +98,5 @@ public abstract class Maquina implements Serializable{
    public abstract double calcularCostMaquina(double temps, double material);
 
 
-
-
 }
 

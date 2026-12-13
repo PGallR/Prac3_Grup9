@@ -9,7 +9,16 @@ public class Empresa extends Usuari {
     private String cif;
     private String personaContacte;
 
-
+    /**
+     * Constructor complet de la classe
+     *
+     * @param alias alies identificador unic de l'empresa
+     * @param nom nom comercial de l'empresa.
+     * @param correu adreça de correu electrònic de contacte
+     * @param cif codi d'identificacio fiscal (CIF) de l'empresa
+     * @param personaContacte Nom de la persona de contacte responsable
+     * @throws UsuariNoValidException Si alguna de les dades comunes es invalida, o si cif o personaContacte son nuls
+     */
     public Empresa(String alias, String nom, String correu,
                    String cif, String personaContacte)   
                    throws UsuariNoValidException {
@@ -29,19 +38,29 @@ public class Empresa extends Usuari {
 
     }
 
-
+    /**
+     * Obte el CIF de l'empresa
+     *
+     * @return CIF de l'empresa
+     */
     public String getCif() {
         return cif;
     }
 
-
+    /**
+     * Obte el nom de la persona de contacte de l'empresa
+     *
+     * @return Persona de contacte
+     */
     public String getPersonaContacte() {
         return personaContacte;
     }
 
-
     /**
-     * Aplica un recàrrec del 30% sobre el cost d'ús.
+     * Calcula l'import final que ha de pagar l'empresa aplicant un recàrrec del 30% sobre el cost d'ús
+     *
+     * @param costUs Cost base d'ús de la màquina en euros
+     * @return import final amb el recarrec aplicat
      */
     @Override
     public double calcularImport(double costUs) {
@@ -53,9 +72,10 @@ public class Empresa extends Usuari {
         return importFinal;
     }
 
-
     /**
-     * Una empresa pot tenir com a màxim 3 treballs pendents.
+     * Retorna el nombre màxim de treballs pendents o en curs que pot tenir simultàniament una empresa (3 treballs)
+     *
+     * @return Nombre màxim de treballs pendents
      */
     @Override
     public int getMaxTreballsPendents() {
@@ -63,9 +83,10 @@ public class Empresa extends Usuari {
     }
 
     /**
-     * Retorna una còpia de l'empresa.
+     * Crea i retorna una còpia exacta de la instància actual d'Empresa
      *
-     * @return còpia de l'empresa
+     * @return Nova instància d'Empresa amb les mateixes dades
+     * @throws UsuariNoValidException Si es produeix un error de validació en crear la còpia
      */
     @Override
     public Empresa copia() throws UsuariNoValidException {
@@ -74,6 +95,11 @@ public class Empresa extends Usuari {
                         cif, personaContacte);
     }
 
+    /**
+     * Retorna una cadena de text amb tota la informació de l'empresa
+     *
+     * @return Representació textual de l'empresa
+     */
     @Override
     public String toString() {
         return super.toString()

@@ -10,6 +10,16 @@ public class Investigador extends Usuari {
     private String codiProjecte;
 
 
+    /**
+     * Constructor complet de la classe Investigador
+     *
+     * @param alias        Àlies identificador únic de l'investigador
+     * @param nom          Nom complet de l'investigador
+     * @param correu       Adreça de correu electrònic institucional
+     * @param departament  Nom del departament al qual pertany
+     * @param codiProjecte Codi del projecte de recerca al qual s'imputen les despeses
+     * @throws UsuariNoValidException Si alguna dada comuna és invàlida, o si el departament o el codi del projecte son nuls
+     */
     public Investigador(String alias, String nom, String correu,
                         String departament, String codiProjecte)  
                         throws UsuariNoValidException {
@@ -29,18 +39,28 @@ public class Investigador extends Usuari {
     }
 
 
+    /**
+     * Obte el nom del departament de l'investigador
+     *
+     * @return Departament de l'investigador
+     */
     public String getDepartament() {
         return departament;
     }
 
 
+    /**
+     * Obte el codi del projecte de recerca de l'investigador
+     *
+     * @return Codi del projecte
+     */
     public String getCodiProjecte() {
         return codiProjecte;
     }
 
 
     /**
-     * L'investigador paga el cost d'ús sense descompte.
+     * L'investigador paga el cost d'ús sense descompte
      */
     @Override
     public double calcularImport(double costUs) {
@@ -53,7 +73,7 @@ public class Investigador extends Usuari {
 
 
     /**
-     * Un investigador pot tenir com a màxim 5 treballs pendents.
+     * Un investigador pot tenir com a màxim 5 treballs pendents
      */
     @Override
     public int getMaxTreballsPendents() {
@@ -61,7 +81,7 @@ public class Investigador extends Usuari {
     }
 
     /**
-     * Retorna una còpia de l'investigador.
+     * Retorna una còpia de l'investigador
      *
      * @return còpia de l'investigador
      */
@@ -72,6 +92,12 @@ public class Investigador extends Usuari {
         return new Investigador(getAlias(), getNom(), getCorreu(),
                                 departament, codiProjecte);
     }
+
+    /**
+     * Retorna una cadena de text amb tota la informacio de l'investigador
+     *
+     * @return Representació textual de l'investigador
+     */
     @Override
     public String toString() {
         return super.toString()
