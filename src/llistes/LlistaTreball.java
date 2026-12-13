@@ -430,4 +430,21 @@ public class LlistaTreball implements Serializable {
         numElements++;
     }
 
+    /**
+     * Metode que retorna el nombre de treballs pendents o en curs d'una maquina concreta
+     * 
+     * @param codiMaquina codi de la maquina
+     * @return nombre de treballs
+     */
+    public int comptarTreballsMaquina(int codiMaquina) {
+	int comptador = 0;
+	for (int i = 0; i < numElements; i++) {
+		Treball t = llista[i];
+		if (t.getMaquina() != null && t.getMaquina().getCodi() == codiMaquina && (t.getEstat().equals(Treball.ESTAT_PENDENT) || t.getEstat().equals(Treball.ESTAT_EN_CURS))) {
+			comptador++;
+		}
+	}
+	return comptador;
+}
+
 }

@@ -35,7 +35,7 @@ public class Aplicacio {
             llistaMaq = new LlistaMaquines();
         }
         try {
-            llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");    //usuaris
+            llistaUsu = FitxerUsuaris.carregarFitxerText("src/data/usuaris.txt");    //usuaris
         } catch (IOException e) {
             System.out.println("No s'han pogut carregar els usuaris: " + e.getMessage());
             llistaUsu = new LlistaUsuaris();

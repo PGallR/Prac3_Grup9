@@ -84,7 +84,7 @@ public abstract class Maquina implements Serializable{
     */
    @Override
    public String toString() {
-       return "Màquina:\n\tCodi=>"+this.codi+"\n\tModel=>"+this.model+"\n\tLaboratori=>"+laboratori;
+       return "Màquina:\nCodi=>"+this.codi+"\nModel=>"+this.model+"\nLaboratori=>"+laboratori;
    }
 
 

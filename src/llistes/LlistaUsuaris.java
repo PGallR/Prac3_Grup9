@@ -72,12 +72,14 @@ public class LlistaUsuaris {
             while((i<num_elem)&&(llista[i].getAlias().compareTo(nova.getAlias())<0)){         //ordenar llista segons el codi
                 i++;
             }
+        }else{
+            throw new UsuariNoValidException("Ja existeix un usuari amb l'alias: " + nova.getAlias() + "\n");
         }
 
         for (int j = num_elem; j > i; j--) {       //desplaçar elements
             llista[j] = llista[j - 1];
         }
-
+        
         llista[i] = nova; //.copia();
         num_elem++;
         }

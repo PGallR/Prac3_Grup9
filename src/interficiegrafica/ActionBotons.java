@@ -7,40 +7,50 @@ import java.awt.*;
 import javax.swing.*;
 
 import excepcions.MaquinaNoValidException;
+import excepcions.TreballNoValidException;
 
 public class ActionBotons implements ActionListener {
 	private FinestraPrincipal f;
 
+	/**
+     * Metode per assignar la finestra principal a l'acció dels botons
+	 * @param finestra Finestra principal
+     */
 	public ActionBotons(FinestraPrincipal finestra) {
 		f = finestra;
 	}
 
 	@Override
+	/**
+     * Metode per gestionar les accions dels botons i dels combos de tipus i laboratori
+	 * @param e Event que es produeix quan es fa clic en un botó
+     */
 	public void actionPerformed(ActionEvent e) {
 		Object origen = e.getSource();
 
 		if (origen instanceof JButton) {
-			JButton b = (JButton) origen;
-			f.escriureDetall("Maquina seleccionada: " + b.getText());
-		} else if (origen == f.getComboTipus()) {
-			String tipusSeleccionat = (String) f.getComboTipus().getSelectedItem();
-			f.escriureDetall("Filtre seleccionat: " + tipusSeleccionat);
+			JButton boto = (JButton) origen;
 			try {
-				f.filtrarPerTipus(tipusSeleccionat);
+				int codi = Integer.parseInt(boto.getActionCommand());
+				f.mostrarDetallMaquina(codi);
+			} catch (NumberFormatException ex) {
+				f.escriureDetall("Maquina seleccionada: " + boto.getText());
 			} catch (MaquinaNoValidException ex) {
-				f.escriureDetall("Error en filtrar per tipus: " + ex.getMessage());
+				f.escriureDetall("Error en mostrar el detall: " + ex.getMessage());
+			} catch (TreballNoValidException ex) {
+				f.escriureDetall("Error en mostrar el detall: " + ex.getMessage());
 			}
-		} else if (origen == f.getComboLab()) {
-			String labSeleccionat = (String) f.getComboLab().getSelectedItem();
-			f.escriureDetall("Filtre seleccionat: " + labSeleccionat);
+
+		} else if (origen == f.getComboTipus() || origen == f.getComboLab()) {
+			String tipus = (String) f.getComboTipus().getSelectedItem();
+			String lab = (String) f.getComboLab().getSelectedItem();
+			
+			f.escriureDetall("Filtre -> Tipus: " + tipus + " | Laboratori: " + lab);
 			try {
-				f.filtrarPerLaboratori(labSeleccionat);
+				f.actualitzarFiltres();
 			} catch (MaquinaNoValidException ex) {
-				f.escriureDetall("Error en filtrar per laboratori: " + ex.getMessage());
+				f.escriureDetall("Error en actualitzar els filtres: " + ex.getMessage());
 			}
-		} else if (origen instanceof JComboBox) {
-			JComboBox<?> cb = (JComboBox<?>) origen;
-			f.escriureDetall("Filtre seleccionat: " + cb.getSelectedItem());
 		}
 	}
 }

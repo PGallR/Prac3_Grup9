@@ -301,10 +301,10 @@ public class Treball implements Serializable {
         }
 
         return "Treball [" + codi + "]  - Maquina: " + maquina.getCodi() + 
-                " | Usuari: " + usuari.getAlias() + 
-                " | Material: " + material + " (" + quantitatMaterial + ") " +
-                " | Durada: " + duradaH + "h " + 
-                " | Sol·licitat: " + dataSolicitud.toString() + 
-                " | Estat: " + estat.toUpperCase() + infoFi;
+                " \n| Usuari: " + usuari.getAlias() + 
+                " \n| Material: " + material + " (" + quantitatMaterial + ") " +
+                " \n| Durada: " + duradaH + "h " + 
+                " \n| Sol·licitat: " + dataSolicitud.toString() + 
+                " \n| Estat: " + estat.toUpperCase() + infoFi;
     }
 }
