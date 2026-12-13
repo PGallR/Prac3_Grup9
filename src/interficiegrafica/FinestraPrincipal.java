@@ -10,6 +10,8 @@ import dades.MaquinaResina;
 import dades.Treball;
 import excepcions.FitxerTreballsException;
 import excepcions.MaquinaNoValidException;
+import excepcions.TreballNoValidException;
+
 import java.io.IOException;
 
 import fitxers.FitxersMaquines;
@@ -96,7 +98,7 @@ public class FinestraPrincipal extends JFrame {
      * metode per mostrar el detall d'una maquina segons el codi
 	 * @param codi Codi de la maquina a mostrar
      */
-	public void mostrarDetallMaquina(int codi) throws MaquinaNoValidException {
+	public void mostrarDetallMaquina(int codi) throws MaquinaNoValidException, TreballNoValidException {
 		for (int i = 0; i < llista.getNumElem(); i++) {
 			Maquina m = llista.getMaquina(i);
 			if (m.getCodi() == codi) {
@@ -112,7 +114,17 @@ public class FinestraPrincipal extends JFrame {
 						info += "Treball en curs: Cap (màquina lliure)\n\n";
 					}
 
-					info += String.format("Temps d'espera estimat: %.2f hores", tempsEspera);
+					info += String.format("Temps d'espera estimat: %.2f hores\n\n", tempsEspera);
+
+					info += "Treballs pendents:";
+					LlistaTreball pendents = llistaTreballs.obtenirPendentsMaquina(codi);
+					if (pendents.getNumElements() == 0) {
+						info += "Cap (cua lliure)\n";
+					}else {
+						for (int j = 0; j < pendents.getNumElements(); j++) {
+							info += "\n" + pendents.getTreball(j) + "\n\n";
+						}
+					}
 				}
 
 				escriureDetall(info);
@@ -194,7 +206,7 @@ public class FinestraPrincipal extends JFrame {
 			String textBoto = m.getCodi() + " " + m.getModel() + " (" + numTreballs + ")";
 
 			b[i] = new JButton(textBoto);
-			if(llistaTreballs.obtenirTreballEnCurs(m.getCodi()) != null) {
+			if(llistaTreballs.obtenirTreballEnCurs(m.getCodi()) == null) {
 				b[i].setBackground(Color.GREEN);
 			} else {
 				b[i].setBackground(Color.RED);
@@ -320,7 +332,7 @@ public class FinestraPrincipal extends JFrame {
 				String textBoto = m.getCodi() + " " + m.getModel() + " (" + numTreballs + ")";
 				
 				b[index] = new JButton(textBoto);
-				if(llistaTreballs.obtenirTreballEnCurs(m.getCodi()) != null) {
+				if(llistaTreballs.obtenirTreballEnCurs(m.getCodi()) == null) {
 					b[index].setBackground(Color.GREEN);
 				} else {
 					b[index].setBackground(Color.RED);

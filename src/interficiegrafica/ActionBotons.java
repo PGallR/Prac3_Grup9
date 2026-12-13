@@ -7,6 +7,7 @@ import java.awt.*;
 import javax.swing.*;
 
 import excepcions.MaquinaNoValidException;
+import excepcions.TreballNoValidException;
 
 public class ActionBotons implements ActionListener {
 	private FinestraPrincipal f;
@@ -35,6 +36,8 @@ public class ActionBotons implements ActionListener {
 			} catch (NumberFormatException ex) {
 				f.escriureDetall("Maquina seleccionada: " + boto.getText());
 			} catch (MaquinaNoValidException ex) {
+				f.escriureDetall("Error en mostrar el detall: " + ex.getMessage());
+			} catch (TreballNoValidException ex) {
 				f.escriureDetall("Error en mostrar el detall: " + ex.getMessage());
 			}
 
