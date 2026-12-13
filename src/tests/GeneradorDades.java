@@ -48,7 +48,7 @@ public class GeneradorDades {
             Usuari inv1 = buscarPrimerTipusUsuari(llistaUsu, Investigador.class, 0);
             Usuari emp1 = buscarPrimerTipusUsuari(llistaUsu, Empresa.class, 0);
 
-            LlistaTreball llistaTreb = new LlistaTreball();
+            LlistaTreballs llistaTreb = new LlistaTreballs();
 
             // TREBALLS ACABATS 
             // Permeten provar factures mensuals, recaptació, hores i estadístiques

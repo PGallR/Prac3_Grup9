@@ -6,7 +6,7 @@ import dades.*;
 import java.io.Serializable;
 
 
-public class LlistaTreball implements Serializable {
+public class LlistaTreballs implements Serializable {
     private static final long serialVersionUID = 1L;
     private static final int CAPACITAT_INICIAL = 50;
 
@@ -17,7 +17,7 @@ public class LlistaTreball implements Serializable {
     /**
      * Constructor Llista Treball
      */
-    public LlistaTreball() {
+    public LlistaTreballs() {
         this.llista = new Treball[CAPACITAT_INICIAL];
         this.numElements = 0;
     }
@@ -278,8 +278,8 @@ public class LlistaTreball implements Serializable {
      * @param codiMaquina codi de la maquina
      * @return nova llistaTreball amb els treballs pendents 
      */
-    public LlistaTreball obtenirPendentsMaquina(int codiMaquina) {
-        LlistaTreball resultat = new LlistaTreball();
+    public LlistaTreballs obtenirPendentsMaquina(int codiMaquina) {
+        LlistaTreballs resultat = new LlistaTreballs();
         for (int i = 0; i < numElements; i++) {
             Treball t = llista[i];
             if (t.getMaquina().getCodi() == codiMaquina
@@ -297,8 +297,8 @@ public class LlistaTreball implements Serializable {
      * @param aliesUsuari alies de l'usuari
      * @return nova llistaTreballs amb els treballs actius del usuari
      */
-    public LlistaTreball obtenirPendentsUsuari(String aliesUsuari) {
-        LlistaTreball resultat = new LlistaTreball();
+    public LlistaTreballs obtenirPendentsUsuari(String aliesUsuari) {
+        LlistaTreballs resultat = new LlistaTreballs();
         for (int i = 0; i < numElements; i++) {
             Treball t = llista[i];
             if (t.getUsuari().getAlias().equalsIgnoreCase(aliesUsuari)
@@ -314,8 +314,8 @@ public class LlistaTreball implements Serializable {
      * 
      * @return nova llistaTreballs amb tots els treballs pendents
      */
-    public LlistaTreball obtenirTotsPendents() {
-        LlistaTreball pendents = new LlistaTreball();
+    public LlistaTreballs obtenirTotsPendents() {
+        LlistaTreballs pendents = new LlistaTreballs();
         for (int i = 0; i < numElements; i++) {
             if (llista[i].getEstat().equals(Treball.ESTAT_PENDENT)) {
                 pendents.inserirDirecte(llista[i]);
@@ -333,8 +333,8 @@ public class LlistaTreball implements Serializable {
      * @param any any del treball
      * @return nova llistaTreballs amb els treballs acabats en aquell periode de temps 
      */
-    public LlistaTreball obtenirTreballsAcabatsUsuariMes(String aliesUsuari, int mes, int any) {
-        LlistaTreball factura = new LlistaTreball();
+    public LlistaTreballs obtenirTreballsAcabatsUsuariMes(String aliesUsuari, int mes, int any) {
+        LlistaTreballs factura = new LlistaTreballs();
         for (int i = 0; i < numElements; i++) {
             Treball t = llista[i];
             Data dFi = t.getDataFinalitzacio();
@@ -357,8 +357,8 @@ public class LlistaTreball implements Serializable {
      * @param fi data i hora final del rang
      * @return nova llistaTreballs amb els treballs acabats dins del periode marcat
      */
-    public LlistaTreball obtenirTreballsAcabatsEntreDates(Data inici, Data fi) {
-        LlistaTreball acabats = new LlistaTreball();
+    public LlistaTreballs obtenirTreballsAcabatsEntreDates(Data inici, Data fi) {
+        LlistaTreballs acabats = new LlistaTreballs();
         for (int i = 0; i < numElements; i++) {
             Treball t = llista[i];
             Data dFi = t.getDataFinalitzacio();

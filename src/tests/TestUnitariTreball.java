@@ -4,7 +4,7 @@ import dades.*;
 import excepcions.*;
 import extras.Data;
 import java.io.IOException;
-import llistes.LlistaTreball;
+import llistes.LlistaTreballs;
 import fitxers.*;
 
 /**
@@ -82,7 +82,7 @@ public class TestUnitariTreball {
             // Ordenació cronològica i límits a LlistaTreball
             System.out.println("\n BLOC 3: Inserció Ordenada i Límits d'Usuari a LlistaTreball");
 
-            LlistaTreball llista = new LlistaTreball();
+            LlistaTreballs llista = new LlistaTreballs();
             // inserim desordenats cronologicament: T01 (05/12), T02 (03/12), T03 (04/12)
             llista.afegirTreball(tEst);
             llista.afegirTreball(tInv);
@@ -149,7 +149,7 @@ public class TestUnitariTreball {
             //Consultes estadístiques i persistència serialitzada
             System.out.println("\n BLOC 5: Factures, Hores d'Ús i Fitxer Serialitzat");
 
-            LlistaTreball facturaDesembre = llista.obtenirTreballsAcabatsUsuariMes("est_test", 12, 2026);
+            LlistaTreballs facturaDesembre = llista.obtenirTreballsAcabatsUsuariMes("est_test", 12, 2026);
             verificar("Factura desembre 2026 de est_test conté 1 treball acabat", facturaDesembre.getNumElements() == 1);
 
             double horesMaq101 = llista.calcularHoresUsMaquinaEntreDates(101,
@@ -159,7 +159,7 @@ public class TestUnitariTreball {
             // serialització i deserialitzacio
             String fitxerTest = "test_treballs_serialitzat.dat";
             FitxersTreballs.guardarTreballs(llista);
-            LlistaTreball llistaRecuperada = FitxersTreballs.llegirTreballs();
+            LlistaTreballs llistaRecuperada = FitxersTreballs.llegirTreballs();
 
             verificar("Deserialització recupera el mateix nombre d'elements (" + llista.getNumElements() + ")",
                     llistaRecuperada.getNumElements() == llista.getNumElements());

@@ -10,7 +10,7 @@ import java.io.ObjectOutputStream;
 
 import dades.Treball;
 import excepcions.*;
-import llistes.LlistaTreball;
+import llistes.LlistaTreballs;
 
 public class FitxersTreballs {
     
@@ -20,7 +20,7 @@ public class FitxersTreballs {
      * Mostra les dades de una maquina segons el seu codi
      * @param llista de treballs que es vol guardar al fitxer (treballs.ser)
      */
-    public static void guardarTreballs(LlistaTreball llista) throws FitxerTreballsException {
+    public static void guardarTreballs(LlistaTreballs llista) throws FitxerTreballsException {
         if (llista == null) {
             throw new FitxerTreballsException("No hi ha cap llista de treballs per guardar.");
         }
@@ -43,8 +43,8 @@ public class FitxersTreballs {
      * Mostra les dades de una maquina segons el seu codi
      * @param llista de treballs que es vol guardar al fitxer (treballs.ser)
      */
-    public static LlistaTreball llegirTreballs() throws IOException, FitxerTreballsException{
-        LlistaTreball llista = new LlistaTreball();
+    public static LlistaTreballs llegirTreballs() throws IOException, FitxerTreballsException{
+        LlistaTreballs llista = new LlistaTreballs();
 
         
         try (ObjectInputStream inputFile = new ObjectInputStream(new FileInputStream(nom_fitxer))) {

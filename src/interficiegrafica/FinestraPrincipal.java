@@ -18,7 +18,7 @@ import fitxers.FitxersMaquines;
 import fitxers.FitxersTreballs;
 
 import llistes.LlistaMaquines;
-import llistes.LlistaTreball;
+import llistes.LlistaTreballs;
 
 public class FinestraPrincipal extends JFrame {
 
@@ -26,7 +26,7 @@ public class FinestraPrincipal extends JFrame {
 	private static final int n_col = 3;
 	private int n_maquines = 0;
 	private LlistaMaquines llista;
-	private LlistaTreball llistaTreballs = null;
+	private LlistaTreballs llistaTreballs = null;
 	private String[] laboratoris = { "Tots" };
 	private JButton b[];
 
@@ -51,7 +51,7 @@ public class FinestraPrincipal extends JFrame {
 	 * @param llista Llista de màquines
 	 * @param llistaTreballs Llista de treballs
      */
-	public FinestraPrincipal(String titol, LlistaMaquines llista, LlistaTreball llistaTreballs) throws MaquinaNoValidException{
+	public FinestraPrincipal(String titol, LlistaMaquines llista, LlistaTreballs llistaTreballs) throws MaquinaNoValidException{
 		super(titol);
 		this.llista = llista;
 		this.llistaTreballs = llistaTreballs;
@@ -117,7 +117,7 @@ public class FinestraPrincipal extends JFrame {
 					info += String.format("Temps d'espera estimat: %.2f hores\n\n", tempsEspera);
 
 					info += "Treballs pendents:";
-					LlistaTreball pendents = llistaTreballs.obtenirPendentsMaquina(codi);
+					LlistaTreballs pendents = llistaTreballs.obtenirPendentsMaquina(codi);
 					if (pendents.getNumElements() == 0) {
 						info += "Cap (cua lliure)\n";
 					}else {
@@ -351,7 +351,7 @@ public class FinestraPrincipal extends JFrame {
 	/*	MAIN  */
 	public static void main(String[] args) throws MaquinaNoValidException{
 		LlistaMaquines llistaMaq;
-		LlistaTreball llistaTreballs;
+		LlistaTreballs llistaTreballs;
 
 		try {
             llistaMaq = FitxersMaquines.llegirMaquines();
@@ -364,7 +364,7 @@ public class FinestraPrincipal extends JFrame {
             llistaTreballs = FitxersTreballs.llegirTreballs();
         } catch (IOException | FitxerTreballsException e) {
             System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
-            llistaTreballs = new LlistaTreball();
+            llistaTreballs = new LlistaTreballs();
         }
 
 		new FinestraPrincipal("Estat del taller", llistaMaq, llistaTreballs);

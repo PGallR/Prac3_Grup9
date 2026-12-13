@@ -18,7 +18,7 @@ public class Aplicacio {
 
     private static LlistaMaquines llistaMaq;
     private static LlistaUsuaris llistaUsu;
-    private static LlistaTreball llistaTreb;
+    private static LlistaTreballs llistaTreb;
     private static Data ara;
 
     public static void main(String[] args) throws Exception {
@@ -46,10 +46,10 @@ public class Aplicacio {
                 llistaTreb = FitxersTreballs.llegirTreballs();  //treballs
             } catch (IOException e) {
                 System.out.println("No s'han pogut carregar els treballs: " + e.getMessage());
-                llistaTreb = new LlistaTreball();
+                llistaTreb = new LlistaTreballs();
             }
         } else {
-            llistaTreb = new LlistaTreball();
+            llistaTreb = new LlistaTreballs();
         }
 
         do {
@@ -384,7 +384,7 @@ public class Aplicacio {
                 System.out.println("\nCap treball en curs.");
             }
 
-            LlistaTreball pendents = llistaTreb.obtenirPendentsMaquina(codi);
+            LlistaTreballs pendents = llistaTreb.obtenirPendentsMaquina(codi);
             if (pendents.getNumElements() == 0) {
                 System.out.println("Cap treball pendent.");
             } else {
@@ -417,7 +417,7 @@ public class Aplicacio {
 
             System.out.println(llistaUsu.mostrarUsuari(alies)); 
 
-            LlistaTreball pendents = llistaTreb.obtenirPendentsUsuari(alies);
+            LlistaTreballs pendents = llistaTreb.obtenirPendentsUsuari(alies);
             if (pendents.getNumElements() == 0) {
                 System.out.println("No té cap treball pendent.");
             } else {
@@ -718,7 +718,7 @@ public class Aplicacio {
      */
     private static void mostrarTreballsPendentsTaller() {
 
-        LlistaTreball pendents = llistaTreb.obtenirTotsPendents();
+        LlistaTreballs pendents = llistaTreb.obtenirTotsPendents();
         String[] noms = {"Impressores de filament", "Impressores de resina", "Talladores làser"};
 
         try {
@@ -772,7 +772,7 @@ public class Aplicacio {
                 return;
             }
 
-            LlistaTreball acabats = llistaTreb.obtenirTreballsAcabatsUsuariMes(alies, mes, any);
+            LlistaTreballs acabats = llistaTreb.obtenirTreballsAcabatsUsuariMes(alies, mes, any);
             double total = 0;
 
             for (int i = 0; i < acabats.getNumElements(); i++) {
@@ -812,7 +812,7 @@ public class Aplicacio {
             String[] q = t.nextLine().trim().split("[ /:]+");
             Data fi = new Data(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]), Integer.parseInt(q[4]));
 
-            LlistaTreball acabats = llistaTreb.obtenirTreballsAcabatsEntreDates(inici, fi);
+            LlistaTreballs acabats = llistaTreb.obtenirTreballsAcabatsEntreDates(inici, fi);
 
             if (fi.esDataInferior(inici)) {
                 throw new ValorInexistent("La data final no pot ser anterior a la data inicial.");
