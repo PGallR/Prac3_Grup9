@@ -8,7 +8,9 @@ import java.io.Serializable;
  * i defineix el mètode abstracte per calcular el cost d'ús.
  */
 public abstract class Maquina implements Serializable{
-  
+
+   private static final long serialVersionUID = 1;
+
    private int codi;   //codi id
    private String model;   //model de la maquina
    private int laboratori; //laboratori
