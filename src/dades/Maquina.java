@@ -2,23 +2,25 @@ package dades;
 
 import java.io.Serializable;
 
-
+/**
+ * Classe abstracta que representa una màquina del taller de fabricació digital.
+ * Conté les dades comunes a totes les màquines (codi, model i laboratori)
+ * i defineix el mètode abstracte per calcular el cost d'ús.
+ */
 public abstract class Maquina implements Serializable{
   
-
-   //EXCEPCIONS
-
-
-   //1. TRY/CATCH DE ILLEGAL ARGUMENT EXCEPTION
-   //2. EXCEPCIO DE LIMIT DE VOLUM PER MAQUINES DE FILAMENT
-   //3. I D'AREA PER MAQUINES DE LASER
-
-
    private int codi;   //codi id
    private String model;   //model de la maquina
    private int laboratori; //laboratori
 
-
+   /**
+    * Constructor complet de la classe Maquina.
+    *
+    * @param codi       Codi identificador únic de la màquina.
+    * @param model      Nom o descripció del model de la màquina.
+    * @param laboratori Número del laboratori on es troba ubicada.
+    * @throws IllegalArgumentException Si el codi o el laboratori són negatius.
+    */
    public Maquina(int codi, String model, int laboratori){
 
        //s'ha de comprovar en una enum que siguin vàlids el model i el laboratori?
@@ -32,7 +34,10 @@ public abstract class Maquina implements Serializable{
        this.laboratori = laboratori;
    }
 
-
+   /**
+    * Constructor per defecte de la classe Maquina
+    * Inicialitza els atributs amb valors no especificats
+    */
    public Maquina(){
        codi = -1;
        model = "no especificat";
@@ -48,30 +53,46 @@ public abstract class Maquina implements Serializable{
        return codi;
    }
 
-
+   /**
+    * Obte el model de la màquina
+    *
+    * @return Model de la màquina
+    */
    public String getModel(){
        return model;
    }
 
-
+   /**
+    * Obte el número del laboratori on es troba la màquina
+    *
+    * @return Número de laboratori
+    */
    public int getLaboratori(){
        return laboratori;
    }
   
     /**
-    * Setters -> Determinem el contingut d'atributs (no accessibles)
-    * @return
+     * Setters -> Determinem el contingut d'atributs (no accessibles)
+     * @return
     */
    public void setCodi(int codi){
        this.codi=codi;
    }
 
-
+   /**
+    * Estableix un nou model per a la màquina
+    *
+    * @param model Nou model de la màquina.
+    */
    public void setModel(String model){
        this.model = model;
    }
 
-
+   /**
+    * Estableix un nou laboratori per a la màquina
+    *
+    * @param laboratori Nou número de laboratori.
+    */
    public void setLaboratori(int laboratori){
        this.laboratori=laboratori;
    }
@@ -99,4 +120,3 @@ public abstract class Maquina implements Serializable{
 
 
 }
-

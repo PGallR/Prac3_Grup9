@@ -1,8 +1,9 @@
 package dades;
 
-
-
-
+/**
+ * Classe que representa una impressora 3D de resina
+ * Hereta de Maquina i incorpora la capacitat del tanc i la resolució d'impressio
+ */
 public class MaquinaResina extends Maquina{
    private double capacitat;
    private int resolucio;
@@ -14,7 +15,16 @@ public class MaquinaResina extends Maquina{
    //quantitat de resina no pot superar la capacitat del tanc
 
 
-   //CONSTRUCTOR
+   /**
+    * Constructor complet de la classe MaquinaResina
+    *
+    * @param codi       Codi identificador únic de la màquina
+    * @param model      Model de la impressora de resina
+    * @param laboratori Número del laboratori on es troba
+    * @param cap        Capacitat max del tanc de resina en ml
+    * @param res        Resolució d'impressió en micres
+    * @throws IllegalArgumentException Si la capacitat o la resolució no son positives
+    */
    public MaquinaResina(int codi, String model, int laboratori, double cap, int res){
        super(codi, model, laboratori);
       
@@ -26,7 +36,9 @@ public class MaquinaResina extends Maquina{
        resolucio=res;
    }
 
-
+   /**
+    * Constructor per defecte de la classe MaquinaResina
+    */
    public MaquinaResina(){
        super();
        capacitat=0;
@@ -41,6 +53,12 @@ public class MaquinaResina extends Maquina{
    public double getCapacitat(){
        return this.capacitat;
    }
+
+   /**
+    * Obte la resolució d'impressió de la màquina
+    *
+    * @return Resolució en micres.
+    */
    public double getResolucio(){
        return this.resolucio;
    }
@@ -56,6 +74,13 @@ public class MaquinaResina extends Maquina{
         }
         capacitat=cap;
    }
+
+   /**
+    * Estableix una nova resolució d'impressio
+    *
+    * @param res Nova resolució en micres
+    * @throws IllegalArgumentException Si la resolució no és positiva
+    */
    public void setResolucio(int res){
         if(res<=0){
             throw new IllegalArgumentException("La resolucio ha de tenir un valor positiu");
@@ -66,13 +91,21 @@ public class MaquinaResina extends Maquina{
 
 
 
-   //CREA COPIA
+   /**
+    * Crea i retorna una còpia exacta de la impressora de resina
+    *
+    * @return Nova instància de maquinaResina amb les mateixes dades
+    */
    public MaquinaResina creaCopiaMaquina(){
        return new MaquinaResina(this.getCodi(), this.getModel(), this.getLaboratori(), this.capacitat, this.resolucio);
    }
 
 
-   //TO STRING
+   /**
+    * Retorna una cadena de text amb tota la informació de la impressora de resina
+    *
+    * @return Representació textual de la maquina
+    */
    public String toString(){
        return (super.toString()+"\nCapacitat: "+capacitat+"\nResolucio: "+resolucio);
    }
@@ -82,7 +115,14 @@ public class MaquinaResina extends Maquina{
    //comparem codi? Atributs??
 
 
-   //COST
+   /**
+    * Calcula el cost d'ús de la impressora de resina a partir de les hores i els ml de resina utilitzats
+    *
+    * @param hores    Durada del treball en hores (max 12h)
+    * @param material Quantitat de resina en ml (no pot superar la capacitat del tanc)
+    * @return Cost total d'ús en euros
+    * @throws IllegalArgumentException Si les hores superen el màxim o el material supera la capacitat del tanc
+    */
    @Override
    public double calcularCostMaquina(double hores, double material){
        if(hores>MAX_HORES){
@@ -96,4 +136,3 @@ public class MaquinaResina extends Maquina{
 
 
 }
-

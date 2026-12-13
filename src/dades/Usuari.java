@@ -2,12 +2,12 @@ package dades;
 import excepcions.UsuariNoValidException;
 import java.io.Serializable;
 
-public abstract class Usuari implements Serializable{
-
- /**
-    Classe que representa un usuari del taller.
-    Guarda la informació comuna de tots els tipus d'usuaris.
+/**
+ * Classe abstracta que representa un usuari del taller de fabricació digital
+ * Guarda la informació comuna de tots els col·lectius (àlies, nom i correu)
+ * i defineix els mètodes abstractes per calcular imports i límits de treballs
  */
+public abstract class Usuari implements Serializable{
 
     // Atributs comuns
     private String alias; 
@@ -16,6 +16,7 @@ public abstract class Usuari implements Serializable{
 
     
     /**
+     * 
      * Constructor de la classe Usuari.
      *
      * @param alias àlies identificador de l'usuari
@@ -41,24 +42,37 @@ public abstract class Usuari implements Serializable{
     this.correu = correu;
     }
 
-    //GETTERS
+    /**
+     * Obte l'àlies identificador de l'usuari
+     *
+     * @return Àlies de l'usuari.
+     */
     public String getAlias() {
         return alias;
     }
 
-
+    /**
+     * Obte el nom complet de l'usuari
+     *
+     * @return Nom de l'usuari.
+     */
     public String getNom() {
         return nom;
     }
 
-
+    /**
+     * Obte l'adreça de correu electrònic de l'usuari
+     *
+     * @return Correu electrònic de l'usuari
+     */
     public String getCorreu() {
         return correu;
     }
 
 
     /**
-     * Calcula l'import final que ha de pagar l'usuari.
+     * 
+     * Calcula l'import final que ha de pagar l'usuari
      *
      * @param costUs cost d'ús de la màquina
      * @return import final
@@ -67,21 +81,24 @@ public abstract class Usuari implements Serializable{
 
 
     /**
-     * Retorna el nombre màxim de treballs pendents
-     * que pot tenir l'usuari.
+     * Retorna el nombre màxim de treballs pendentsque pot tenir l'usuari
      *
      * @return nombre màxim de treballs pendents
      */
     public abstract int getMaxTreballsPendents();
 
    /**
-     * Retorna una còpia de l'usuari.
-     * @return còpia de l'usuari
+    * Retorna una còpia de l'usuari
+    * @return còpia de l'usuari
      */
     public abstract Usuari copia() throws UsuariNoValidException;
 
 
-    //TO STRING
+    /**
+     * Retorna una cadena de text amb les dades bàsiques de l'usuari
+     *
+     * @return representació textual de l'usuari
+     */
     @Override
     public String toString() {
         return "Àlies: " + alias + ", nom: " + nom + ", correu: " + correu;

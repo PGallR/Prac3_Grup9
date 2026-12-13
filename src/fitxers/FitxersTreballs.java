@@ -16,8 +16,6 @@ public class FitxersTreballs {
     
     private static final String nom_fitxer = "src/data/treballs.ser";        // Nom del fitxer serialitzat de informació de treballs
     
-    /*ENCARA FALTA REVISAR ALGUNS CASOS D'ERROR I FER JOC DE PROVES */
-
     /**
      * Mostra les dades de una maquina segons el seu codi
      * @param llista de treballs que es vol guardar al fitxer (treballs.ser)
