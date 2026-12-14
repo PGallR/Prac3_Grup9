@@ -10,6 +10,8 @@ public class Estudiant extends Usuari {
     private String ensenyament;
     private int anyInici;
 
+    private static final int MAX_TREBALLS = 2;
+
 
     /**
      * Constructor complet de la classe Estudiant
@@ -81,7 +83,7 @@ public class Estudiant extends Usuari {
      */
     @Override
     public int getMaxTreballsPendents() {
-        return 2;
+        return MAX_TREBALLS;
     }
 
 

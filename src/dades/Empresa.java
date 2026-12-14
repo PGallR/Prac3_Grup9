@@ -9,6 +9,8 @@ public class Empresa extends Usuari {
     private String cif;
     private String personaContacte;
 
+    private static final int MAX_TREBALLS = 3;
+
     /**
      * Constructor complet de la classe
      *
@@ -79,7 +81,7 @@ public class Empresa extends Usuari {
      */
     @Override
     public int getMaxTreballsPendents() {
-        return 3;
+        return MAX_TREBALLS;
     }
 
     /**
