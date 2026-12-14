@@ -11,7 +11,7 @@ public class ActionSortir implements ActionListener {
 	 * @param e Event que es produeix quan es fa clic en el botó
      */
 	public void actionPerformed(ActionEvent e) {
-		System.exit(1);
+		System.exit(0);
 	}
 
 }

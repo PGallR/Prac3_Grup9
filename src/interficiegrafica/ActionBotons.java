@@ -25,12 +25,12 @@ public class ActionBotons implements ActionListener {
 	 * @param e Event que es produeix quan es fa clic en un botó
      */
 	public void actionPerformed(ActionEvent e) {
-		Object origen = e.getSource();
+		Object origen = e.getSource();				// Obtenir botó o combo
 
-		if (origen instanceof JButton) {
+		if (origen instanceof JButton) {			// Si es botó mostrar el detall
 			JButton boto = (JButton) origen;
 			try {
-				int codi = Integer.parseInt(boto.getActionCommand());
+				int codi = Integer.parseInt(boto.getActionCommand());		// Obtenir el codi
 				f.mostrarDetallMaquina(codi);
 			} catch (NumberFormatException ex) {
 				f.escriureDetall("Maquina seleccionada: " + boto.getText());
@@ -40,7 +40,7 @@ public class ActionBotons implements ActionListener {
 				f.escriureDetall("Error en mostrar el detall: " + ex.getMessage());
 			}
 
-		} else if (origen == f.getComboTipus() || origen == f.getComboLab()) {
+		} else if (origen == f.getComboTipus() || origen == f.getComboLab()) {  // Si es combo actualitzar els filtres
 			String tipus = (String) f.getComboTipus().getSelectedItem();
 			String lab = (String) f.getComboLab().getSelectedItem();
 			

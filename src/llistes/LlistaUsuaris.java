@@ -82,7 +82,7 @@ public class LlistaUsuaris implements Serializable {
             llista[j] = llista[j - 1];
         }
         
-        llista[i] = nova; //.copia();
+        llista[i] = nova;
         num_elem++;
         }
     
@@ -98,13 +98,13 @@ public class LlistaUsuaris implements Serializable {
         String aux = "LLISTA D'USUARIS, amb elements: " + num_elem + " i mida maxima: "+llista.length+"\n";
         
         switch (tipus){
-            case 0:	
+            case 0:	    // Mostrar totes
                 for (int i=0; i<num_elem; i++){
                     aux = aux + "\nIndex: "+i+" "+llista[i];
                 }
                 break;
 
-            case 1:
+            case 1:     // Mostrar estudiants
                 for (int i=0; i<num_elem; i++){
                     if(llista[i] instanceof Estudiant){
                         aux = aux + "\nIndex: "+i+" "+llista[i];
@@ -112,7 +112,7 @@ public class LlistaUsuaris implements Serializable {
                 }
                 break;
 
-            case 2:
+            case 2:    // Mostrar investigadors
                 for (int i=0; i<num_elem; i++){
                     if(llista[i] instanceof Investigador){
                         aux = aux + "\nIndex: "+i+" "+llista[i];
@@ -120,7 +120,7 @@ public class LlistaUsuaris implements Serializable {
                 }
                 break;
 
-            case 3:
+            case 3:   // Mostrar empreses
                 for (int i=0; i<num_elem; i++){
                     if(llista[i] instanceof Empresa){
                         aux = aux + "\nIndex: "+i+" "+llista[i];
