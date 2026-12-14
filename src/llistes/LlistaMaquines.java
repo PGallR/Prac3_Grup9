@@ -216,15 +216,6 @@ public class LlistaMaquines implements Serializable {
         return aux;
     }
 
-    /*public Data horesUs(Data d1, Data d2){
-        Data hores;
-        
-        FALTA CODI DE MÈTODE: Mostrar les hores d’ús entre dues dates 
-              
-        return hores;
-    } */
-
-
     /*------------------------------------- PRIVATES ----------------------------------------------- */
 
     /**
