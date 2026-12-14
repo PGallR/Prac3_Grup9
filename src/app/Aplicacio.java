@@ -25,7 +25,7 @@ public class Aplicacio {
 
         int opcio = 0;
 
-        ara = new Data(1, 1, 2026, 0, 0);
+        ara = new Data(1, 1, 2030, 0, 0);
 
         //carreguem llistes, comprovant input/output exception 
         try {
