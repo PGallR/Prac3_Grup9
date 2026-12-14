@@ -114,7 +114,7 @@ public class FinestraPrincipal extends JFrame {
 						info += "Treball en curs: Cap (màquina lliure)\n\n";
 					}
 
-					info += String.format("Temps d'espera estimat: %.2f hores\n\n", tempsEspera);
+					info += String.format("Temps d'espera total: %.2f hores\n\n", tempsEspera);
 
 					info += "Treballs pendents:";
 					LlistaTreballs pendents = llistaTreballs.obtenirPendentsMaquina(codi);
