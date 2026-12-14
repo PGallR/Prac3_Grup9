@@ -8,10 +8,10 @@ import dades.MaquinaFilament;
 import dades.MaquinaLaser;
 import dades.MaquinaResina;
 import dades.Treball;
+
 import excepcions.FitxerTreballsException;
 import excepcions.MaquinaNoValidException;
 import excepcions.TreballNoValidException;
-
 import java.io.IOException;
 
 import fitxers.FitxersMaquines;
@@ -27,21 +27,20 @@ public class FinestraPrincipal extends JFrame {
 	private int n_maquines = 0;
 	private LlistaMaquines llista;
 	private LlistaTreballs llistaTreballs = null;
-	private String[] laboratoris = { "Tots" };
-	private JButton b[];
+	private String[] laboratoris = { "Tots" };			// Taula de laboratoris
+	private JButton b[];								// Taula de botons per a les màquines
 
-	private JPanel panellFiltres = new JPanel();
+	private JPanel panellFiltres = new JPanel();		// Panell per als filtres
 	private JLabel etiquetaTipus = new JLabel("Tipus de maquina:");
 	private String[] tipus = { "Tots", "Filament", "Resina", "Talladora laser" };
 	private JComboBox<String> comboTipus = new JComboBox<String>(tipus);
-
 	private JLabel etiquetaLab = new JLabel("Laboratori:");
 	private JComboBox<String> comboLab = new JComboBox<String>(laboratoris);
 
-	private JPanel panellGraella = new JPanel();	
+	private JPanel panellGraella = new JPanel();		// Panell de botons de les maquines
 
-	private JTextArea detall = new JTextArea();
-	private JButton sortida = new JButton("Sortir");
+	private JTextArea detall = new JTextArea();			// Area de text per mostrar la màquina
+	private JButton sortida = new JButton("Sortir");	// Boto de sortida
 
 	private ActionBotons accioBotons;
 
@@ -57,14 +56,14 @@ public class FinestraPrincipal extends JFrame {
 		this.llistaTreballs = llistaTreballs;
 		setSize(800, 450);
 		setLayout(new BorderLayout());
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);		// Tancar programa al tancar la finestra
 
 		panellFiltres.setLayout(new FlowLayout());
 		panellFiltres.add(etiquetaTipus);
 		panellFiltres.add(comboTipus);
 		
 		setNum(llista);
-		setLaboratoris(llista);
+		setLaboratoris(llista);				// Inicialitzar el combo de laboratoris
 		panellFiltres.add(etiquetaLab);
 		panellFiltres.add(comboLab);
 		add(panellFiltres, BorderLayout.NORTH);
@@ -75,14 +74,14 @@ public class FinestraPrincipal extends JFrame {
 		add(detall, BorderLayout.EAST);
 		add(sortida, BorderLayout.SOUTH);
 
-		this.accioBotons = new ActionBotons(this);
+		this.accioBotons = new ActionBotons(this);		// Assignar els botons a la finestra principal
 		comboTipus.addActionListener(this.accioBotons);
 		comboLab.addActionListener(this.accioBotons);
 
 		ActionSortir surt = new ActionSortir();
 		sortida.addActionListener(surt);
 
-		setBotonsMaquines(llista, accioBotons);
+		setBotonsMaquines(llista, accioBotons);			// Inicialitzar els botons de maquines
 
 		setVisible(true);
 	}
@@ -92,7 +91,7 @@ public class FinestraPrincipal extends JFrame {
 	 * @param text Text a escriure
      */
 	public void escriureDetall(String text) {
-		detall.setText(text);
+		detall.setText(text);					// Escriure el text a l'area
 	}
 
 	/**
@@ -154,13 +153,13 @@ public class FinestraPrincipal extends JFrame {
 		for (int i = 0; i < n_maquines; i++) {
 			Maquina m = llista.getMaquina(i);
 			int lab = m.getLaboratori();
-			String labActual = Integer.toString(lab);		//Tenint en compte que l'atribut laboratori és enter
+			String labActual = Integer.toString(lab);		//L'atribut laboratori és enter
 
 			if (labActual != null) {
 				boolean trobat = false;
 				int j = 0;
 				
-				while (!trobat && j < numLabs) {
+				while (!trobat && j < numLabs) {			// Comprovar si el laboratori ja està
 					if (auxLabs[j].equals(labActual)) {
 						trobat = true;
 					}
@@ -168,21 +167,21 @@ public class FinestraPrincipal extends JFrame {
 				}
 
 				if (!trobat) {
-					auxLabs[numLabs] = labActual;
+					auxLabs[numLabs] = labActual;		
 					numLabs++;
 				}
 			}
 		}
 
 		laboratoris = new String[numLabs + 1];
-		laboratoris[0] = "Tots";
+		laboratoris[0] = "Tots";					//Primera opció Tots
 		for (int i = 0; i < numLabs; i++) {
 			laboratoris[i + 1] = auxLabs[i];
 		}
 
-		comboLab.removeAllItems();
+		comboLab.removeAllItems();					// Eliminar els actuals
 		for (int i = 0; i < laboratoris.length; i++) {
-			comboLab.addItem(laboratoris[i]);
+			comboLab.addItem(laboratoris[i]);		// Afegir els nous
 		}
 	}
 
@@ -194,11 +193,11 @@ public class FinestraPrincipal extends JFrame {
 	public void setBotonsMaquines(LlistaMaquines llista, ActionBotons accioBotons) throws MaquinaNoValidException {
 
 		setNum(llista);
-		panellGraella.removeAll();
+		panellGraella.removeAll();			// Eliminar els botons actuals
 		b = new JButton[n_maquines];
 
 		int columnes = n_col;
-		int files = (int) Math.ceil((double) n_maquines / columnes);
+		int files = (int) Math.ceil((double) n_maquines / columnes);		// Càlcul de files (arrodoniment de divisio)
 		panellGraella.setLayout(new GridLayout(files > 0 ? files : 1, columnes));
 
 		for (int i = 0; i < n_maquines; i++) {
@@ -212,17 +211,17 @@ public class FinestraPrincipal extends JFrame {
 			} else {
 				b[i].setBackground(Color.RED);
 			}
-			b[i].setActionCommand(String.valueOf(m.getCodi()));
-			b[i].addActionListener(accioBotons);
+			b[i].setActionCommand(String.valueOf(m.getCodi()));		// Assignar el codi de la maquina
+			b[i].addActionListener(accioBotons);					// Assignar acció dels botons
 			panellGraella.add(b[i]);
 		}
 
 		panellGraella.revalidate();
-		panellGraella.repaint();
+		panellGraella.repaint();			// Actualitzar el panell
 	}
 
 
-	/*	FILTRES */
+    /*------------------------------------- FILTRES ----------------------------------------------- */
 	/**
      * Getter del combo de tipus de màquina
 	 * @return comboTipus Combo de tipus de màquina
@@ -246,7 +245,7 @@ public class FinestraPrincipal extends JFrame {
 		String tipusSeleccionat = (String) comboTipus.getSelectedItem();
 		String labSeleccionat = (String) comboLab.getSelectedItem();
 
-		panellGraella.removeAll();
+		panellGraella.removeAll();		// Eliminar els botons actuals
 
 		int num = 0;
 		for (int i = 0; i < llista.getNumElem(); i++) {
@@ -256,36 +255,36 @@ public class FinestraPrincipal extends JFrame {
 			}
 		}
 
-		b = new JButton[num];
+		b = new JButton[num];			// Botons que coincideixen amb els filtres
 		int files = (int) Math.ceil((double) num / n_col);
 		panellGraella.setLayout(new GridLayout(files > 0 ? files : 1, n_col));
 
-		int index = 0;
+		int j = 0;
 		for (int i = 0; i < llista.getNumElem(); i++) {
 			Maquina m = llista.getMaquina(i);
 			if (coincideixTipus(m, tipusSeleccionat) && coincideixLaboratori(m, labSeleccionat)) {
 				int numTreballs = (llistaTreballs != null) ? llistaTreballs.comptarTreballsMaquina(m.getCodi()) : 0;
 				String textBoto = m.getCodi() + " " + m.getModel() + " (" + numTreballs + ")";
 				
-				b[index] = new JButton(textBoto);
+				b[j] = new JButton(textBoto);
 				if(llistaTreballs.obtenirTreballEnCurs(m.getCodi()) == null) {
-					b[index].setBackground(Color.GREEN);
+					b[j].setBackground(Color.GREEN);
 				} else {
-					b[index].setBackground(Color.RED);
+					b[j].setBackground(Color.RED);
 				}
-				b[index].setActionCommand(String.valueOf(m.getCodi()));
-				b[index].addActionListener(accioBotons);
-				panellGraella.add(b[index]);
-				index++;
+				b[j].setActionCommand(String.valueOf(m.getCodi()));		// Assignar el codi de la maquina
+				b[j].addActionListener(accioBotons);					// Assignar acció dels botons
+				panellGraella.add(b[j]);
+				j++;
 			}
 		}
 
 		panellGraella.revalidate();
-		panellGraella.repaint();
+		panellGraella.repaint();			// Actualitzar el panell
 	}
 
 
-	/*	MAIN  */
+    /*------------------------------------- MAIN ----------------------------------------------- */
 	public static void main(String[] args) throws MaquinaNoValidException{
 		LlistaMaquines llistaMaq;
 		LlistaTreballs llistaTreballs;
@@ -304,12 +303,12 @@ public class FinestraPrincipal extends JFrame {
             llistaTreballs = new LlistaTreballs();
         }
 
-		new FinestraPrincipal("Estat del taller", llistaMaq, llistaTreballs);
+		new FinestraPrincipal("Estat del taller", llistaMaq, llistaTreballs);		// Crear la finestra principal
 		
 	}
 
 	
-	/*		PRIVATES	 */
+	/*------------------------------------- PRIVATES ----------------------------------------------- */
 	/**
      * Metode per comprovar si una màquina coincideix amb el tipus seleccionat
 	 * @param m Maquina a comprovar
