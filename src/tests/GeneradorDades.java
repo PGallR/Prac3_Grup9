@@ -16,7 +16,7 @@ public class GeneradorDades {
         try {
             // Carreguem màquines i usuaris reals dels fitxers del projecte
             LlistaMaquines llistaMaq = FitxersMaquines.llegirMaquines();
-            LlistaUsuaris llistaUsu = FitxerUsuaris.carregarFitxerText("usuaris.txt");
+            LlistaUsuaris llistaUsu = FitxersUsuaris.carregarFitxerText("usuaris.txt");
 
             // Si els fitxers estan buits, creem dades reals de suport
             if (llistaMaq.getNumElem() == 0) {
@@ -32,7 +32,7 @@ public class GeneradorDades {
                 llistaUsu.afegirUsuari(new Estudiant("lperez", "Laura Pérez", "laura.perez@estudiants.urv.cat", "GESST", 2024));
                 llistaUsu.afegirUsuari(new Investigador("dr_soler", "Dr. Jordi Soler", "jordi.soler@urv.cat", "DEIM", "PRJ-ROB-26"));
                 llistaUsu.afegirUsuari(new Empresa("prototech", "ProtoTech Tarragona SL", "info@prototech.cat", "B43987654", "Carla Vidal"));
-                FitxerUsuaris.guardarFitxerText("usuaris.txt", llistaUsu);
+                FitxersUsuaris.guardarFitxerText("usuaris.txt", llistaUsu);
             }
 
             // seleccionem maquines i usuaris reals de les llistes carregades

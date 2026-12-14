@@ -12,7 +12,7 @@ import dades.*;
 import excepcions.*;
 import llistes.LlistaUsuaris;
 
-public class FitxerUsuaris {
+public class FitxersUsuaris {
     
     private static final String SEPARADOR = ";";
 

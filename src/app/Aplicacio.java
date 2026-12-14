@@ -35,7 +35,7 @@ public class Aplicacio {
             llistaMaq = new LlistaMaquines();
         }
         try {
-            llistaUsu = FitxerUsuaris.carregarFitxerText("src/data/usuaris.txt");    //usuaris
+            llistaUsu = FitxersUsuaris.carregarFitxerText("src/data/usuaris.txt");    //usuaris
         } catch (IOException e) {
             System.out.println("No s'han pogut carregar els usuaris: " + e.getMessage());
             llistaUsu = new LlistaUsuaris();
@@ -131,7 +131,7 @@ public class Aplicacio {
                     if (teclat.nextLine().trim().equalsIgnoreCase("s")) {
                         try {
                             FitxersMaquines.guardarMaquines(llistaMaq);
-                            FitxerUsuaris.guardarFitxerText("src/data/usuaris.txt", llistaUsu);
+                            FitxersUsuaris.guardarFitxerText("src/data/usuaris.txt", llistaUsu);
                             FitxersTreballs.guardarTreballs(llistaTreb);
                             System.out.println("Dades desades correctament.");
                         } catch (IOException | MaquinaNoValidException | FitxerTreballsException e) {
