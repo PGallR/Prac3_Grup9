@@ -25,7 +25,8 @@ public class TestUnitariMaquina {
         System.out.println("TEST UNITARI: MAQUINA I LLISTAMAQUINES");
 
         try {
-            // Validacions del constructor de les maquines
+
+            // BLOC 1: Validacions del constructor de les maquines
             System.out.println(" BLOC 1: Validacions i Excepcions als Constructors de Maquina");
 
             comprovarExcepcioIllegal("Filament amb amplada 0", () -> {
@@ -56,16 +57,16 @@ public class TestUnitariMaquina {
             // Càlcul de costos i límits de cada maquina
             System.out.println("\n BLOC 2: Càlcul de Costos i Límits d'Hores/Material");
 
-            // Filament: 10h * 1.50€ + 100g * 0.05€ = 15 + 5 = 20.00€
+            // Filament: 10h * 1.50eur + 100g * 0.05eur = 15 + 5 = 20.00eur
             verificar("Cost filament (10h i 100g -> 20.0€)", Math.abs(mf.calcularCostMaquina(10.0, 100) - 20.0) < 0.01);
 
-            // Resina: 4h * 2.50€ + 100ml * 0.15€ = 10 + 15 = 25.00€
+            // Resina: 4h * 2.50eur + 100ml * 0.15eru = 10 + 15 = 25.00 eur
             verificar("Cost resina (4h i 100ml -> 25.0€)", Math.abs(mr.calcularCostMaquina(4.0, 100) - 25.0) < 0.01);
 
-            // Làser: 2h * 15.00€ = 30.00€ (el material no es cobra)
+            // Làser: 2h * 15.00eur = 30.00eur
             verificar("Cost làser (2h -> 30.0€, sense cobrar material)", Math.abs(ml.calcularCostMaquina(2.0, 500) - 30.0) < 0.01);
 
-            // Durada superior al màxim (24h filament, 12h resina, 2h làser)
+            // Durada superior al màxim 
             comprovarExcepcioIllegal("Durada > 24h en filament", () -> {
                 mf.calcularCostMaquina(25.0, 50);
             });
@@ -73,7 +74,7 @@ public class TestUnitariMaquina {
                 mr.calcularCostMaquina(13.0, 100);
             });
             comprovarExcepcioIllegal("Durada > 2h en talladora làser", () -> {
-                ml.calcularCostMaquina(2.5, 0);
+                ml.calcularCostMaquina(2.5, 1000);
             });
 
             // Quantitat de resina superior a la capacitat del tanc (500 ml)
