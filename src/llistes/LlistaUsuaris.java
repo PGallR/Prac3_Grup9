@@ -1,11 +1,13 @@
 package llistes;
 
+import java.io.Serializable;
+
 import dades.*;
 import excepcions.*;
 
 
-public class LlistaUsuaris {
-    
+public class LlistaUsuaris implements Serializable {
+    private static final long serialVersionUID = 1L;
     private static final int MIDA_STANDARD = 50;
     
     
@@ -147,19 +149,6 @@ public class LlistaUsuaris {
               
         return aux;
     }
-
-    /**
-     * Mostra el usuari d'un tipus que més hores ha fet servir les màquines
-     * @param alias de l'usuari que es vol tractar
-     * @return dades de l'usuari
-     */
-    /*public Usuari mesHores(int tipus){
-        Usuari max = null;
-        
-        FORMA PART DEL MAIN??
-              
-        return max;
-    }*/
 
 
     /*------------------------------------- PRIVATES ----------------------------------------------- */

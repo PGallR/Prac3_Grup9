@@ -9,7 +9,7 @@ import dades.MaquinaResina;
 import excepcions.*;
 
 public class LlistaMaquines implements Serializable {
-    
+    private static final long serialVersionUID = 1L;
     private static final int MIDA_STANDARD = 50;
     
     private Maquina[] llista;   // llista de dades de màquines
@@ -241,7 +241,7 @@ public class LlistaMaquines implements Serializable {
             }
             else{i++;}
         }
-        if (!trobat){i=-1;}                 /*POSSIBLE TRACTAMENT D'ERRORS */
+        if (!trobat){i=-1;}              
         
         return i;
     }

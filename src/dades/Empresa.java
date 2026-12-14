@@ -9,6 +9,8 @@ public class Empresa extends Usuari {
     private String cif;
     private String personaContacte;
 
+    private static final int MAX_TREBALLS = 3;
+
     /**
      * Constructor complet de la classe
      *
@@ -26,13 +28,14 @@ public class Empresa extends Usuari {
 
         super(alias, nom, correu);
 
-        if (cif == null) {
+        if (cif == null || cif.trim().isEmpty()) {
         throw new UsuariNoValidException("El CIF no pot estar buit.");
         }
 
-         if (personaContacte == null) {
-        throw new UsuariNoValidException("La persona de contacte no pot estar buida.");
+        if (personaContacte == null || personaContacte.trim().isEmpty()) {
+         throw new UsuariNoValidException("La persona de contacte no pot estar buida.");
         }
+
         this.cif = cif;
         this.personaContacte = personaContacte;
 
@@ -79,7 +82,7 @@ public class Empresa extends Usuari {
      */
     @Override
     public int getMaxTreballsPendents() {
-        return 3;
+        return MAX_TREBALLS;
     }
 
     /**
