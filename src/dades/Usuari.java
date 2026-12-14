@@ -9,6 +9,8 @@ import java.io.Serializable;
  */
 public abstract class Usuari implements Serializable{
 
+    private static final long serialVersionUID = 1;
+
     // Atributs comuns
     private String alias; 
     private String nom;
@@ -81,7 +83,7 @@ public abstract class Usuari implements Serializable{
 
 
     /**
-     * Retorna el nombre màxim de treballs pendentsque pot tenir l'usuari
+     * Retorna el nombre màxim de treballs pendents que pot tenir l'usuari
      *
      * @return nombre màxim de treballs pendents
      */

@@ -9,6 +9,8 @@ public class Investigador extends Usuari {
     private String departament;
     private String codiProjecte;
 
+    private static final int MAX_TREBALLS = 5;
+
 
     /**
      * Constructor complet de la classe Investigador
@@ -77,7 +79,7 @@ public class Investigador extends Usuari {
      */
     @Override
     public int getMaxTreballsPendents() {
-        return 5;
+        return MAX_TREBALLS;
     }
 
     /**

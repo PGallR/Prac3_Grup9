@@ -221,7 +221,7 @@ public class FinestraPrincipal extends JFrame {
 	}
 
 
-	/*	FILTRES */
+    /*------------------------------------- FILTRES ----------------------------------------------- */
 	/**
      * Getter del combo de tipus de màquina
 	 * @return comboTipus Combo de tipus de màquina
@@ -284,7 +284,7 @@ public class FinestraPrincipal extends JFrame {
 	}
 
 
-	/*	MAIN  */
+    /*------------------------------------- MAIN ----------------------------------------------- */
 	public static void main(String[] args) throws MaquinaNoValidException{
 		LlistaMaquines llistaMaq;
 		LlistaTreballs llistaTreballs;
@@ -308,7 +308,7 @@ public class FinestraPrincipal extends JFrame {
 	}
 
 	
-	/*		PRIVATES	 */
+	/*------------------------------------- PRIVATES ----------------------------------------------- */
 	/**
      * Metode per comprovar si una màquina coincideix amb el tipus seleccionat
 	 * @param m Maquina a comprovar
