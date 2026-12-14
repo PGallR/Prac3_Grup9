@@ -28,13 +28,14 @@ public class Empresa extends Usuari {
 
         super(alias, nom, correu);
 
-        if (cif == null) {
+        if (cif == null || cif.trim().isEmpty()) {
         throw new UsuariNoValidException("El CIF no pot estar buit.");
         }
 
-         if (personaContacte == null) {
-        throw new UsuariNoValidException("La persona de contacte no pot estar buida.");
+        if (personaContacte == null || personaContacte.trim().isEmpty()) {
+         throw new UsuariNoValidException("La persona de contacte no pot estar buida.");
         }
+
         this.cif = cif;
         this.personaContacte = personaContacte;
 

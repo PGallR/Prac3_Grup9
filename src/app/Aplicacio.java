@@ -364,9 +364,13 @@ public class Aplicacio {
     }
 
     //OPCIO 6
-    //Mostrar el detall d'una màquina a partir del seu codi: les seves dades, el treball en curs i els
-    //treballs pendents per ordre, amb el temps d'espera estimat de cadascun (la suma de les hores
-    //dels treballs que té al davant, incloent-hi el que està en curs).
+    /**
+     * Mostra les dades d'una màquina, el treball en curs
+     * i els treballs pendents ordenats, amb el temps
+     * d'espera estimat de cadascun.
+     *
+     * @param t Scanner utilitzat per llegir les dades.
+     */
     private static void mostrarDetallMaquina(Scanner t) {
         try {
 

@@ -59,7 +59,7 @@ public class MaquinaResina extends Maquina{
     *
     * @return Resolució en micres.
     */
-   public double getResolucio(){
+   public int getResolucio(){
        return this.resolucio;
    }
 
