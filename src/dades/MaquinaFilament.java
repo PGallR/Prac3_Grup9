@@ -162,7 +162,7 @@ public class MaquinaFilament extends Maquina{
     */
    @Override
    public double calcularCostMaquina(double hores, double material){
-       if(hores>MAX_HORES){
+       if(hores>MAX_HORES || hores <=0 || material <=0){
            throw new IllegalArgumentException("màxim d'hores = 24\n");
        }
        return hores*PREU_HORA+material*PREU_GRAM;
