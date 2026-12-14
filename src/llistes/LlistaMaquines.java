@@ -241,7 +241,7 @@ public class LlistaMaquines implements Serializable {
             }
             else{i++;}
         }
-        if (!trobat){i=-1;}                 /*POSSIBLE TRACTAMENT D'ERRORS */
+        if (!trobat){i=-1;}              
         
         return i;
     }
