@@ -25,7 +25,9 @@ public class TestUnitariMaquina {
         System.out.println("TEST UNITARI: MAQUINA I LLISTAMAQUINES");
 
         try {
-            // Validacions del constructor de les maquines
+
+            // BLOC 1: Validacions del constructor de les maquines
+            /* Comprova els paràmetres 0 i negatius */
             System.out.println(" BLOC 1: Validacions i Excepcions als Constructors de Maquina");
 
             comprovarExcepcioIllegal("Filament amb amplada 0", () -> {
@@ -42,10 +44,11 @@ public class TestUnitariMaquina {
             });
 
             // Getters de les maquines base
+            /*Compara els valors de la instància amb aquells retornats pels getters */
             MaquinaFilament mf = new MaquinaFilament(101, "MaquinaTest Filament Base", 1, 250, 210, 220, 1.75);
-            MaquinaResina mr = new MaquinaResina(201, "MaquinaTest Resina Base", 2, 500, 25); // Tanc de 500 ml
+            MaquinaResina mr = new MaquinaResina(201, "MaquinaTest Resina Base", 2, 500, 25); //capacitat del tanc 500 ml
             MaquinaLaser ml = new MaquinaLaser(301, "MaquinaTest Laser Base", 3, 60, 600, 300);
-
+            
             verificar("Filament guarda correctament codi, model i laboratori",
                     mf.getCodi() == 101 && mf.getModel().equals("MaquinaTest Filament Base") && mf.getLaboratori() == 1);
             verificar("Resina guarda correctament capacitat i resolució",
@@ -54,18 +57,18 @@ public class TestUnitariMaquina {
                     ml.getPotencia() == 60 && ml.getAmplada() == 600 && ml.getProfunditat() == 300);
 
             // Càlcul de costos i límits de cada maquina
+            /*Calcula els costos i els compara amb el resultat esperat. Comprova que el càlcul es faci de manera correcta 
+            Si hi ha excepcions, comprova que es llencin correctament */
             System.out.println("\n BLOC 2: Càlcul de Costos i Límits d'Hores/Material");
 
-            // Filament: 10h * 1.50€ + 100g * 0.05€ = 15 + 5 = 20.00€
+            // Càlculs estàndard amb precisií de 0.01 per evitar problemes de precisió amb doubles
             verificar("Cost filament (10h i 100g -> 20.0€)", Math.abs(mf.calcularCostMaquina(10.0, 100) - 20.0) < 0.01);
 
-            // Resina: 4h * 2.50€ + 100ml * 0.15€ = 10 + 15 = 25.00€
             verificar("Cost resina (4h i 100ml -> 25.0€)", Math.abs(mr.calcularCostMaquina(4.0, 100) - 25.0) < 0.01);
 
-            // Làser: 2h * 15.00€ = 30.00€ (el material no es cobra)
             verificar("Cost làser (2h -> 30.0€, sense cobrar material)", Math.abs(ml.calcularCostMaquina(2.0, 500) - 30.0) < 0.01);
 
-            // Durada superior al màxim (24h filament, 12h resina, 2h làser)
+            // Durada superior al màxim de cada tipus de màquina
             comprovarExcepcioIllegal("Durada > 24h en filament", () -> {
                 mf.calcularCostMaquina(25.0, 50);
             });
@@ -73,15 +76,49 @@ public class TestUnitariMaquina {
                 mr.calcularCostMaquina(13.0, 100);
             });
             comprovarExcepcioIllegal("Durada > 2h en talladora làser", () -> {
-                ml.calcularCostMaquina(2.5, 0);
+                ml.calcularCostMaquina(2.5, 1000);
             });
 
-            // Quantitat de resina superior a la capacitat del tanc (500 ml)
+            // Quantitat de resina superior a la capacitat del tanc en maquinaResina (500 ml)
             comprovarExcepcioIllegal("Quantitat resina > capacitat del tanc (600 ml > 500 ml)", () -> {
                 mr.calcularCostMaquina(4.0, 600);
             });
 
-            // Còpies
+            // Valors límit i no positius d'hores i material (el límit exacte sí és vàlid)
+            verificar("Cost filament al límit de durada (24h exactes i 10g -> 36.5€)", Math.abs(mf.calcularCostMaquina(24.0, 10) - 36.5) < 0.01);
+            comprovarExcepcioIllegal("Filament amb 0 hores", () -> {
+                mf.calcularCostMaquina(0, 100);
+            });
+            comprovarExcepcioIllegal("Filament amb hores negatives", () -> {
+                mf.calcularCostMaquina(-1.0, 100);
+            });
+            comprovarExcepcioIllegal("Filament amb 0 grams de material", () -> {
+                mf.calcularCostMaquina(10.0, 0);
+            });
+            comprovarExcepcioIllegal("Filament amb material negatiu", () -> {
+                mf.calcularCostMaquina(10.0, -5);
+            });
+
+            verificar("Cost resina amb el tanc just ple (1h i 500ml -> 77.5€)", Math.abs(mr.calcularCostMaquina(1.0, 500) - 77.5) < 0.01);
+            comprovarExcepcioIllegal("Resina amb 0 hores", () -> {
+                mr.calcularCostMaquina(0, 100);
+            });
+            comprovarExcepcioIllegal("Resina amb 0 ml de material", () -> {
+                mr.calcularCostMaquina(4.0, 0);
+            });
+            comprovarExcepcioIllegal("Resina amb material negatiu", () -> {
+                mr.calcularCostMaquina(4.0, -5);
+            });
+
+            comprovarExcepcioIllegal("Làser amb 0 hores", () -> {
+                ml.calcularCostMaquina(0, 0);
+            });
+            comprovarExcepcioIllegal("Làser amb hores negatives", () -> {
+                ml.calcularCostMaquina(-1.0, 0);
+            });
+            verificar("Cost làser amb 0 de material és vàlid (1h -> 15.0€)", Math.abs(ml.calcularCostMaquina(1.0, 0) - 15.0) < 0.01);
+
+            // creaCopiaMaquina, mirem que la modificacio no afecti l'original
             MaquinaFilament copia = mf.creaCopiaMaquina();
             copia.setModel("MaquinaTest Copia");
             verificar("La còpia té les mateixes dades però és un objecte diferent",

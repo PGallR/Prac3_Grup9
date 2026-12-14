@@ -20,7 +20,7 @@ public class Investigador extends Usuari {
      * @param correu       Adreça de correu electrònic institucional
      * @param departament  Nom del departament al qual pertany
      * @param codiProjecte Codi del projecte de recerca al qual s'imputen les despeses
-     * @throws UsuariNoValidException Si alguna dada comuna és invàlida, o si el departament o el codi del projecte son nuls
+     * @throws UsuariNoValidException Si alguna dada comuna és invàlida, o si el departament o el codi del projecte son nuls o buit
      */
     public Investigador(String alias, String nom, String correu,
                         String departament, String codiProjecte)  
@@ -28,13 +28,13 @@ public class Investigador extends Usuari {
 
         super(alias, nom, correu);
 
-        if (departament == null) {
-        throw new UsuariNoValidException("El departament no pot estar buit.");
-        }
+        if (departament == null || departament.trim().isEmpty()) {
+             throw new UsuariNoValidException("El departament no pot estar buit.");
+}
 
-        if (codiProjecte == null) {
-        throw new UsuariNoValidException("El codi del projecte no pot estar buit.");
-        }
+        if (codiProjecte == null || codiProjecte.trim().isEmpty()) {
+            throw new UsuariNoValidException( "El codi del projecte no pot estar buit.");
+}
 
         this.departament = departament;
         this.codiProjecte = codiProjecte;
@@ -62,7 +62,11 @@ public class Investigador extends Usuari {
 
 
     /**
-     * L'investigador paga el cost d'ús sense descompte
+     * Calcula l'import final que ha de pagar
+     * l'investigador sense aplicar cap descompte.
+     *
+     * @param costUs Cost base d'ús de la màquina.
+     * @return Import final sense descompte.
      */
     @Override
     public double calcularImport(double costUs) {
@@ -76,6 +80,7 @@ public class Investigador extends Usuari {
 
     /**
      * Un investigador pot tenir com a màxim 5 treballs pendents
+     * @return El màxim de treballs pendents
      */
     @Override
     public int getMaxTreballsPendents() {

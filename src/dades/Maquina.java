@@ -25,8 +25,6 @@ public abstract class Maquina implements Serializable{
     */
    public Maquina(int codi, String model, int laboratori){
 
-       //s'ha de comprovar en una enum que siguin vàlids el model i el laboratori?
-
        if(codi <0 || laboratori <0){
         throw new IllegalArgumentException("Tots els paràmetres han de ser positius\n");
        }
@@ -41,9 +39,7 @@ public abstract class Maquina implements Serializable{
     * Inicialitza els atributs amb valors no especificats
     */
    public Maquina(){
-       codi = -1;
-       model = "no especificat";
-       laboratori = -1;
+       this(0, "No especificat", 0);
    }
 
 
@@ -77,9 +73,9 @@ public abstract class Maquina implements Serializable{
      * Setters -> Determinem el contingut d'atributs (no accessibles)
      * @return
     */
-   public void setCodi(int codi){
+   /*public void setCodi(int codi){
        this.codi=codi;
-   }
+   }*/
 
    /**
     * Estableix un nou model per a la màquina
@@ -95,9 +91,9 @@ public abstract class Maquina implements Serializable{
     *
     * @param laboratori Nou número de laboratori.
     */
-   public void setLaboratori(int laboratori){
+   /*public void setLaboratori(int laboratori){
        this.laboratori=laboratori;
-   }
+   }*/
 
 
 
@@ -112,7 +108,11 @@ public abstract class Maquina implements Serializable{
 
 
 
-   //public abstract Maquina creaCopiaMaquina();
+   /**   (non-Javadoc)
+    * Crea i retorna una còpia exacta de la màquina
+    * @see dades.Maquina#creaCopiaMaquina()
+    */
+   public abstract Maquina creaCopiaMaquina();
 
    /**   (non-Javadoc)
     * Calcula el cost d;un treball a partir d'un temps i el preu del material

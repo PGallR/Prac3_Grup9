@@ -40,9 +40,7 @@ public class MaquinaResina extends Maquina{
     * Constructor per defecte de la classe MaquinaResina
     */
    public MaquinaResina(){
-       super();
-       capacitat=0;
-       resolucio=0;
+       this(0, "No especificat", 0, 0, 0);
    }
 
 
@@ -59,7 +57,7 @@ public class MaquinaResina extends Maquina{
     *
     * @return Resolució en micres.
     */
-   public double getResolucio(){
+   public int getResolucio(){
        return this.resolucio;
    }
 
@@ -68,12 +66,12 @@ public class MaquinaResina extends Maquina{
     * Setters -> Determinem el contingut d'atributs (no accessibles)
     * @return
     */
-   public void setCapacitat(int cap){
+   /*public void setCapacitat(int cap){
         if(cap<=0){
             throw new IllegalArgumentException("La capacitat ha de tenir un valor positiu");
         }
         capacitat=cap;
-   }
+   }*/
 
    /**
     * Estableix una nova resolució d'impressio
@@ -81,12 +79,12 @@ public class MaquinaResina extends Maquina{
     * @param res Nova resolució en micres
     * @throws IllegalArgumentException Si la resolució no és positiva
     */
-   public void setResolucio(int res){
+   /* public void setResolucio(int res){
         if(res<=0){
             throw new IllegalArgumentException("La resolucio ha de tenir un valor positiu");
         }
         resolucio=res;
-   }
+   }*/
 
 
 
@@ -111,9 +109,6 @@ public class MaquinaResina extends Maquina{
    }
 
 
-   //SON IGUALS
-   //comparem codi? Atributs??
-
 
    /**
     * Calcula el cost d'ús de la impressora de resina a partir de les hores i els ml de resina utilitzats
@@ -126,7 +121,7 @@ public class MaquinaResina extends Maquina{
    @Override
    public double calcularCostMaquina(double hores, double material){
        if(hores>MAX_HORES || hores<=0 || material <=0){
-           throw new IllegalArgumentException("màxim d'hores = 12\n");
+           throw new IllegalArgumentException("màxim d'hores = 12 i hores i material han de ser positius\n");
        }
        if(material>capacitat){
            throw new IllegalArgumentException("capacitat màxima:"+capacitat+"\n");

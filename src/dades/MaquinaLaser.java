@@ -39,10 +39,7 @@ public class MaquinaLaser extends Maquina{
     * Constructor per defecte de la classe MaquinaLaser
     */
    public MaquinaLaser(){
-       super();
-       potencia=0;
-       amplada=0;
-       profunditat=0;
+       this(0, "No especificat", 0, 0, 0, 0);
    }
 
 
@@ -77,27 +74,27 @@ public class MaquinaLaser extends Maquina{
     * setters -> Determinem el contingut d'atributs (no accessibles)
     * @return 
     */
-   public void setAmplada(double amp){
+   /*public void setAmplada(double amp){
        this.amplada=amp;
-   }
+   }*/
 
    /**
     * Estableix una nova potència per a la talladora làser
     *
     * @param pot Nova potència en W
     */
-   public void setPotencia(double pot){
+   /*public void setPotencia(double pot){
        this.potencia=pot;
-   }
+   }*/
 
    /**
     * Estableix una nova profunditat de l'àrea de treball
     *
     * @param prof Nova profunditat en mm
     */
-   public void setProfunditat(double prof){
+   /*public void setProfunditat(double prof){
        this.profunditat=prof;
-   }
+   }*/
 
 
    /**
@@ -119,11 +116,6 @@ public class MaquinaLaser extends Maquina{
        return (super.toString()+"\nPotencia: "+potencia+"\nAmplada: "+amplada+"\nProfunditat: "+profunditat);
    }
 
-
-   //SON IGUALS
-   //comparem codi? Atributs??
-
-
    /**
     * Calcula el cost d'ús de la talladora làser a partir de les hores d'ús (sense cost de material)
     *
@@ -134,8 +126,8 @@ public class MaquinaLaser extends Maquina{
     */
    @Override
    public double calcularCostMaquina(double hores, double material){
-       if(hores>MAX_HORES || hores <= 0 || material <=0){
-           throw new IllegalArgumentException("màxim d'hores = 2\n");
+       if(hores>MAX_HORES || hores <= 0){
+           throw new IllegalArgumentException("màxim d'hores = 2 i hores han de ser positives\n");
        }
        return hores*PREU_HORA;
    }

@@ -27,6 +27,8 @@ public class FitxersMaquines {
      * i les guarda a la llista.
      *
      * @return llista de màquines llegides
+     * @throws IOException Si es produeix un error de lectura del fitxer.
+     * @throws MaquinaNoValidException Si les dades o el format no són vàlids.
      */
     public static LlistaMaquines llegirMaquines()
             throws IOException, MaquinaNoValidException {
@@ -64,6 +66,7 @@ public class FitxersMaquines {
      *
      * @param linia línia llegida del fitxer
      * @param llista llista on es vol afegir la màquina
+     * @throws MaquinaNoValidException Si les dades o el format no són vàlids.
      */
     private static void tractarLinia(String linia, LlistaMaquines llista)
             throws MaquinaNoValidException {
@@ -94,7 +97,7 @@ public class FitxersMaquines {
 
         } else if (tipus.equals("RESINA") && trossos.length == 6) {
 
-            int capacitat = Integer.parseInt(trossos[4]);
+            double capacitat = Integer.parseInt(trossos[4]);
             int resolucio = Integer.parseInt(trossos[5]);
 
             MaquinaResina nova = new MaquinaResina(codi, model,
@@ -124,6 +127,8 @@ public class FitxersMaquines {
      * Guarda les dades de les màquines en un fitxer de text.
      *
      * @param llista llista de màquines que es vol guardar
+     * @throws MaquinaNoValidException Si les dades o el format no són vàlids.
+     * @throws IOException Si es produeix un error de lectura del fitxer.
      */
     public static void guardarMaquines(LlistaMaquines llista)
             throws IOException, MaquinaNoValidException {
@@ -158,6 +163,7 @@ public class FitxersMaquines {
      *
      * @param maquina màquina que es vol guardar
      * @return dades de la màquina en format de text
+     * @throws MaquinaNoValidException Si el tipus de màquina és desconegut.
      */
     private static String prepararLinia(Maquina maquina)
             throws MaquinaNoValidException {
@@ -183,8 +189,8 @@ public class FitxersMaquines {
             MaquinaResina m = (MaquinaResina) maquina;
 
             linia = "RESINA;" + dadesComunes + ";"
-                    + (int) m.getCapacitat() + ";"
-                    + (int) m.getResolucio();
+                    +  m.getCapacitat() + ";"
+                    +  m.getResolucio();
 
         } else if (maquina instanceof MaquinaLaser) {
 

@@ -21,7 +21,7 @@ public class Estudiant extends Usuari {
      * @param correu      Adreça de correu electrònic institucional
      * @param ensenyament Nom de l'ensenyament en què està matriculat
      * @param anyInici    Any d'inici dels estudis
-     * @throws UsuariNoValidException Si alguna dada comuna és invàlida, o si l'ensenyament és nul o l'any d'inici no es positiu
+     * @throws UsuariNoValidException Si alguna dada comuna és invàlida, o si l'ensenyament és nul o buit, o l'any d'inici no es positiu
      */
     public Estudiant(String alias, String nom, String correu,
                      String ensenyament, int anyInici) 
@@ -29,9 +29,9 @@ public class Estudiant extends Usuari {
 
         super(alias, nom, correu);
 
-        if (ensenyament == null) {
-        throw new UsuariNoValidException( "L'ensenyament no pot estar buit.");
-        }
+        if (ensenyament == null || ensenyament.trim().isEmpty()) {
+        throw new UsuariNoValidException("L'ensenyament no pot estar buit.");
+}
 
          if (anyInici <= 0) {
         throw new UsuariNoValidException("L'any d'inici ha de ser positiu.");
@@ -43,18 +43,18 @@ public class Estudiant extends Usuari {
     }
 
     /**
-- Metode que retorna l'ensenyament del estudiant
-- 
-- @return string amb el nom del ensenyament
+     * Retorna l'ensenyament de l'estudiant.
+     *
+     * @return Nom de l'ensenyament.
      */
     public String getEnsenyament() {
         return ensenyament;
     }
 
     /**
-- Obte el any d'inici del estudiant
-- 
-- @return int; amb l'any d'inici
+     * Retorna l'any d'inici dels estudis.
+     *
+     * @return Any d'inici dels estudis.
      */
     public int getAnyInici() {
         return anyInici;
@@ -80,6 +80,7 @@ public class Estudiant extends Usuari {
 
     /**
      * Un estudiant pot tenir com a màxim 2 treballs pendents
+     * @return Nombre màxim de treballs pendents.
      */
     @Override
     public int getMaxTreballsPendents() {
