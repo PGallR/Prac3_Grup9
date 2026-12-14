@@ -25,7 +25,7 @@ public class Aplicacio {
 
         int opcio = 0;
 
-        ara = new Data(1, 1, 2026, 0, 0);
+        ara = new Data(1, 1, 2030, 0, 0);
 
         //carreguem llistes, comprovant input/output exception 
         try {
@@ -35,7 +35,7 @@ public class Aplicacio {
             llistaMaq = new LlistaMaquines();
         }
         try {
-            llistaUsu = FitxerUsuaris.carregarFitxerText("src/data/usuaris.txt");    //usuaris
+            llistaUsu = FitxersUsuaris.carregarFitxerText("src/data/usuaris.txt");    //usuaris
         } catch (IOException e) {
             System.out.println("No s'han pogut carregar els usuaris: " + e.getMessage());
             llistaUsu = new LlistaUsuaris();
@@ -131,7 +131,7 @@ public class Aplicacio {
                     if (teclat.nextLine().trim().equalsIgnoreCase("s")) {
                         try {
                             FitxersMaquines.guardarMaquines(llistaMaq);
-                            FitxerUsuaris.guardarFitxerText("src/data/usuaris.txt", llistaUsu);
+                            FitxersUsuaris.guardarFitxerText("src/data/usuaris.txt", llistaUsu);
                             FitxersTreballs.guardarTreballs(llistaTreb);
                             System.out.println("Dades desades correctament.");
                         } catch (IOException | MaquinaNoValidException | FitxerTreballsException e) {
@@ -364,9 +364,13 @@ public class Aplicacio {
     }
 
     //OPCIO 6
-    //Mostrar el detall d'una màquina a partir del seu codi: les seves dades, el treball en curs i els
-    //treballs pendents per ordre, amb el temps d'espera estimat de cadascun (la suma de les hores
-    //dels treballs que té al davant, incloent-hi el que està en curs).
+    /**
+     * Mostra les dades d'una màquina, el treball en curs
+     * i els treballs pendents ordenats, amb el temps
+     * d'espera estimat de cadascun.
+     *
+     * @param t Scanner utilitzat per llegir les dades.
+     */
     private static void mostrarDetallMaquina(Scanner t) {
         try {
 

@@ -57,6 +57,7 @@ public class FinestraPrincipal extends JFrame {
 		this.llistaTreballs = llistaTreballs;
 		setSize(800, 450);
 		setLayout(new BorderLayout());
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 		panellFiltres.setLayout(new FlowLayout());
 		panellFiltres.add(etiquetaTipus);
@@ -220,7 +221,8 @@ public class FinestraPrincipal extends JFrame {
 		panellGraella.repaint();
 	}
 
-	/*	TIPUS */
+
+	/*	FILTRES */
 	/**
      * Getter del combo de tipus de màquina
 	 * @return comboTipus Combo de tipus de màquina
@@ -229,40 +231,6 @@ public class FinestraPrincipal extends JFrame {
 		return comboTipus;
 	}
 
-	/*public void filtrarPerTipus(String tipus) throws MaquinaNoValidException {
-		panellGraella.removeAll();
-
-		int num = 0;
-		for (int i = 0; i < llista.getNumElem(); i++) {
-			Maquina m = llista.getMaquina(i);
-			if (coincideixTipus(m, tipus)) {
-				num++;
-			}
-		}
-
-		b = new JButton[num];
-		int files = (int) Math.ceil((double) num / n_col);
-		panellGraella.setLayout(new GridLayout(files > 0 ? files : 1, n_col));
-
-		int index = 0;
-		for (int i = 0; i < llista.getNumElem(); i++) {
-			Maquina m = llista.getMaquina(i);
-			if (coincideixTipus(m, tipus)) {
-				String textBoto = m.getCodi() + " " + m.getModel() + " (" + m.getCodi() + ")";
-				b[index] = new JButton(textBoto);
-				b[index].setActionCommand(String.valueOf(m.getCodi()));
-				b[index].addActionListener(accioBotons);
-				panellGraella.add(b[index]);
-				index++;
-			}
-		}
-
-		panellGraella.revalidate();
-		panellGraella.repaint();
-	}*/
-
-
-	/* LABORATORI */
 	/**
      * Getter del combo de laboratoris
 	 * @return comboLab Combo de laboratoris
@@ -270,38 +238,6 @@ public class FinestraPrincipal extends JFrame {
 	public JComboBox<String> getComboLab() {
 		return comboLab;
 	}
-
-	/*public void filtrarPerLaboratori(String lab) throws MaquinaNoValidException {
-		panellGraella.removeAll();
-
-		int num = 0;
-		for (int i = 0; i < llista.getNumElem(); i++) {
-			Maquina m = llista.getMaquina(i);
-			if (coincideixLaboratori(m, lab)) {
-				num++;
-			}
-		}
-
-		b = new JButton[num];
-		int files = (int) Math.ceil((double) num / n_col);
-		panellGraella.setLayout(new GridLayout(files > 0 ? files : 1, n_col));
-
-		int index = 0;
-		for (int i = 0; i < llista.getNumElem(); i++) {
-			Maquina m = llista.getMaquina(i);
-			if (coincideixLaboratori(m, lab)) {
-				String textBoto = m.getCodi() + " " + m.getModel() + " (" + m.getCodi() + ")";
-				b[index] = new JButton(textBoto);
-				b[index].setActionCommand(String.valueOf(m.getCodi()));
-				b[index].addActionListener(accioBotons);
-				panellGraella.add(b[index]);
-				index++;
-			}
-		}
-
-		panellGraella.revalidate();
-		panellGraella.repaint();
-	}*/
 
 	/**
      * Metode per actualitzar els filtres de tipus i laboratori
@@ -347,6 +283,7 @@ public class FinestraPrincipal extends JFrame {
 		panellGraella.revalidate();
 		panellGraella.repaint();
 	}
+
 
 	/*	MAIN  */
 	public static void main(String[] args) throws MaquinaNoValidException{

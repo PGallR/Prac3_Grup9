@@ -9,6 +9,8 @@ import java.io.Serializable;
  */
 public abstract class Usuari implements Serializable{
 
+    private static final long serialVersionUID = 1;
+
     // Atributs comuns
     private String alias; 
     private String nom;
@@ -22,6 +24,7 @@ public abstract class Usuari implements Serializable{
      * @param alias àlies identificador de l'usuari
      * @param nom nom de l'usuari
      * @param correu correu electrònic de l'usuari
+     * @throws UsuariNoValidException Si alguna dada és nul·la o buida.
      */
     public Usuari(String alias, String nom, String correu)
         throws UsuariNoValidException {
@@ -81,7 +84,7 @@ public abstract class Usuari implements Serializable{
 
 
     /**
-     * Retorna el nombre màxim de treballs pendentsque pot tenir l'usuari
+     * Retorna el nombre màxim de treballs pendents que pot tenir l'usuari
      *
      * @return nombre màxim de treballs pendents
      */
@@ -89,6 +92,7 @@ public abstract class Usuari implements Serializable{
 
    /**
     * Retorna una còpia de l'usuari
+    * @throws UsuariNoValidException Si les dades de la còpia no són vàlides.
     * @return còpia de l'usuari
      */
     public abstract Usuari copia() throws UsuariNoValidException;

@@ -6,7 +6,7 @@ import dades.Investigador;
 import dades.Empresa;
 import excepcions.UsuariNoValidException;
 import llistes.LlistaUsuaris;
-import fitxers.FitxerUsuaris;
+import fitxers.FitxersUsuaris;
 import java.io.IOException;
 import java.io.FileNotFoundException;
 import java.nio.file.Files;
@@ -417,10 +417,10 @@ public class TestUnitariUsuari {
 
             // Escriptura i lectura dels usuaris
 
-            FitxerUsuaris.guardarFitxerText(ruta, llista);
+            FitxersUsuaris.guardarFitxerText(ruta, llista);
 
             LlistaUsuaris recuperada =
-                    FitxerUsuaris.carregarFitxerText(ruta);
+                    FitxersUsuaris.carregarFitxerText(ruta);
 
             verificar("Lectura conserva el nombre d'usuaris",
                     recuperada.getNumElem() == llista.getNumElem());
@@ -452,7 +452,7 @@ public class TestUnitariUsuari {
                     + "ESTUDIANT;z;Nom;z@urv.cat;GEI;2024\n");
 
             LlistaUsuaris parcial =
-                    FitxerUsuaris.carregarFitxerText(ruta);
+                    FitxersUsuaris.carregarFitxerText(ruta);
 
             verificar("Ignora línies incorrectes i recupera la vàlida",
                     parcial.getNumElem() == 1
@@ -469,7 +469,7 @@ public class TestUnitariUsuari {
 
         try {
 
-            FitxerUsuaris.carregarFitxerText(ruta);
+            FitxersUsuaris.carregarFitxerText(ruta);
 
             verificar("Fitxer inexistent", false);
 
