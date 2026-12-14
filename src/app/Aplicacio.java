@@ -25,7 +25,7 @@ public class Aplicacio {
 
         int opcio = 0;
 
-        ara = new Data(1, 1, 2030, 0, 0);
+        ara = new Data(1, 1, 2027, 0, 0);
 
         //carreguem llistes, comprovant input/output exception 
         try {
@@ -134,7 +134,7 @@ public class Aplicacio {
                             FitxersUsuaris.guardarFitxerText("src/data/usuaris.txt", llistaUsu);
                             FitxersTreballs.guardarTreballs(llistaTreb);
                             System.out.println("Dades desades correctament.");
-                        } catch (IOException | MaquinaNoValidException | FitxerTreballsException e) {
+                        } catch (IOException | MaquinaNoValidException | FitxerTreballsException | UsuariNoValidException e) {
                             System.out.println("Error en desar les dades: " + e.getMessage());
                         }
                     }
