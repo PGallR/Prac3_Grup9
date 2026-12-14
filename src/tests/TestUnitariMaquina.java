@@ -84,6 +84,40 @@ public class TestUnitariMaquina {
                 mr.calcularCostMaquina(4.0, 600);
             });
 
+            // Valors límit i no positius d'hores i material (el límit exacte sí és vàlid)
+            verificar("Cost filament al límit de durada (24h exactes i 10g -> 36.5€)", Math.abs(mf.calcularCostMaquina(24.0, 10) - 36.5) < 0.01);
+            comprovarExcepcioIllegal("Filament amb 0 hores", () -> {
+                mf.calcularCostMaquina(0, 100);
+            });
+            comprovarExcepcioIllegal("Filament amb hores negatives", () -> {
+                mf.calcularCostMaquina(-1.0, 100);
+            });
+            comprovarExcepcioIllegal("Filament amb 0 grams de material", () -> {
+                mf.calcularCostMaquina(10.0, 0);
+            });
+            comprovarExcepcioIllegal("Filament amb material negatiu", () -> {
+                mf.calcularCostMaquina(10.0, -5);
+            });
+
+            verificar("Cost resina amb el tanc just ple (1h i 500ml -> 77.5€)", Math.abs(mr.calcularCostMaquina(1.0, 500) - 77.5) < 0.01);
+            comprovarExcepcioIllegal("Resina amb 0 hores", () -> {
+                mr.calcularCostMaquina(0, 100);
+            });
+            comprovarExcepcioIllegal("Resina amb 0 ml de material", () -> {
+                mr.calcularCostMaquina(4.0, 0);
+            });
+            comprovarExcepcioIllegal("Resina amb material negatiu", () -> {
+                mr.calcularCostMaquina(4.0, -5);
+            });
+
+            comprovarExcepcioIllegal("Làser amb 0 hores", () -> {
+                ml.calcularCostMaquina(0, 0);
+            });
+            comprovarExcepcioIllegal("Làser amb hores negatives", () -> {
+                ml.calcularCostMaquina(-1.0, 0);
+            });
+            verificar("Cost làser amb 0 de material és vàlid (1h -> 15.0€)", Math.abs(ml.calcularCostMaquina(1.0, 0) - 15.0) < 0.01);
+
             // creaCopiaMaquina, mirem que la modificacio no afecti l'original
             MaquinaFilament copia = mf.creaCopiaMaquina();
             copia.setModel("MaquinaTest Copia");

@@ -135,7 +135,7 @@ public class MaquinaLaser extends Maquina{
    @Override
    public double calcularCostMaquina(double hores, double material){
        if(hores>MAX_HORES || hores <= 0){
-           throw new IllegalArgumentException("màxim d'hores = 2\n");
+           throw new IllegalArgumentException("màxim d'hores = 2 i hores han de ser positives\n");
        }
        return hores*PREU_HORA;
    }
