@@ -16,7 +16,7 @@ Aplicació per gestionar un taller de fabricació digital (impressores 3D de fil
 ## 📂 Estructura del projecte
 *   src/
 ├── app/                  Aplicació de consola i menú principal
-├── data                  Fitxers de dades d'entrada i sortida
+├── data/                 Fitxers de dades d'entrada i sortida
 ├── dades/                Classes de domini: Maquina, Usuari, Treball i filles
 ├── enumeracions/         DiaSetmana
 ├── excepcions/           Excepcions pròpies del projecte

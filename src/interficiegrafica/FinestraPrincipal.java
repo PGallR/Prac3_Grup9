@@ -57,6 +57,7 @@ public class FinestraPrincipal extends JFrame {
 		this.llistaTreballs = llistaTreballs;
 		setSize(800, 450);
 		setLayout(new BorderLayout());
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 		panellFiltres.setLayout(new FlowLayout());
 		panellFiltres.add(etiquetaTipus);
