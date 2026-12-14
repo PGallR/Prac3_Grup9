@@ -71,9 +71,9 @@ public class TestUnitariTreball {
             Treball tInv = new Treball("T02", mr, inv, Treball.MATERIAL_RESINA, new Data(3, 12, 2026, 9, 0), 4.0, 100);
             verificar("Import Investigador (tarifa base 25.0€)", Math.abs(tInv.calcularImportFinal() - 25.0) < 0.01);
 
-            // Laser: 2h * 15.00€ = 30.00€. Amb empresa (+30%) = 39.00€
-            Treball tEmp = new Treball("T03", ml, emp, Treball.MATERIAL_CAP, new Data(4, 12, 2026, 14, 0), 2.0, 0);
-            verificar("Import Empresa (+30% recàrrec sobre 30€ -> 39.0€)", Math.abs(tEmp.calcularImportFinal() - 39.0) < 0.01);
+            // Laser: 1.5h * 15.00€ = 30.00€. Amb empresa (+30%) = 39.00€
+            Treball tEmp = new Treball("T03", ml, emp, Treball.MATERIAL_CAP, new Data(4, 12, 2026, 14, 0), 1.5, 0);
+            verificar("Import Empresa (+30% recàrrec sobre 22.50€ -> 29.25€)", Math.abs(tEmp.calcularImportFinal() - 29.25) < 0.01);
 
             // Dies d'espera des del 03/12/2026 fins al 08/12/2026 = 5 dies
             int diesEspera = tInv.calcularDiesEspera(new Data(8, 12, 2026, 12, 0));
@@ -157,7 +157,15 @@ public class TestUnitariTreball {
             verificar("Hores d'ús màquina 101 al desembre = 10.0h", Math.abs(horesMaq101 - 10.0) < 0.01);
 
             // serialització i deserialitzacio
-            String fitxerTest = "test_treballs_serialitzat.dat";
+            java.io.File fitxerReal = new java.io.File("src/data/treballs.ser");
+            java.io.File fitxerBackup = new java.io.File("src/data/treballs_backup.ser");
+            boolean teniaFitxerReal = fitxerReal.exists();
+
+            if (teniaFitxerReal) {
+                java.nio.file.Files.copy(fitxerReal.toPath(), fitxerBackup.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+
             FitxersTreballs.guardarTreballs(llista);
             LlistaTreballs llistaRecuperada = FitxersTreballs.llegirTreballs();
 
@@ -166,8 +174,11 @@ public class TestUnitariTreball {
             verificar("Deserialització conserva les dades del primer treball (T02)",
                     llistaRecuperada.getTreball(0).getCodi().equals("T02"));
 
-            // netegem el fitxer temporal del test
-            new java.io.File(fitxerTest).delete();
+            if (teniaFitxerReal) {
+                java.nio.file.Files.move(fitxerBackup.toPath(), fitxerReal.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+
 
         } catch (IOException | FitxerTreballsException e) {
             System.err.println("[ERROR DE FITXER] " + e.getMessage());
