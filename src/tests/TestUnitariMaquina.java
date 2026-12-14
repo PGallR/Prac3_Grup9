@@ -6,9 +6,10 @@ import fitxers.*;
 import java.io.File;
 import java.io.IOException;
 import llistes.LlistaMaquines;
-import java.nio.file.Files;
-import java.io.PrintWriter;
-import java.nio.file.StandardCopyOption;
+import java.nio.file.Files; //Gestió de fitxers i directoris: Files.copy i Files.move
+import java.io.PrintWriter; //Escriure el fitxer: Objecte PrintWriter, println i close
+import java.nio.file.StandardCopyOption;    //Per les còpies de seguretat: StandardCopyOption.REPLACE_EXISTING (ct indica 
+                                            //que si el fitxer ja existeix, es sobreescriu)
 
 
 /**
