@@ -14,9 +14,18 @@ public class GeneradorDades {
 
     public static void main(String[] args) {
         try {
+
+            String rutaUsuaris = "src/data/usuaris.txt";
             // Carreguem màquines i usuaris reals dels fitxers del projecte
             LlistaMaquines llistaMaq = FitxersMaquines.llegirMaquines();
-            LlistaUsuaris llistaUsu = FitxersUsuaris.carregarFitxerText("usuaris.txt");
+            LlistaUsuaris llistaUsu;
+
+            try {
+                llistaUsu = FitxersUsuaris.carregarFitxerText(rutaUsuaris);
+            } catch (java.io.FileNotFoundException e){
+                llistaUsu = new LlistaUsuaris();
+            }
+            
 
             // Si els fitxers estan buits, creem dades reals de suport
             if (llistaMaq.getNumElem() == 0) {
@@ -32,7 +41,7 @@ public class GeneradorDades {
                 llistaUsu.afegirUsuari(new Estudiant("lperez", "Laura Pérez", "laura.perez@estudiants.urv.cat", "GESST", 2024));
                 llistaUsu.afegirUsuari(new Investigador("dr_soler", "Dr. Jordi Soler", "jordi.soler@urv.cat", "DEIM", "PRJ-ROB-26"));
                 llistaUsu.afegirUsuari(new Empresa("prototech", "ProtoTech Tarragona SL", "info@prototech.cat", "B43987654", "Carla Vidal"));
-                FitxersUsuaris.guardarFitxerText("usuaris.txt", llistaUsu);
+                FitxersUsuaris.guardarFitxerText(rutaUsuaris, llistaUsu);
             }
 
             // seleccionem maquines i usuaris reals de les llistes carregades
