@@ -40,9 +40,7 @@ public class MaquinaResina extends Maquina{
     * Constructor per defecte de la classe MaquinaResina
     */
    public MaquinaResina(){
-       super();
-       capacitat=0;
-       resolucio=0;
+       this(0, "No especificat", 0, 0, 0);
    }
 
 
@@ -68,12 +66,12 @@ public class MaquinaResina extends Maquina{
     * Setters -> Determinem el contingut d'atributs (no accessibles)
     * @return
     */
-   public void setCapacitat(int cap){
+   /*public void setCapacitat(int cap){
         if(cap<=0){
             throw new IllegalArgumentException("La capacitat ha de tenir un valor positiu");
         }
         capacitat=cap;
-   }
+   }*/
 
    /**
     * Estableix una nova resolució d'impressio
@@ -81,12 +79,12 @@ public class MaquinaResina extends Maquina{
     * @param res Nova resolució en micres
     * @throws IllegalArgumentException Si la resolució no és positiva
     */
-   public void setResolucio(int res){
+   /* public void setResolucio(int res){
         if(res<=0){
             throw new IllegalArgumentException("La resolucio ha de tenir un valor positiu");
         }
         resolucio=res;
-   }
+   }*/
 
 
 
@@ -110,9 +108,6 @@ public class MaquinaResina extends Maquina{
        return (super.toString()+"\nCapacitat: "+capacitat+"\nResolucio: "+resolucio);
    }
 
-
-   //SON IGUALS
-   //comparem codi? Atributs??
 
 
    /**

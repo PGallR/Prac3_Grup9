@@ -45,14 +45,10 @@ public class MaquinaFilament extends Maquina{
    }
 
    /**
-    * Constructor per defecte de la classe MaquinaFilament
+    * Constructor sobrecarregat de la classe MaquinaFilament
     */
    public MaquinaFilament(){
-       super();
-       amplada=0;
-       alcada=0;
-       profunditat=0;
-       diametre=0;
+       this(0, "No especificat", 0, 0, 0, 0, 0);
    }
 
 
@@ -96,16 +92,16 @@ public class MaquinaFilament extends Maquina{
     * Setters -> Determinem el contingut d'atributs (no accessibles)
     * @return
     */
-   public void setAmplada(double a){
+   /*public void setAmplada(double a){
        this.amplada=a;
-   }
+   }*/
 
    /**
     * Estableix una nova alçada màxima d'impressió
     *
     * @param alc Nova alçada en mm
     */
-   public void setAlcada(double alc){
+   /*public void setAlcada(double alc){
        this.alcada=alc;
    }
 
@@ -114,18 +110,18 @@ public class MaquinaFilament extends Maquina{
     *
     * @param prof Nova profunditat en mm
     */
-   public void setProfunditat(double prof){
+   /*public void setProfunditat(double prof){
        this.profunditat=prof;
-   }
+   }*/
 
    /**
     * Estableix un nou diàmetre del filament.
     *
     * @param diam Nou diàmetre en mm.
     */
-   public void setDiametre(double diam){
+   /*public void setDiametre(double diam){
        this.diametre=diam;
-   }
+   }*/
 
 
    /**
@@ -146,11 +142,6 @@ public class MaquinaFilament extends Maquina{
    public String toString(){
        return (super.toString()+"\nAmplada: "+amplada+"\nAlçada: "+alcada+"\nProfunditat: "+profunditat+"\nDiametre: "+diametre);
    }
-
-
-   //SON IGUALS
-   //comparem codi? Atributs??
-
 
    /**
     * Calcula el cost d'ús de la impressora de filament a partir de les hores i els grams consumits
