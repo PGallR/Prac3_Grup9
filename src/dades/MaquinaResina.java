@@ -125,7 +125,7 @@ public class MaquinaResina extends Maquina{
     */
    @Override
    public double calcularCostMaquina(double hores, double material){
-       if(hores>MAX_HORES){
+       if(hores>MAX_HORES || hores<=0 || material <=0){
            throw new IllegalArgumentException("màxim d'hores = 12\n");
        }
        if(material>capacitat){
