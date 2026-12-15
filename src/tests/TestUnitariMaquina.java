@@ -61,7 +61,7 @@ public class TestUnitariMaquina {
                 new MaquinaResina(2, "MaquinaTest Resina", -1, 500, 25);
             });
 
-             /*=================BLOC 1.5: Validacions del constructor de les maquines================ */
+             /*=================BLOC 1.5: Validacions del constructor i getters de les maquines================ */
             /*Comprova que els valors obtinguts pels setters siguin iguals als dels atributs */
 
             MaquinaFilament mf = new MaquinaFilament(101, "MaquinaTest Filament Base", 1, 250, 210, 220, 1.75);
@@ -127,6 +127,7 @@ public class TestUnitariMaquina {
             });
 
             verificar("Cost resina amb el tanc just ple (1h i 500ml -> 77.5€)", Math.abs(mr.calcularCostMaquina(1.0, 500) - 77.5) < 0.01);
+
             comprovarExcepcioIllegal("Resina amb 0 hores", () -> {
                 mr.calcularCostMaquina(0, 100);
             });
@@ -143,6 +144,7 @@ public class TestUnitariMaquina {
             comprovarExcepcioIllegal("Làser amb hores negatives", () -> {
                 ml.calcularCostMaquina(-1.0, 0);
             });
+
             verificar("Cost làser amb 0 de material és vàlid (1h -> 15.0€)", Math.abs(ml.calcularCostMaquina(1.0, 0) - 15.0) < 0.01);
 
             /*=================BLOC 3: Validacions del càlcul de costos================ */
@@ -305,7 +307,7 @@ public class TestUnitariMaquina {
    /*=======================METODES AUXILIARS============================ */
 
    /**
-    * Verifica una condició i mostra el resultat per pantalla
+    * Verifica una condició i mostra el resultat per pantalla. Per verificació d'igualtats
     * @param descripcio el contingut de la prova que s'està realitzant
     * @param condicio resultat de la prova (true = correcte, false = incorrecte)
     */
