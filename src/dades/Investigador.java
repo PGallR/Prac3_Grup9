@@ -10,7 +10,7 @@ public class Investigador extends Usuari {
     private String codiProjecte;
 
     private static final int MAX_TREBALLS = 5;
-
+    private static final long serialVersionUID = 1L;
 
     /**
      * Constructor complet de la classe Investigador

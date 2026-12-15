@@ -8,7 +8,9 @@ public class Empresa extends Usuari {
 
     private String cif;
     private String personaContacte;
+    private static final long serialVersionUID = 1L;
 
+    
     private static final int MAX_TREBALLS = 3;
 
     /**

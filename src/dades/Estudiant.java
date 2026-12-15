@@ -11,7 +11,7 @@ public class Estudiant extends Usuari {
     private int anyInici;
 
     private static final int MAX_TREBALLS = 2;
-
+    private static final long serialVersionUID = 1L;
 
     /**
      * Constructor complet de la classe Estudiant
