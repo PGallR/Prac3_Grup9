@@ -28,15 +28,15 @@ public abstract class Usuari implements Serializable{
      */
     public Usuari(String alias, String nom, String correu)
         throws UsuariNoValidException {
-         if (alias == null ) {
+         if (alias == null || alias.trim().isEmpty()) {
         throw new UsuariNoValidException("L'àlies no pot estar buit.");
     }
 
-    if (nom == null) {
+    if (nom == null || nom.trim().isEmpty()) {
         throw new UsuariNoValidException("El nom no pot estar buit.");
     }
 
-    if (correu == null) {
+    if (correu == null || correu.trim().isEmpty()) {
         throw new UsuariNoValidException("El correu no pot estar buit.");
     }
 
