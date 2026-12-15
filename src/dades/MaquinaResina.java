@@ -5,14 +5,14 @@ package dades;
  * Hereta de Maquina i incorpora la capacitat del tanc i la resolució d'impressio
  */
 public class MaquinaResina extends Maquina{
+
+   private static final long serialVersionUID = 1;
+
    private double capacitat;
    private int resolucio;
    private static final double PREU_HORA = 2.5;
    private static final double PREU_GRAM = 0.15;
    private static final double MAX_HORES = 12;
-
-
-   //quantitat de resina no pot superar la capacitat del tanc
 
 
    /**

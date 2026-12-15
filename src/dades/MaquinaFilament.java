@@ -6,6 +6,9 @@ package dades;
  * i el diàmetre del filament.
  */
 public class MaquinaFilament extends Maquina{
+   
+   private static final long serialVersionUID = 1;
+   
    private double amplada;
    private double alcada;
    private double profunditat;
@@ -13,8 +16,6 @@ public class MaquinaFilament extends Maquina{
    private static final double PREU_HORA = 1.5;
    private static final double PREU_GRAM = 0.05;
    private static final double MAX_HORES = 24;
-  
-   //volum màxim d'impressió
 
 
    /**

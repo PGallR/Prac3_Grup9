@@ -33,16 +33,16 @@ public class FitxersMaquines {
     public static LlistaMaquines llegirMaquines()
             throws IOException, MaquinaNoValidException {
 
-        LlistaMaquines llista = new LlistaMaquines();
+        LlistaMaquines llista = new LlistaMaquines();   //llista on es guardaran les dades de les màquines llegides del fitxer
         BufferedReader inputFile;
 
-        inputFile = new BufferedReader(new FileReader(nom_fitxer));
+        inputFile = new BufferedReader(new FileReader(nom_fitxer)); //obrir fitxer de text per llegir les dades de les màquines
 
         try {
 
-            String linia = inputFile.readLine();
+            String linia = inputFile.readLine();    //llegir la primera línia del fitxer
 
-            while (linia != null) {
+            while (linia != null) { //si la línia no és null, es tracta la línia i es llegeix la següent
             try {
                 tractarLinia(linia, llista);
             } catch (IllegalArgumentException e) {
@@ -53,7 +53,7 @@ public class FitxersMaquines {
             }
 
         } finally {
-            inputFile.close();
+            inputFile.close();  //tancar fitxer de text
         }
 
         return llista;
@@ -71,31 +71,31 @@ public class FitxersMaquines {
     private static void tractarLinia(String linia, LlistaMaquines llista)
             throws MaquinaNoValidException {
 
-        String[] trossos = linia.split(";", -1);
+        String[] trossos = linia.split(";", -1);    //separar les dades de la línia segons el caràcter ';'
 
-        if (trossos.length < 4) {
+        if (trossos.length < 4) {   //si hi ha menys de 4 camps, les dades no són vàlides
             throw new MaquinaNoValidException("Format incorrecte.");
         }
 
-        String tipus = trossos[0];
-        int codi = Integer.parseInt(trossos[1]);
-        String model = trossos[2];
-        int laboratori = Integer.parseInt(trossos[3]);
+        String tipus = trossos[0];  //guardem tipus
+        int codi = Integer.parseInt(trossos[1]);    //guardem codi
+        String model = trossos[2];  //guardem model
+        int laboratori = Integer.parseInt(trossos[3]);  //guardem lab
 
 
-        if (tipus.equals("FILAMENT") && trossos.length == 8) {
+        if (tipus.equals("FILAMENT") && trossos.length == 8) {  //si es MaquinaFilament
 
             double amplada = Double.parseDouble(trossos[4]);
             double alcada = Double.parseDouble(trossos[5]);
             double profunditat = Double.parseDouble(trossos[6]);
             double diametre = Double.parseDouble(trossos[7]);
 
-            MaquinaFilament nova = new MaquinaFilament(codi, model,
+            MaquinaFilament nova = new MaquinaFilament(codi, model, //creem la instancia
                     laboratori, amplada, alcada, profunditat, diametre);
 
-            llista.afegirMaquinaFilament(nova);
+            llista.afegirMaquinaFilament(nova); //l'afegim a la llista de màquines
 
-        } else if (tipus.equals("RESINA") && trossos.length == 6) {
+        } else if (tipus.equals("RESINA") && trossos.length == 6) { //si es MaquinaResina
 
             double capacitat = Integer.parseInt(trossos[4]);
             int resolucio = Integer.parseInt(trossos[5]);
@@ -105,7 +105,7 @@ public class FitxersMaquines {
 
             llista.afegirMaquinaResina(nova);
 
-        } else if (tipus.equals("LASER") && trossos.length == 7) {
+        } else if (tipus.equals("LASER") && trossos.length == 7) {  //si es MaquinaLaser
 
             double potencia = Double.parseDouble(trossos[4]);
             double amplada = Double.parseDouble(trossos[5]);
@@ -133,7 +133,7 @@ public class FitxersMaquines {
     public static void guardarMaquines(LlistaMaquines llista)
             throws IOException, MaquinaNoValidException {
 
-        BufferedWriter outputFile;
+        BufferedWriter outputFile;  //obrir fitxer de text per escriure les dades de les màquines
 
         if (llista == null) {
             throw new MaquinaNoValidException("La llista no existeix.");
@@ -147,8 +147,8 @@ public class FitxersMaquines {
 
                 Maquina maquina = llista.getMaquina(i);
 
-                outputFile.write(prepararLinia(maquina));
-                outputFile.newLine();
+                outputFile.write(prepararLinia(maquina));   //escriure les dades de la màquina en una línia del fitxer
+                outputFile.newLine();   //salt del cursor a la línia següent
             }
 
         } finally {

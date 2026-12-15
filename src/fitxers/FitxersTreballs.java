@@ -21,11 +21,12 @@ public class FitxersTreballs {
      * @param llista de treballs que es vol guardar al fitxer (treballs.ser)
      */
     public static void guardarTreballs(LlistaTreballs llista) throws FitxerTreballsException {
-        if (llista == null) {
+        if (llista == null) {   //no treballs
             throw new FitxerTreballsException("No hi ha cap llista de treballs per guardar.");
         }
 
         try (ObjectOutputStream outputFile = new ObjectOutputStream(new FileOutputStream(nom_fitxer))) {
+            
             outputFile.writeInt(llista.getNumElements());
             for (int i = 0; i < llista.getNumElements(); i++) {
                 outputFile.writeObject(llista.getTreball(i));

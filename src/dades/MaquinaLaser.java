@@ -5,6 +5,10 @@ package dades;
  * Hereta de Maquina i incorpora la potència i les dimensions de l'àrea de treball
  */
 public class MaquinaLaser extends Maquina{
+   
+   
+   private static final long serialVersionUID = 1;
+
    private double potencia;
    private double amplada;
    private double profunditat;
