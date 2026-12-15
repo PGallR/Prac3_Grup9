@@ -106,15 +106,17 @@ public class FinestraPrincipal extends JFrame {
 
 				if (llistaTreballs != null) {
 					Treball enCurs = llistaTreballs.obtenirTreballEnCurs(codi);
-					double tempsEspera = llistaTreballs.calcularTempsEsperaMaquina(codi);
+					double tempsEsperaTotal = llistaTreballs.calcularTempsEsperaMaquina(codi);
+					double esperaAcumulada = 0.0;
 
 					if (enCurs != null) {
 						info += "Treball en curs:\n" + enCurs.toString() + "\n\n";
+						esperaAcumulada = enCurs.getDuradaHores();
 					} else {
 						info += "Treball en curs: Cap (màquina lliure)\n\n";
 					}
 
-					info += String.format("Temps d'espera total: %.2f hores\n\n", tempsEspera);
+					info += String.format("Temps d'espera total: %.2f hores\n\n", tempsEsperaTotal);
 
 					info += "Treballs pendents:";
 					LlistaTreballs pendents = llistaTreballs.obtenirPendentsMaquina(codi);
@@ -122,7 +124,9 @@ public class FinestraPrincipal extends JFrame {
 						info += "Cap (cua lliure)\n";
 					}else {
 						for (int j = 0; j < pendents.getNumElements(); j++) {
-							info += "\n" + pendents.getTreball(j) + "\n\n";
+							Treball p = pendents.getTreball(j);
+							info += "\n" + p.toString() + String.format("\nEspera estimada abans d'iniciar: %.2f hores\n\n", esperaAcumulada);
+							esperaAcumulada += p.getDuradaHores();
 						}
 					}
 				}
